@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملاحظاتي وجدول الطوارئ</title>
+<meta name="claude:search" content="أداة لموظف موافقات الطوارئ: يلصق اسم المريض ورقم الملف، ويختار نوع الحالة وشركة التأمين، ويتابع كل حالة بعداد وقت ملوّن وتنبيه. فيها مكتبة جمل جاهزة للنسخ، وتصدير إكسل، وحذف تلقائي بعد 24 ساعة. شكلها لوحة مهام هادئة بخط نسخ عربي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وعملي، أداة شغل في شفت مزدحم
+   IDEA: لوح حالات الطوارئ اللي على جدار القسم، كل حالة بطاقة وشريط لونها يقول وضعها
+   PICTURE: قائمة الحالات نفسها بعداداتها الملوّنة
+   COLOUR/TYPE: أبيض وأخضر زمردي وأحمر للتأخير، Noto Naskh Arabic
+   LAYOUT: شريط علوي، خانة إدخال، ثم بطاقات الحالات */
+:root{color-scheme:light;--bg:#f4faf7;--card:#fff;--ink:#14201b;--mut:#62716a;--line:#dde8e3;--pri:#12b07a;--pri2:#e2f7ee;--soft:#c9f0de;--ok:#1f9d55;--warn:#e0a100;--bad:#e5484d;--done:#8a969f}
+body[data-th=sky]{--bg:#f3f8fd;--line:#dbe6f2;--pri:#2f8be6;--pri2:#e4f0fc;--soft:#cfe4fa}
+body[data-th=peach]{--bg:#fff7f2;--line:#f1e2d8;--pri:#f27a4b;--pri2:#ffeee6;--soft:#ffd9c7}
+body[data-th=rose]{--bg:#fdf5f8;--line:#f0dde5;--pri:#e0598b;--pri2:#fde8f0;--soft:#f9cfe0}
+body[data-th=lav]{--bg:#f7f6fd;--line:#e3e0f3;--pri:#7b6cf0;--pri2:#eeebfd;--soft:#dcd6fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Naskh Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.btn-p{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+input,select,textarea{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-height:44px;width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 70%,#fff));color:#fff;padding:18px 0 22px;border-radius:0 0 28px 28px;box-shadow:0 10px 30px -18px var(--pri)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.1}
+header p{margin:2px 0 0;opacity:.9;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--bad);font-weight:700;border-radius:999px;padding:4px 12px;font-size:15px}
+.testbar{background:var(--warn);color:#1a1300;text-align:center;font-weight:700;padding:6px;font-size:14px}
+</style>
+<div id="testbar" class="testbar hide">وضع التجربة شغّال: الـ24 ساعة صارت دقيقتين</div>
+<style>
+.home h1{margin:0;font-size:clamp(28px,4.5vw,40px);line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin:22px 0 40px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:150px;text-align:start;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 24px -20px rgba(0,0,0,.35);transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}.tile b{font-size:20px}.tile span{color:var(--mut);font-size:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.tile.er{background:linear-gradient(160deg,var(--soft),var(--card));border-color:var(--soft)}
+.tile.er .ic{font-size:34px}
+.tile.new{border:2px dashed var(--line);align-items:center;justify-content:center;color:var(--pri);font-weight:700;font-size:18px;box-shadow:none}
+.ths{display:flex;gap:8px;align-items:center}.ths button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:3px solid #fff}
+.ths button.on{outline:3px solid rgba(0,0,0,.35)}
+.ned{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:20px 0 40px}
+.ned input{font-size:22px;font-weight:700;border:0;padding:6px 4px}.ned textarea{border:0;min-height:55vh;resize:vertical;line-height:1.9;padding:6px 4px}
+.back{background:rgba(255,255,255,.2)!important;border-color:rgba(255,255,255,.45)!important;color:#fff!important}
+</style>
+<section id="vHome">
+<header class="home"><div class="wrap">
+  <div><h1>ملاحظاتي</h1><p>جدول الطوارئ وملاحظاتك في مكان واحد</p></div>
+  <div class="tools"><div class="ths" id="ths" aria-label="الثيم"></div><button id="bLock2">🔒 قفل</button></div>
+</div></header>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+</section>
+<section id="vNote" class="hide">
+<header><div class="wrap"><button class="back" id="nBack">→ رجوع</button><div class="tools"><button id="nDel">🗑 حذف الملاحظة</button></div></div></header>
+<main class="wrap"><div class="ned"><input id="nTitle" placeholder="العنوان" aria-label="العنوان"><textarea id="nBody" placeholder="اكتب ملاحظتك هنا… (لا تكتب بيانات مرضى هنا)" aria-label="الملاحظة"></textarea><small style="color:var(--mut)">تنحفظ تلقائي وأنت تكتب</small></div></main>
+</section>
+<section id="vER" class="hide">
+<header><div class="wrap">
+  <div><button class="back" id="erBack" style="margin-bottom:8px">→ ملاحظاتي</button><h1>جدول الطوارئ</h1><p>كل حالة تنحذف نهائي بعد 24 ساعة، والبيانات تنحفظ في جهازك بس</p></div>
+  <div class="tools">
+    <span id="redBadge" class="badge hide">🔴 <span id="redN">0</span> حالة متأخرة</span>
+    <button id="bPhr">الجمل</button>
+    <button id="bExp">تصدير إكسل</button>
+    <button id="bHide">🙈 إخفاء الأسماء</button>
+    <button id="bLock">🔒 قفل</button>
+    <button id="bSnd" aria-label="الصوت">🔔 الصوت شغّال</button>
+    <button id="bSet">الإعدادات</button>
+  </div>
+</div></header>
+
+<style>
+.add{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+.add label{display:block;font-size:14px;color:var(--mut);margin-bottom:2px}
+.add textarea{min-height:88px;resize:vertical}
+.add .full{grid-column:1/-1}
+.msg{grid-column:1/-1;font-size:15px;border-radius:12px;padding:8px 12px}
+.msg.w{background:#fff4d6}.msg.e{background:#fde8e6}
+.pv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:6px;margin:4px 0}.pv button{min-height:44px}
+#prev h4{margin:4px 0;font-size:15px;color:var(--mut)}
+@media(max-width:760px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add .full{grid-column:1/-1}}
+</style>
+<main class="wrap">
+<form class="add" id="fAdd">
+  <div class="full"><label for="iPaste">الصق نص الإيميل كامل أو الاسم ورقم الملف، والموقع يفرزهم لحاله</label>
+    <textarea id="iPaste" placeholder="مثال: Patient Name: محمد أحمد   MRN: 552341"></textarea></div>
+  <div class="full hide" id="prev"></div>
+  <div><label for="iType">نوع الحالة</label><select id="iType"></select></div>
+  <div><label for="iIns">شركة التأمين</label><select id="iIns"></select></div>
+  <div class="full"><button class="btn-p" type="submit" style="width:100%">أضف الحالة</button></div>
+  <div id="addMsg" class="msg hide"></div>
+</form>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input{flex:1 1 200px;width:auto}.bar select{width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border-radius:999px;min-height:38px}.chips button.on{background:var(--pri2);border-color:var(--pri);font-weight:700}
+.list{display:grid;gap:10px;margin-bottom:40px}
+.c{background:var(--card);border:1px solid var(--line);border-inline-start:8px solid var(--ok);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.c.y{border-inline-start-color:var(--warn)}.c.r{border-inline-start-color:var(--bad)}.c.d{border-inline-start-color:var(--done);opacity:.75}
+.c.flash{animation:fl 1s 3}@keyframes fl{50%{background:#fde8e6}}
+.nm{font-size:19px;font-weight:700;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:15px}
+.tm{font-weight:700;font-size:20px;white-space:nowrap;text-align:center;padding:2px 12px;border-radius:10px;background:#e7f6ee;color:var(--ok);align-self:start}
+.y .tm{background:#fff4d6;color:#a87900}.r .tm{background:#fde8e6;color:var(--bad)}.d .tm{background:#eef0f2;color:var(--done)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.acts button{min-height:40px;font-size:15px}
+.note{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.del-warn{grid-column:1/-1;background:#fff4d6;border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;border:2px dashed var(--line);border-radius:18px}
+.pin{color:var(--warn)}
+body.hn .nm .t{filter:blur(7px);cursor:pointer}body.hn .nm .t.show{filter:none}
+.lock{position:fixed;inset:0;background:var(--pri);color:#fff;z-index:20;display:grid;place-items:center;text-align:center;padding:20px}
+.lock h2{font-size:30px;margin:0 0 6px}.dots{display:flex;gap:14px;justify-content:center;margin:18px 0}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}.dots i.f{background:#fff}
+.lock input{position:absolute;opacity:0;pointer-events:none}.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}.pad button{height:64px;font-size:26px;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;border-radius:50%}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div class="bar">
+  <input id="q" type="search" placeholder="ابحث بالاسم أو رقم الملف" aria-label="بحث">
+  <select id="fIns" aria-label="فلترة بالشركة"><option value="">كل الشركات</option></select>
+  <div class="chips" id="chips">
+    <button data-f="all" class="on">الكل</button><button data-f="pend">المعلقة</button><button data-f="done">تم الرفع</button>
+  </div>
+</div>
+<p class="note" style="margin:0 0 8px">البيانات اللي تشوفها تحت أمثلة للتجربة، امسحها وابدأ بحالاتك.</p>
+<div class="list" id="list"></div>
+</main>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:14px;z-index:9}
+.dlg{background:var(--card);border-radius:20px;width:min(640px,100%);max-height:88vh;overflow:auto;padding:18px}
+.dlg h2{margin:0 0 10px;font-size:24px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row>*{flex:1 1 160px}
+.ph{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;display:flex;gap:8px;align-items:flex-start}
+.ph p{margin:0;flex:1;cursor:pointer}.ph small{color:var(--mut)}
+.ph button{min-height:36px;padding:0 10px;font-size:14px}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:10;font-weight:600}
+</style>
+<div id="ov" class="ov hide"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast hide"></div>
+<div id="lock" class="lock hide" role="dialog" aria-modal="true"><div><h2>الصفحة مقفلة</h2><p id="lockMsg">اكتب الرمز السري (4 أرقام)</p><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="pad" id="pad"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='erApprovals_v1';
+const TYPES=['طوارئ','تنويم','عملية','أشعة','مختبر','أدوية','أخرى'];
+const INS=['بوبا','التعاونية','ميدغلف','الراجحي تكافل','ملاذ','ولاء','الخليجية العامة','أخرى'];
+const PH0=[
+ {cat:'طوارئ',t:'الحالة طارئة وتحتاج موافقة عاجلة حسب تقرير الطبيب المرفق.'},
+ {cat:'طوارئ',t:'تم إرفاق التقرير الطبي ونتائج الفحوصات الأولية.'},
+ {cat:'رفض',t:'نرجو إعادة النظر في الطلب، ومرفق تبرير طبي إضافي من الطبيب المعالج.'},
+ {cat:'رفض',t:'نرجو توضيح سبب الرفض بالتفصيل حتى نستكمل المطلوب.'},
+ {cat:'تواصل مع الشركة',t:'نرجو تحديث حالة الطلب، الطلب مرفوع منذ أكثر من ساعة.'},
+ {cat:'تواصل مع الشركة',t:'نرجو تزويدنا برقم الموافقة بعد الاعتماد.'}];
+let S={cases:[],phr:PH0.map((p,i)=>({id:'p'+i,...p,n:0})),red:60,mute:false,test:false,seeded:false};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d)S={...S,...d}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.seeded){const n=Date.now();S.cases=[
+ {id:'s1',name:'مريض تجريبي أول',file:'100001',type:'طوارئ',ins:'بوبا',at:n-12*60e3,done:0},
+ {id:'s2',name:'مريض تجريبي ثاني',file:'100002',type:'تنويم',ins:'التعاونية',at:n-42*60e3,done:0},
+ {id:'s3',name:'مريض تجريبي ثالث',file:'100003',type:'أشعة',ins:'ميدغلف',at:n-75*60e3,done:0}];S.seeded=true;save()}
+
+const LIFE=()=>S.test?120e3:24*3600e3, WARN=()=>S.test?30e3:3600e3, unit=()=>S.test?120e3/(24*60):60e3;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),1800)};
+const fmt=ms=>{const m=Math.floor(ms/60e3);return m<60?m+' دقيقة':Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' ساعة'};
+const stamp=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
+const age=c=>((c.done||Date.now())-c.at)*(60e3/unit());
+const level=c=>{if(c.done)return'd';const m=age(c)/60e3;return m>=S.red?'r':m>=S.red/2?'y':''};
+$('#iType').innerHTML=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
+const insOpts=()=>{const l=[...new Set([...INS,...(S.insX||[])])];$('#iIns').innerHTML=l.map(t=>`<option>${esc(t)}</option>`).join('')+'<option value="+">+ شركة جديدة…</option>';$('#fIns').innerHTML='<option value="">كل الشركات</option>'+l.map(t=>`<option>${esc(t)}</option>`).join('')};
+insOpts();
+$('#iIns').onchange=e=>{if(e.target.value!=='+')return;openDlg(`<h2>شركة جديدة</h2><input id="nIns" placeholder="اسم الشركة"><div class="row"><button class="btn-p" id="okIns">حفظ</button><button data-x>إلغاء</button></div>`);$('#okIns').onclick=()=>{const v=$('#nIns').value.trim();if(v){S.insX=[...(S.insX||[]),v];save();insOpts();$('#iIns').value=v}closeDlg()}};
+
+/* ---- add ---- */
+const msg=(t,k)=>{const m=$('#addMsg');m.className='msg '+k;m.innerHTML=t;m.classList.toggle('hide',!t)};
+const LBL=/(\b(er|opd|icu|ed|male|female)\b|patient\s*name|patient|name|mrn|m\.r\.n|file\s*(no|number|#)?|medical\s*record(\s*(no|number))?|record\s*no|id|dear|hi|hello|age|dob|اسم\s*المريض|اسم\s*المريضة|المريضة|المريض|الاسم|اسم|رقم\s*الملف|رقم\s*ملف|الملف|ملف|رقم|السلام\s*عليكم|مرحبا)\s*[:：\-]?/gi;
+const clean=t=>t.replace(LBL,' ').replace(/[^\p{L}\s'-]/gu,' ').replace(/\s+/g,' ').trim();
+const isFile=n=>n.length>=4&&n.length<=12&&!/^05\d{8}$/.test(n)&&!/^9665\d{8}$/.test(n);
+function smartParse(txt){const lines=txt.replace(/\r/g,'').split('\n');const out=[];let lastName='';
+ lines.forEach(l=>{const nums=(l.match(/\d+/g)||[]).filter(isFile).filter(n=>!new RegExp('\\d'+n+'|'+n+'[-/.]\\d').test(l));
+  const nm=clean(l);
+  if(!nums.length){if(nm&&nm.split(' ').length>=2&&nm.length<40)lastName=nm;return}
+  nums.forEach(f=>{if(!out.some(o=>o.file===f))out.push({file:f,name:nm||lastName||''})});lastName=''});
+ return out}
+const parse=line=>smartParse(line)[0]||null;
+let PV=[];
+function showPrev(){const box=$('#prev');if(!PV.length){box.classList.add('hide');return}
+ box.classList.remove('hide');box.innerHTML='<h4>تأكد من الفرز، وعدّل إذا تبغى:</h4>'+PV.map((r,i)=>`<div class="pv"><input data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="اسم المريض" aria-label="اسم المريض"><input data-i="${i}" data-k="file" value="${esc(r.file)}" inputmode="numeric" placeholder="رقم الملف" aria-label="رقم الملف"><button type="button" data-rm="${i}" aria-label="شيل">✕</button></div>`).join('');}
+$('#iPaste').addEventListener('input',()=>{PV=smartParse($('#iPaste').value);showPrev()});
+$('#prev').addEventListener('input',e=>{const t=e.target;if(t.dataset.i)PV[t.dataset.i][t.dataset.k]=t.value.trim()});
+$('#prev').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){PV.splice(+b.dataset.rm,1);showPrev()}});
+let pendingDup=null;
+$('#fAdd').onsubmit=e=>{e.preventDefault();
+ if(!$('#iPaste').value.trim())return msg('الصق الاسم ورقم الملف أول.','e');
+ const items=PV.filter(r=>r.file).map(r=>({file:r.file.replace(/\D/g,''),name:r.name||'بدون اسم'}));
+ if(!items.length)return msg('ما لقيت رقم ملف في النص. تأكد إنه فيه رقم ملف.','e');
+ const dups=items.filter(x=>S.cases.some(c=>c.file===x.file));
+ if(dups.length&&!pendingDup){pendingDup=items;return msg(`هذا الرقم موجود: <b>${dups.map(d=>esc(d.file)).join('، ')}</b>. <button type="button" id="goOld">افتح القديمة</button> <button type="button" id="addNew">أضفها زيارة جديدة</button>`,'w'),
+   $('#goOld').onclick=()=>{pendingDup=null;msg('');$('#q').value=dups[0].file;render()},$('#addNew').onclick=()=>$('#fAdd').requestSubmit()}
+ pendingDup=null;const n=Date.now(),type=$('#iType').value,ins=$('#iIns').value==='+'?'أخرى':$('#iIns').value;
+ items.forEach((x,i)=>S.cases.unshift({id:'c'+n+i,...x,type,ins,at:n,done:0}));
+ save();$('#iPaste').value='';PV=[];showPrev();msg('');toast(items.length>1?`تمت إضافة ${items.length} حالات`:'تمت إضافة الحالة');render()};
+
+/* ---- list ---- */
+let filt='all';
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('#chips').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+$('#q').oninput=render;$('#fIns').onchange=render;
+function view(){const q=$('#q').value.trim(),fi=$('#fIns').value;
+ return S.cases.filter(c=>(filt==='all'||(filt==='pend'?!c.done:c.done))&&(!fi||c.ins===fi)&&(!q||c.name.includes(q)||c.file.includes(q)))
+  .sort((a,b)=>(b.pin|0)-(a.pin|0)||(a.done?1:0)-(b.done?1:0)||a.at-b.at)}
+function render(){const L=view(),now=Date.now();
+ $('#list').innerHTML=L.length?L.map(c=>{const lv=level(c),left=c.at+LIFE()-now;
+  const w=left<=WARN()?`<div class="del-warn">⏳ بتنحذف هالحالة نهائي بعد ${S.test?Math.ceil(left/1e3)+' ثانية':fmt(left)}، لأن ما فيه حالة تعدّي 24 ساعة. <button data-a="del">احذفها الحين</button></div>`:'';
+  return `<article class="c ${lv}" data-id="${esc(c.id)}"><div><div class="nm">${c.pin?'<span class="pin">📌</span> ':''}<span class="t">${esc(c.name)}</span></div>
+  <div class="meta"><span>ملف: <b>${esc(c.file)}</b></span><span>${esc(c.type)}</span><span>${esc(c.ins)}</span><span>${stamp(c.at)}</span></div></div>
+  <div class="tm">${c.done?'تم الرفع':fmt(age(c))}</div>
+  ${c.note?`<div class="note">📝 ${esc(c.note)}</div>`:''}${w}
+  <div class="acts"><button data-a="cf">نسخ الرقم</button><button data-a="cn">نسخ الاسم</button>
+  <button data-a="done">${c.done?'رجّعها معلقة':'تم الرفع ✓'}</button><button data-a="note">ملاحظة</button><button data-a="pin">${c.pin?'فك التثبيت':'تثبيت'}</button><button data-a="del">حذف</button></div></article>`}).join('')
+ :`<div class="empty">ما فيه حالات هنا. الصق اسم ورقم ملف فوق وابدأ.</div>`;
+ const reds=S.cases.filter(c=>level(c)==='r').length;$('#redN').textContent=reds;$('#redBadge').classList.toggle('hide',!reds)}
+const copy=t=>{(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('تم النسخ'),()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');toast('تم النسخ')}catch(e){toast('ما قدرت أنسخ')}a.remove()})};
+$('#list').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.c').dataset.id,c=S.cases.find(x=>x.id===id);if(!c)return;
+ const a=b.dataset.a;
+ if(a==='cf')copy(c.file);if(a==='cn')copy(c.name);
+ if(a==='done'){c.done=c.done?0:Date.now();toast(c.done?'تم الرفع':'رجعت معلقة')}
+ if(a==='pin')c.pin=!c.pin;
+ if(a==='note'){openDlg(`<h2>ملاحظة على الحالة</h2><input id="nNote" value="${esc(c.note||'')}" placeholder="مثل: ناقص تقرير"><div class="row"><button class="btn-p" id="okN">حفظ</button><button data-x>إلغاء</button></div>`);$('#okN').onclick=()=>{c.note=$('#nNote').value.trim();save();render();closeDlg()};return}
+ if(a==='del'){openDlg(`<h2>حذف نهائي؟</h2><p>حالة ${esc(c.name)} (${esc(c.file)}) بتنحذف وما ترجع.</p><div class="row"><button class="btn-p" style="background:var(--bad);border-color:var(--bad)" id="okD">احذف</button><button data-x>إلغاء</button></div>`);$('#okD').onclick=()=>{S.cases=S.cases.filter(x=>x!==c);save();render();closeDlg();toast('انحذفت')};return}
+ save();render()};
+
+/* ---- dialog ---- */
+function openDlg(h){$('#dlg').innerHTML=h;$('#ov').classList.remove('hide');$('#dlg').querySelector('input,button')?.focus()}
+function closeDlg(){$('#ov').classList.add('hide')}
+$('#ov').onclick=e=>{if(e.target.id==='ov'||e.target.closest('[data-x]'))closeDlg()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+
+/* ---- sound + red alert ---- */
+let ac=null;const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+document.addEventListener('pointerdown',unlock,{once:true});document.addEventListener('keydown',unlock,{once:true});
+const beep=()=>{if(S.mute||!ac)return;try{[0,.25].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.2);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}};
+const sndBtn=()=>$('#bSnd').textContent=S.mute?'🔕 الصوت مكتوم':'🔔 الصوت شغّال';sndBtn();
+$('#bSnd').onclick=()=>{S.mute=!S.mute;save();sndBtn();unlock()};
+function tick(){const now=Date.now();let changed=false,newRed=[];
+ S.cases=S.cases.filter(c=>{const end=c.at+LIFE();if(now>=end){changed=true;return false}return true});
+ S.cases.forEach(c=>{const r=level(c)==='r';if(r&&!c.alerted){c.alerted=1;newRed.push(c.id);changed=true}if(!r&&c.alerted&&!c.done){c.alerted=0}});
+ if(changed)save();render();
+ if(newRed.length){beep();newRed.forEach(id=>document.querySelector(`.c[data-id="${CSS.escape(id)}"]`)?.classList.add('flash'))}}
+setInterval(tick,S.test?1e3:15e3);tick();
+
+/* ---- phrases ---- */
+function phrDlg(){const q=($('#pq')?.value||'').trim(),cats=[...new Set(S.phr.map(p=>p.cat))];
+ const L=S.phr.filter(p=>!q||p.t.includes(q)||p.cat.includes(q)).sort((a,b)=>b.n-a.n);
+ openDlg(`<h2>الجمل الجاهزة</h2><input id="pq" type="search" placeholder="ابحث في الجمل" value="${esc(q)}">
+ ${cats.map(c=>{const g=L.filter(p=>p.cat===c);return g.length?`<h3 style="margin:12px 0 4px;font-size:18px">${esc(c)}</h3>`+g.map(p=>`<div class="ph" data-p="${esc(p.id)}"><p title="اضغط للنسخ">${esc(p.t)}</p><button data-pa="ed">تعديل</button><button data-pa="rm">حذف</button></div>`).join(''):''}).join('')||'<p>ما فيه نتائج.</p>'}
+ <div class="row"><button class="btn-p" id="pAdd">+ جملة جديدة</button><button data-x>سكّر</button></div><small style="color:var(--mut)">اضغط على أي جملة تنسخها. لا تكتب بيانات مرضى هنا.</small>`);
+ const pq=$('#pq');pq.focus();pq.setSelectionRange(pq.value.length,pq.value.length);pq.oninput=phrDlg;
+ $('#pAdd').onclick=()=>phrEdit();
+ $('#dlg').querySelectorAll('.ph').forEach(el=>{const p=S.phr.find(x=>x.id===el.dataset.p);
+  el.querySelector('p').onclick=()=>{p.n++;save();copy(p.t);closeDlg()};
+  el.querySelector('[data-pa=ed]').onclick=()=>phrEdit(p);
+  el.querySelector('[data-pa=rm]').onclick=()=>{S.phr=S.phr.filter(x=>x!==p);save();phrDlg()}})}
+function phrEdit(p){const cats=[...new Set(S.phr.map(x=>x.cat))];
+ openDlg(`<h2>${p?'تعديل جملة':'جملة جديدة'}</h2><label>القسم</label><input id="pc" list="pcl" value="${esc(p?.cat||cats[0]||'')}"><datalist id="pcl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <label>الجملة</label><textarea id="pt" rows="4">${esc(p?.t||'')}</textarea><div class="row"><button class="btn-p" id="pok">حفظ</button><button id="pback">رجوع</button></div>`);
+ $('#pback').onclick=phrDlg;$('#pok').onclick=()=>{const c=$('#pc').value.trim()||'عام',t=$('#pt').value.trim();if(!t)return;if(p){p.cat=c;p.t=t}else S.phr.push({id:'p'+Date.now(),cat:c,t,n:0});save();phrDlg()}}
+$('#bPhr').onclick=()=>{phrDlg()};
+
+/* ---- settings ---- */
+$('#bSet').onclick=()=>{openDlg(`<h2>الإعدادات</h2>
+ <label for="sRed">الحالة تصير حمرا بعد (دقيقة)</label><input id="sRed" type="number" min="5" max="600" value="${S.red}">
+ <label for="sIdle">القفل التلقائي بعد (دقيقة بدون استخدام)</label><input id="sIdle" type="number" min="1" max="60" value="${S.idleMin||5}">
+ <div class="row"><button type="button" id="sPin">${S.pin?'غيّر الرمز السري':'اختار رمز سري'}</button></div>
+ <div class="row"><label style="display:flex;gap:8px;align-items:center"><input id="sTest" type="checkbox" style="width:auto;min-height:0" ${S.test?'checked':''}> وضع التجربة (24 ساعة = دقيقتين)</label></div>
+ <div class="row"><button class="btn-p" id="sOk">حفظ</button><button data-x>إلغاء</button></div>
+ <hr style="border:0;border-top:1px solid var(--line)"><button id="sWipe" style="color:var(--bad)">مسح كل الحالات</button>`);
+ $('#sPin').onclick=()=>{closeDlg();lockNow(true)};
+ $('#sOk').onclick=()=>{S.red=Math.max(5,+$('#sRed').value||60);S.idleMin=Math.min(60,Math.max(1,+$('#sIdle').value||5));const t=$('#sTest').checked;const ch=t!==S.test;S.test=t;S.cases.forEach(c=>c.alerted=0);save();closeDlg();if(ch)location.reload();else render()};
+ $('#sWipe').onclick=()=>{openDlg(`<h2>مسح كل الحالات؟</h2><p>كل الحالات بتنحذف نهائي.</p><div class="row"><button class="btn-p" style="background:var(--bad);border-color:var(--bad)" id="wOk">امسح</button><button data-x>إلغاء</button></div>`);$('#wOk').onclick=()=>{S.cases=[];save();render();closeDlg();toast('انمسحت')}}};
+$('#testbar').classList.toggle('hide',!S.test);
+
+/* ---- hide names ---- */
+const hideBtn=()=>{document.body.classList.toggle('hn',!!S.hide);$('#bHide').textContent=S.hide?'👁 إظهار الأسماء':'🙈 إخفاء الأسماء'};hideBtn();
+$('#bHide').onclick=()=>{S.hide=!S.hide;save();hideBtn()};
+$('#list').addEventListener('click',e=>{const t=e.target.closest('.nm .t');if(t&&S.hide){t.classList.add('show');setTimeout(()=>t.classList.remove('show'),5000)}},true);
+
+/* ---- lock ---- */
+const hp=s=>{let h=5381;for(const c of 'erx'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
+let code='',setMode=0,first='',idle=Date.now();
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button type="button" data-k="${k}">${k}</button>`).join('');
+const dots=()=>[...$('#dots').children].forEach((d,i)=>d.classList.toggle('f',i<code.length));
+function lockNow(set){setMode=set?1:0;first='';code='';dots();$('#lockMsg').textContent=set?'اختار رمز سري من 4 أرقام':'اكتب الرمز السري (4 أرقام)';$('#lock').querySelector('h2').textContent=set?'رمز القفل':'الصفحة مقفلة';$('#lock').classList.remove('hide');S.locked=!set;save()}
+function key(k){if(k==='⌫'){code=code.slice(0,-1);return dots()}if(code.length>=4)return;code+=k;dots();
+ if(code.length<4)return;setTimeout(()=>{
+  if(setMode===1){first=code;code='';setMode=2;dots();$('#lockMsg').textContent='أعد الرمز مرة ثانية للتأكيد';return}
+  if(setMode===2){if(code===first){S.pin=hp(code);S.locked=false;save();$('#lock').classList.add('hide');toast('انحفظ الرمز، والقفل شغّال')}else{setMode=1;first='';code='';dots();$('#lockMsg').textContent='الرمزين مختلفين، اختار من جديد'}return}
+  if(hp(code)===S.pin){S.locked=false;save();$('#lock').classList.add('hide');idle=Date.now()}else{const d=$('#dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');$('#lockMsg').textContent='الرمز غلط، جرّب مرة ثانية'}
+  code='';dots()},120)}
+$('#pad').onclick=e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)};
+document.addEventListener('keydown',e=>{if($('#lock').classList.contains('hide'))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')});
+$('#bLock').onclick=()=>S.pin?lockNow(false):lockNow(true);
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>idle=Date.now(),{passive:true}));
+setInterval(()=>{if(S.pin&&(S.idleMin||5)>0&&$('#lock').classList.contains('hide')&&Date.now()-idle>(S.idleMin||5)*60e3)lockNow(false)},5e3);
+if(S.pin&&S.locked)lockNow(false);
+
+/* ---- views + notes + themes ---- */
+S.notes=S.notes||[];
+const TH=[['mint','#12b07a'],['sky','#2f8be6'],['peach','#f27a4b'],['rose','#e0598b'],['lav','#7b6cf0']];
+const applyTh=()=>{document.body.dataset.th=S.th||'mint';$('#ths').innerHTML=TH.map(([k,c])=>`<button data-th="${k}" style="background:${c}" class="${(S.th||'mint')===k?'on':''}" aria-label="ثيم"></button>`).join('')};
+$('#ths').onclick=e=>{const b=e.target.closest('[data-th]');if(b){S.th=b.dataset.th;save();applyTh()}};applyTh();
+const show=v=>{['vHome','vNote','vER'].forEach(id=>$('#'+id).classList.toggle('hide',id!==v));scrollTo(0,0);if(v==='vHome')grid();if(v==='vER')render()};
+function grid(){const pend=S.cases.filter(c=>!c.done).length,red=S.cases.filter(c=>level(c)==='r').length;
+ $('#grid').innerHTML=`<button class="tile er" data-g="er"><span class="ic">🚑</span><b>جدول الطوارئ</b><span>${pend} معلقة${red?` · ${red} متأخرة`:''}</span></button>`+
+ S.notes.slice().sort((a,b)=>b.up-a.up).map(n=>`<button class="tile" data-g="${esc(n.id)}"><b>${esc(n.title||'بدون عنوان')}</b><span>${esc(n.body||'')}</span></button>`).join('')+
+ `<button class="tile new" data-g="new">+ ملاحظة جديدة</button>`}
+let cur=null;
+$('#grid').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
+ if(g==='er')return show('vER');
+ if(g==='new'){cur={id:'n'+Date.now(),title:'',body:'',up:Date.now()};S.notes.push(cur);save()}else cur=S.notes.find(n=>n.id===g);
+ $('#nTitle').value=cur.title;$('#nBody').value=cur.body;show('vNote');if(g==='new')$('#nTitle').focus()};
+const upd=()=>{if(!cur)return;cur.title=$('#nTitle').value;cur.body=$('#nBody').value;cur.up=Date.now();save()};
+$('#nTitle').oninput=upd;$('#nBody').oninput=upd;
+$('#nBack').onclick=()=>{if(cur&&!cur.title.trim()&&!cur.body.trim())S.notes=S.notes.filter(n=>n!==cur),save();show('vHome')};
+$('#nDel').onclick=()=>openDlg(`<h2>حذف الملاحظة؟</h2><div class="row"><button class="btn-p" style="background:var(--bad);border-color:var(--bad)" id="okND">احذف</button><button data-x>إلغاء</button></div>`)||($('#okND').onclick=()=>{S.notes=S.notes.filter(n=>n!==cur);save();closeDlg();show('vHome')});
+$('#erBack').onclick=()=>show('vHome');
+$('#bLock2').onclick=()=>$('#bLock').click();
+show('vHome');
+
+/* ---- excel ---- */
+let dl=null;try{window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{})}catch(e){}
+$('#bExp').onclick=()=>{openDlg(`<h2>تصدير إكسل</h2><p>وش تبغى تصدّر؟</p><div class="row"><button data-e="all">كل الحالات</button><button data-e="pend">المعلقة بس</button><button data-e="today">حالات اليوم</button></div><div class="row"><button data-x>إلغاء</button></div>`);
+ $('#dlg').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>exportX(b.dataset.e))};
+async function exportX(k){
+ try{
+  if(!window.XLSX)throw new Error('lib');
+  const d0=new Date();d0.setHours(0,0,0,0);
+  const L=S.cases.filter(c=>k==='all'||(k==='pend'?!c.done:c.at>=d0.getTime())).sort((a,b)=>a.at-b.at);
+  if(!L.length){closeDlg();return toast('ما فيه حالات للتصدير')}
+  const rows=[['اسم المريض','رقم الملف','نوع الحالة','شركة التأمين','وقت الإدخال','المدة','الحالة','ملاحظة']]
+   .concat(L.map(c=>[c.name,c.file,c.type,c.ins,stamp(c.at),fmt(age(c)),c.done?'تم الرفع':'معلقة',c.note||'']));
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[28,14,12,16,18,12,12,28].map(w=>({wch:w}));
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(wb,ws,'الحالات');
+  const p=x=>String(x).padStart(2,'0'),name=`حالات-الطوارئ-${d0.getFullYear()}-${p(d0.getMonth()+1)}-${p(d0.getDate())}.xlsx`;
+  if(dl){const data=XLSX.write(wb,{bookType:'xlsx',type:'array'});await dl.save({filename:name,data:new Uint8Array(data)})}
+  else XLSX.writeFile(wb,name);
+  closeDlg();toast('تم التصدير')
+ }catch(e){closeDlg();toast(e.message==='lib'?'مكتبة الإكسل ما حمّلت، تأكد من النت':'ما تم التصدير، حاول مرة ثانية')}}
+}
+</script>
+</body>
+</html>
