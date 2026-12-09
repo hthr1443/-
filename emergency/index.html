@@ -87,6 +87,7 @@ header p{margin:2px 0 0;opacity:.9;font-size:15px}
 .add label{display:block;font-size:14px;color:var(--mut);margin-bottom:2px}
 .add textarea{min-height:88px;resize:vertical}
 .add .full{grid-column:1/-1}
+.mic{flex:none;border-radius:999px;background:var(--pri2);border-color:var(--soft);font-weight:700}.mic.on{background:var(--bad);border-color:var(--bad);color:#fff;animation:pl 1s infinite}@keyframes pl{50%{opacity:.6}}
 .msg{grid-column:1/-1;font-size:15px;border-radius:12px;padding:8px 12px}
 .msg.w{background:#fff4d6}.msg.e{background:#fde8e6}
 .pv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:6px;margin:4px 0}.pv button{min-height:44px}
@@ -95,7 +96,7 @@ header p{margin:2px 0 0;opacity:.9;font-size:15px}
 </style>
 <main class="wrap">
 <form class="add" id="fAdd">
-  <div class="full"><label for="iPaste">الصق نص الإيميل كامل أو الاسم ورقم الملف، والموقع يفرزهم لحاله</label>
+  <div class="full"><div style="display:flex;justify-content:space-between;align-items:end;gap:8px"><label for="iPaste">الصق نص الإيميل كامل أو الاسم ورقم الملف، والموقع يفرزهم لحاله</label><button type="button" id="bMic" class="mic">🎤 قول الاسم والرقم</button></div><small id="micHint" class="hide" style="color:var(--mut)"></small>
     <textarea id="iPaste" placeholder="مثال: Patient Name: محمد أحمد   MRN: 552341"></textarea></div>
   <div class="full hide" id="prev"></div>
   <div><label for="iType">نوع الحالة</label><select id="iType"></select></div>
@@ -194,7 +195,9 @@ const msg=(t,k)=>{const m=$('#addMsg');m.className='msg '+k;m.innerHTML=t;m.clas
 const LBL=/(\b(er|opd|icu|ed|male|female)\b|patient\s*name|patient|name|mrn|m\.r\.n|file\s*(no|number|#)?|medical\s*record(\s*(no|number))?|record\s*no|id|dear|hi|hello|age|dob|اسم\s*المريض|اسم\s*المريضة|المريضة|المريض|الاسم|اسم|رقم\s*الملف|رقم\s*ملف|الملف|ملف|رقم|السلام\s*عليكم|مرحبا)\s*[:：\-]?/gi;
 const clean=t=>t.replace(LBL,' ').replace(/[^\p{L}\s'-]/gu,' ').replace(/\s+/g,' ').trim();
 const isFile=n=>n.length>=4&&n.length<=12&&!/^05\d{8}$/.test(n)&&!/^9665\d{8}$/.test(n);
-function smartParse(txt){const lines=txt.replace(/\r/g,'').split('\n');const out=[];let lastName='';
+const AD={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9};
+const ND=t=>t.replace(/[٠-٩۰-۹]/g,d=>AD[d]).replace(/(\d)\s+(?=\d)/g,'$1');
+function smartParse(txt){const lines=ND(txt).replace(/\r/g,'').split('\n');const out=[];let lastName='';
  lines.forEach(l=>{const nums=(l.match(/\d+/g)||[]).filter(isFile).filter(n=>!new RegExp('\\d'+n+'|'+n+'[-/.]\\d').test(l));
   const nm=clean(l);
   if(!nums.length){if(nm&&nm.split(' ').length>=2&&nm.length<40)lastName=nm;return}
@@ -296,6 +299,18 @@ $('#bSet').onclick=()=>{openDlg(`<h2>الإعدادات</h2>
  $('#sOk').onclick=()=>{S.red=Math.max(5,+$('#sRed').value||60);S.idleMin=Math.min(60,Math.max(1,+$('#sIdle').value||5));const t=$('#sTest').checked;const ch=t!==S.test;S.test=t;S.cases.forEach(c=>c.alerted=0);save();closeDlg();if(ch)location.reload();else render()};
  $('#sWipe').onclick=()=>{openDlg(`<h2>مسح كل الحالات؟</h2><p>كل الحالات بتنحذف نهائي.</p><div class="row"><button class="btn-p" style="background:var(--bad);border-color:var(--bad)" id="wOk">امسح</button><button data-x>إلغاء</button></div>`);$('#wOk').onclick=()=>{S.cases=[];save();render();closeDlg();toast('انمسحت')}}};
 $('#testbar').classList.toggle('hide',!S.test);
+
+/* ---- voice ---- */
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mb=$('#bMic'),hint=$('#micHint');
+ if(!SR){mb.addEventListener('click',()=>{hint.textContent='متصفحك ما يدعم الإدخال بالصوت هنا. اضغط على خانة اللصق واستخدم زر المايك 🎤 اللي في الكيبورد.';hint.classList.remove('hide')})}
+ else{let rec=null,on=false;
+  mb.onclick=()=>{if(on){rec&&rec.stop();return}
+   try{rec=new SR();rec.lang='ar-SA';rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=1}catch(e){hint.textContent='ما قدرت أشغّل المايك.';hint.classList.remove('hide');return}
+   rec.onstart=()=>{on=true;mb.classList.add('on');mb.textContent='🎙 أسمعك… قول الاسم بعده الرقم';hint.classList.add('hide')};
+   rec.onresult=e=>{const t=[...e.results].map(r=>r[0].transcript).join(' ').trim();if(!t)return;const ta=$('#iPaste');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+t;ta.dispatchEvent(new Event('input'));if(!PV.length){hint.textContent='سمعت: «'+t+'» بس ما لقيت رقم ملف. عيدها وقول الرقم واضح.';hint.classList.remove('hide')}};
+   rec.onerror=e=>{hint.textContent=e.error==='not-allowed'?'لازم تسمح للموقع يستخدم المايك من إعدادات المتصفح.':'ما وضح الصوت، جرّب مرة ثانية.';hint.classList.remove('hide')};
+   rec.onend=()=>{on=false;mb.classList.remove('on');mb.textContent='🎤 قول الاسم والرقم'};
+   try{rec.start()}catch(e){}}}}
 
 /* ---- hide names ---- */
 const hideBtn=()=>{document.body.classList.toggle('hn',!!S.hide);$('#bHide').textContent=S.hide?'👁 إظهار الأسماء':'🙈 إخفاء الأسماء'};hideBtn();
