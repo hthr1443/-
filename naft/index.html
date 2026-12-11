@@ -15132,6 +15132,33 @@ const DSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-12
 #ncO input.qc-expr{background:transparent!important;color:#fff3d1!important;border:0!important;border-radius:0!important;padding:2px 0!important;text-align:left!important;direction:ltr!important;font-size:26px!important;height:auto!important}
 #ncO .qc-gut,#ncO .qc-prev,#ncO .qc-h b,#ncO .qc-big b,#ncO .qc-stot{unicode-bidi:isolate}
 html.qc-open #natBtn{display:none!important}
+#ncO .qc-tip{margin:0;font-size:13.5px;color:var(--mute);background:var(--sf);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;line-height:1.7}
+#ncO .qc-nb{display:flex;flex-direction:column;gap:6px}
+#ncO .qc-nbh{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;padding:0 2px}
+#ncO .qc-nbh small{color:var(--gold2);font-weight:700}
+#ncO textarea.qc-ta.sm{min-height:120px;max-height:40vh}
+#ncO .qc-rows{display:flex;flex-direction:column;gap:6px}
+#ncO .qc-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:6px;align-items:center}
+#ncO .qc-r.ex{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}
+#ncO .qc-r input.qc-in{padding:9px 10px!important;font-size:15px}
+#ncO .qc-day{border:1px solid var(--line);background:var(--sf2);border-radius:10px;padding:8px 9px;font-size:12.5px;font-weight:700;color:var(--mute)}
+#ncO .qc-day[aria-pressed="true"]{background:var(--gold);border-color:var(--gold2);color:var(--ink)}
+#ncO .qc-x{border:0;background:none;color:var(--mute);font-size:16px;padding:4px 6px}
+#ncO .qc-add{align-self:flex-start;border:1px dashed var(--gold);background:transparent;border-radius:10px;padding:7px 12px;font-size:14px;color:var(--gold2);font-weight:700;margin-top:4px}
+#ncO .qc-days{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:6px}
+#ncO .qc-days[hidden]{display:none}
+#ncO .qc-days input.qc-in{width:80px;padding:7px 10px!important}
+#ncO .qc-bsum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+#ncO .qc-bsum div{background:var(--sf2);border-radius:12px;padding:9px 4px}
+#ncO .qc-bsum small{display:block;color:var(--mute);font-size:12px}
+#ncO .qc-bsum b{font-size:19px;display:block;unicode-bidi:isolate}
+#ncO .qc-bsum .sv{background:var(--ink);color:#fff3d1}
+#ncO .qc-bsum .sv small{color:#fff3d1aa}
+#ncO .qc-bsum .sv b{color:var(--gold)}
+#ncO .qc-bcmp[hidden]{display:none}
+#ncO table.qc-tb tr.best td{color:var(--good);font-weight:800}
+#ncO table.qc-tb tr.cur td{background:var(--sf2)}
+#ncO .qc-acts .qc-btn{padding:7px 11px;font-size:13.5px;flex:0 1 auto}
 </style>
 <script id="naft-calc-js">
 (()=>{'use strict';
@@ -15143,13 +15170,19 @@ let S=null,root=null,target=null,toastT=0,lineH=30;
 
 /* ===== الحالة ===== */
 function seedSheet(){return {id:Date.now(),t:'ميزانية الشهر',b:'الراتب 6800\nايجار -750\nملابس -150\nامي -300\nنت -200\nاوبر 30*30'}}
+function seedBud(){const base=()=>[{l:'ايجار السكن',v:'750'},{l:'ملابس',v:'150'},{l:'امي',v:'300'},{l:'النت',v:'200'}];
+ return {sel:0,goal:'86000',list:[
+  {id:1,n:'أوبر بسيارة إيجار',days:'30',inc:[{l:'الراتب',v:'6800',d:false},{l:'أوبر',v:'30',d:true}],exp:base().concat([{l:'إيجار السيارة',v:'2000'}])},
+  {id:2,n:'أوبر بسيارتي',days:'30',inc:[{l:'الراتب',v:'6800',d:false}],exp:base()}]}}
 function load(){const x=J(KEY,{})||{};
  S={tab:x.tab||'calc',sci:!!x.sci,ar:!!x.ar,expr:x.expr||'',fresh:false,hist:A(x.hist).slice(0,40),tape:A(x.tape).slice(0,300),
   goal:Object.assign({m:'',t:'',c:'',m2:''},x.goal||{}),recent:A(x.recent).length?A(x.recent).slice(0,6):[4300,4500,5400,6400,6800],
   fx:{list:A(x.fx&&x.fx.list).length?x.fx.list:[{n:'ليرة تركية',r:'',at:0}],sel:+(x.fx&&x.fx.sel)||0},
-  sheets:A(x.sheets).length?x.sheets:[seedSheet()],sh:+x.sh||0};
+  sheets:A(x.sheets).length?x.sheets:[seedSheet()],sh:+x.sh||0,
+  bud:x.bud&&A(x.bud.list).length?x.bud:seedBud(),tn:Object.assign(x.bud?{}:{'bud:2':'# أوبر ٦٠ يومياً لمصروفي، ما تنحسب\n# الشغل الكثير يستهلك سيارتي الجديدة'},x.tn||{})};
+ if(S.bud.sel>=S.bud.list.length)S.bud.sel=0;
  if(S.sh>=S.sheets.length)S.sh=0;if(S.fx.sel>=S.fx.list.length)S.fx.sel=0}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({tab:S.tab,sci:S.sci,ar:S.ar,expr:S.expr,hist:S.hist,tape:S.tape,goal:S.goal,recent:S.recent,fx:S.fx,sheets:S.sheets,sh:S.sh}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({tab:S.tab,sci:S.sci,ar:S.ar,expr:S.expr,hist:S.hist,tape:S.tape,goal:S.goal,recent:S.recent,fx:S.fx,sheets:S.sheets,sh:S.sh,bud:S.bud,tn:S.tn}))}catch(e){}}
 
 /* ===== فهم الكتابة: أرقام عربية وكلمات زي «ضرب» و«زايد» ===== */
 const WORDS={'زايد':'+','زائد':'+','زيد':'+','و':'+','ناقص':'-','نقص':'-','الا':'-','إلا':'-','ضرب':'*','ضربت':'*','في':'*','x':'*','X':'*','على':'/','علي':'/','تقسيم':'/','قسمة':'/','بالمية':'%','بالمئة':'%','بالميه':'%','بالمائة':'%','أس':'^','اس':'^','جذر':'√'};
@@ -15229,7 +15262,8 @@ function insertInto(text){if(!canInsert())return;const el=target;close();
  el.dispatchEvent(new Event('input',{bubbles:true}));try{el.focus()}catch(e){}}
 
 /* ===== البناء ===== */
-const TABS=[['calc','🧮','الحاسبة'],['tape','🧾','الشريط'],['goal','🎯','الادخار'],['fx','💱','العملات'],['notes','📝','دفتر الحساب']];
+const TABS=[['calc','🧮','الحاسبة'],['bud','💰','حسبتي'],['goal','🎯','الادخار'],['tape','🧾','الشريط'],['fx','💱','العملات'],['notes','📝','الدفتر']];
+const NB=k=>'<div class="qc-nb"><div class="qc-nbh"><b>📝 ملاحظات</b><small class="qc-nbt qc-num"></small></div><div class="qc-sheet"><textarea class="qc-ta sm" data-nbk="'+k+'" wrap="off" spellcheck="false" placeholder="اكتب ملاحظاتك هنا… وأي رقم تكتبه ينحسب لحاله" aria-label="ملاحظات"></textarea><div class="qc-gut qc-num" aria-hidden="true"></div></div></div>';
 function build(){
  root=document.createElement('div');root.id='ncO';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','الحاسبة');
  root.innerHTML='<header class="qc-hd"><button class="qc-ib" data-a="close" aria-label="إغلاق">✕</button><h1>الحاسبة</h1><button class="qc-ib qc-num" data-a="digits" aria-label="شكل الأرقام" title="أرقام عربية أو إنجليزية"></button></header>'+
@@ -15237,13 +15271,29 @@ function build(){
  '<main class="qc-bd"><div class="qc-main">'+
  /* الحاسبة */
  '<section class="qc-p" data-p="calc">'+
-  '<div class="qc-disp"><div class="qc-dtop"><small>اكتب أو اضغط · تفهم «٣٥ ضرب ٣٠»</small><button data-a="type">⌨︎ كتابة</button></div>'+
+  '<div class="qc-disp"><div class="qc-dtop"><small>تفهم «٣٥ ضرب ٣٠» و«١٠٪»</small><button data-a="type">⌨︎ كتابة</button></div>'+
   '<input class="qc-expr qc-num" id="ncExpr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0" aria-label="العملية">'+
   '<div class="qc-prev qc-num dim" aria-live="polite"></div></div>'+
   '<div class="qc-acts" data-res></div>'+
   '<div class="qc-keys qc-sci" hidden></div><div class="qc-keys qc-basic"></div>'+
   '<div class="qc-row" style="justify-content:space-between"><button class="qc-btn gh" data-a="sci"></button><button class="qc-btn gh" data-a="hclr">مسح السجل</button></div>'+
+  NB('calc')+
   '<div class="qc-card"><h3>السجل</h3><div class="qc-hist"></div></div>'+
+ '</section>'+
+ /* حسبتي */
+ '<section class="qc-p" data-p="bud">'+
+  '<p class="qc-tip">💡 اكتب دخلك ومصاريفك، ويطلع لك كم يبقى لك وكم شهر توصل هدفك. وتقدر تسوي أكثر من خطة وتقارن بينها.</p>'+
+  '<div class="qc-chips qc-scn"></div>'+
+  '<input class="qc-in qc-title" data-bn placeholder="اسم الخطة" aria-label="اسم الخطة">'+
+  '<div class="qc-card"><h3>الدخل بالشهر</h3><div class="qc-rows" data-rows="inc"></div>'+
+  '<div class="qc-days" hidden>أيام الشغل بالشهر <input class="qc-in qc-num" data-bd inputmode="numeric" placeholder="30" aria-label="أيام الشغل"> <span>(للدخل اليومي)</span></div>'+
+  '<button class="qc-add" data-a="addinc">＋ دخل</button></div>'+
+  '<div class="qc-card"><h3>المصاريف بالشهر</h3><div class="qc-rows" data-rows="exp"></div><button class="qc-add" data-a="addexp">＋ مصروف</button></div>'+
+  '<div class="qc-bsum"></div>'+
+  '<div class="qc-card"><h3>🎯 هدفك</h3><input class="qc-in qc-num" data-bg inputmode="decimal" placeholder="86000" aria-label="الهدف"><div class="qc-bgoal" style="margin-top:10px"></div></div>'+
+  '<div class="qc-card qc-bcmp"></div>'+
+  NB('bud')+
+  '<div class="qc-acts"><button class="qc-btn" data-a="bcopy">نسخ</button><button class="qc-btn" data-a="bnaft">💾 ملاحظة بنفط</button><button class="qc-btn" data-a="bgoal">🎯 افتح بالادخار</button><button class="qc-btn" data-a="bdel">حذف الخطة</button></div>'+
  '</section>'+
  /* الشريط */
  '<section class="qc-p" data-p="tape">'+
@@ -15253,6 +15303,7 @@ function build(){
   '<button class="qc-btn ok" data-a="tplus">زايد +</button><button class="qc-btn no" data-a="tminus">ناقص −</button></div></div>'+
   '<div class="qc-card"><div class="qc-tl"></div></div>'+
   '<div class="qc-acts"><button class="qc-btn" data-a="tundo">↩︎ تراجع</button><button class="qc-btn" data-a="tcopy">نسخ</button><button class="qc-btn" data-a="tsheet">📝 للدفتر</button><button class="qc-btn" data-a="tnaft">💾 ملاحظة بنفط</button><button class="qc-btn" data-a="tclr">تصفير</button></div>'+
+  NB('tape')+
  '</section>'+
  /* الادخار */
  '<section class="qc-p" data-p="goal">'+
@@ -15264,6 +15315,7 @@ function build(){
   '<label class="qc-f">قارن بمبلغ ثاني (اختياري)<input class="qc-in qc-num" data-g="m2" inputmode="decimal" placeholder="5400"></label></div></div>'+
   '<div class="qc-card qc-gout"></div>'+
   '<div class="qc-acts"><button class="qc-btn" data-a="gsheet">📝 للدفتر</button><button class="qc-btn" data-a="gnaft">💾 ملاحظة بنفط</button><button class="qc-btn" data-a="gcopy">نسخ</button></div>'+
+  NB('goal')+
  '</section>'+
  /* العملات */
  '<section class="qc-p" data-p="fx">'+
@@ -15273,6 +15325,7 @@ function build(){
   '<div class="qc-row"><label class="qc-f">اسمها<input class="qc-in" data-fx="name" placeholder="ليرة تركية"></label><label class="qc-f">الواحدة = كم ريال؟<input class="qc-in qc-num" data-fx="rate" inputmode="decimal" placeholder="0.086"></label></div>'+
   '<div class="qc-fx" style="margin-top:8px"><label class="qc-f qc-cname">المبلغ<input class="qc-in qc-num" data-fx="amt" inputmode="decimal" placeholder="510"></label><span class="qc-hint" style="padding-bottom:12px">⇄</span><label class="qc-f">ريال سعودي<input class="qc-in qc-num" data-fx="amtsar" inputmode="decimal"></label></div>'+
   '<p class="qc-hint qc-rateat" style="margin-top:8px"></p></div>'+
+  NB('fx')+
  '</section>'+
  /* دفتر الحساب */
  '<section class="qc-p" data-p="notes">'+
@@ -15293,6 +15346,7 @@ function build(){
  root.querySelector('#ncTapeIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tapeAdd(1)}});
  const ta=root.querySelector('#ncSheetB'),gut=root.querySelector('.qc-gut');
  ta.addEventListener('scroll',()=>{gut.scrollTop=ta.scrollTop});
+ root.addEventListener('scroll',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.nbk!=null){const g=t.parentNode.querySelector('.qc-gut');if(g)g.scrollTop=t.scrollTop}},true);
  root.tabIndex=-1;root.addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey)e.stopPropagation()});
  window.addEventListener('resize',()=>{if(root.classList.contains('on'))layout()})}
 
@@ -15310,7 +15364,51 @@ function show(){let t=S.tab;if(root.classList.contains('wide')&&t==='notes')t='c
  renderAll()}
 function go(t){S.tab=t;save();show();const tb=root.querySelector('.qc-tab[data-t="'+t+'"]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});
  if(t==='notes'&&root.classList.contains('wide')){root.querySelector('#ncSheetB').focus()}}
-function renderAll(){renderCalc();renderTape();renderGoal();renderFx();renderNotes()}
+function renderAll(){renderCalc();renderBud();renderTape();renderGoal();renderFx();renderNotes();renderNB(root)}
+
+/* ===== ملاحظات كل قسم: الأرقام تنحسب لحالها ===== */
+function renderNB(box){box.querySelectorAll('textarea[data-nbk]').forEach(ta=>{const v=S.tn[ta.dataset.nbk]||'';if(document.activeElement!==ta&&ta.value!==v)ta.value=v;nbGut(ta)})}
+function nbGut(ta){const box=ta.closest('.qc-nb');if(!box)return;const g=box.querySelector('.qc-gut'),r=sheetCalc(ta.value);
+ g.innerHTML=r.vals.map(v=>'<div'+(v!=null&&v<0?' class="neg"':'')+'>'+(v==null?'':fmt(v))+'</div>').join('');g.scrollTop=ta.scrollTop;
+ box.querySelector('.qc-nbt').textContent=r.n>1?'المجموع '+fmt(r.tot):''}
+function tabNote(k){const t=(S.tn[k]||'').trim();return t?'\n\nملاحظات:\n'+t:''}
+
+/* ===== حسبتي: الدخل والمصاريف والخطط ===== */
+function scn(){return S.bud.list[S.bud.sel]||S.bud.list[0]}
+function budCalc(s){const days=lineVal(s.days)||30;let inc=0,exp=0;
+ A(s.inc).forEach(r=>{const v=lineVal(r.v);if(v!=null)inc+=r.d?v*days:v});A(s.exp).forEach(r=>{const v=lineVal(r.v);if(v!=null)exp+=v});
+ return {inc:clean(inc),exp:clean(exp),sv:clean(inc-exp),days}}
+function rowHTML(k,r,i){return '<div class="qc-r'+(k==='exp'?' ex':'')+'"><input class="qc-in" data-bk="'+k+'" data-bi="'+i+'" data-bf="l" value="'+esc(r.l)+'" placeholder="'+(k==='inc'?'مثلاً: الراتب':'مثلاً: الإيجار')+'" aria-label="البند">'+
+ '<input class="qc-in qc-num" data-bk="'+k+'" data-bi="'+i+'" data-bf="v" value="'+esc(r.v)+'" inputmode="decimal" placeholder="0" aria-label="المبلغ">'+
+ (k==='inc'?'<button class="qc-day" data-a="daily" data-bi="'+i+'" aria-pressed="'+(!!r.d)+'" title="المبلغ يومي ويتضرب في أيام الشغل">يومي</button>':'')+
+ '<button class="qc-x" data-a="rdel" data-bk="'+k+'" data-bi="'+i+'" aria-label="حذف">✕</button></div>'}
+function renderBud(){if(!root)return;const p=root.querySelector('[data-p=bud]'),s=scn();
+ p.querySelector('.qc-scn').innerHTML=S.bud.list.map((x,i)=>'<button class="qc-chip'+(i===S.bud.sel?' on':'')+'" data-scn="'+i+'">'+esc(x.n||'خطة '+(i+1))+'</button>').join('')+'<button class="qc-chip" data-a="scnadd">＋ خطة ثانية</button>';
+ const nm=p.querySelector('[data-bn]');if(document.activeElement!==nm)nm.value=s.n||'';
+ p.querySelector('[data-rows=inc]').innerHTML=A(s.inc).map((r,i)=>rowHTML('inc',r,i)).join('')||'<div class="qc-empty">ضيف دخلك</div>';
+ p.querySelector('[data-rows=exp]').innerHTML=A(s.exp).map((r,i)=>rowHTML('exp',r,i)).join('')||'<div class="qc-empty">ضيف مصاريفك</div>';
+ const g=p.querySelector('[data-bg]');if(document.activeElement!==g)g.value=S.bud.goal||'';
+ const ta=p.querySelector('textarea[data-nbk]');ta.dataset.nbk='bud:'+s.id;ta.value=S.tn[ta.dataset.nbk]||'';nbGut(ta);
+ budSum()}
+function budSum(){const p=root.querySelector('[data-p=bud]'),s=scn(),r=budCalc(s);
+ p.querySelector('.qc-days').hidden=!A(s.inc).some(x=>x.d);
+ const dI=p.querySelector('[data-bd]');if(document.activeElement!==dI)dI.value=s.days||'30';
+ p.querySelector('.qc-bsum').innerHTML='<div><small>الدخل</small><b class="qc-num">'+fmt(r.inc)+'</b></div><div><small>المصاريف</small><b class="qc-num">'+fmt(r.exp)+'</b></div><div class="sv"><small>يبقى لك</small><b class="qc-num">'+fmt(r.sv)+'</b></div>';
+ const goal=lineVal(S.bud.goal),out=p.querySelector('.qc-bgoal');
+ if(!(goal>0))out.innerHTML='<p class="qc-hint">اكتب المبلغ اللي تبي توصله، وأقول لك متى توصله.</p>';
+ else if(!(r.sv>0))out.innerHTML='<p class="qc-hint" style="color:var(--bad)">مصاريفك أكثر من دخلك أو تساويه، فما يبقى شي للادخار.</p>';
+ else{const m=Math.ceil(goal/r.sv);out.innerHTML='<p class="qc-goal-big">توصل بعد <em class="qc-num">'+fmt(m,1)+'</em> شهر</p><p class="qc-hint">'+dur(m)+' · تقريباً في <b>'+monthAt(m)+'</b></p>'}
+ const cmp=p.querySelector('.qc-bcmp');cmp.hidden=S.bud.list.length<2;if(cmp.hidden)return;
+ const rows=S.bud.list.map((x,i)=>{const c=budCalc(x);return {i,n:x.n||'خطة '+(i+1),sv:c.sv,m:goal>0&&c.sv>0?Math.ceil(goal/c.sv):null}});
+ const best=rows.filter(x=>x.m!=null).sort((a,b)=>a.m-b.m)[0];
+ cmp.innerHTML='<h3>مقارنة الخطط</h3><table class="qc-tb"><thead><tr><th>الخطة</th><th>يبقى بالشهر</th><th>توصل بعد</th></tr></thead><tbody>'+
+  rows.map(x=>'<tr class="'+(x.i===S.bud.sel?'cur ':'')+(best&&x.i===best.i?'best':'')+'" data-scn="'+x.i+'" style="cursor:pointer"><td>'+(best&&x.i===best.i?'⭐ ':'')+esc(x.n)+'</td><td class="qc-num">'+fmt(x.sv)+'</td><td>'+(x.m!=null?fmt(x.m,1)+' شهر':'—')+'</td></tr>').join('')+
+  '</tbody></table><p class="qc-hint" style="margin-top:6px">⭐ الأسرع توصل فيه. اضغط على أي خطة عشان تفتحها.</p>'}
+function budText(){const s=scn(),r=budCalc(s),goal=lineVal(S.bud.goal);
+ let t='الدخل:\n'+A(s.inc).map(x=>(x.l||'دخل')+' '+(x.v||0)+(x.d?' × '+r.days+' يوم':'')).join('\n')+'\n\nالمصاريف:\n'+A(s.exp).map(x=>(x.l||'مصروف')+' '+(x.v||0)).join('\n')+
+ '\n\nالدخل '+r.inc+' − المصاريف '+r.exp+' = يبقى '+r.sv+' بالشهر';
+ if(goal>0&&r.sv>0){const m=Math.ceil(goal/r.sv);t+='\nالهدف '+clean(goal)+': أوصله بعد '+m+' شهر ('+dur(m)+') تقريباً في '+monthAt(m)}
+ return t+tabNote('bud:'+s.id)}
 
 /* ===== الحاسبة العملية ===== */
 const isOp=c=>'+−×÷^'.includes(c);
@@ -15420,6 +15518,7 @@ function onClick(e){const t=e.target,q=s=>t.closest(s);let b;
  if(b=q('[data-rec]')){S.goal.m=b.dataset.rec;save();renderGoal();return}
  if(b=q('[data-cur]')){S.fx.sel=+b.dataset.cur;save();renderFx();fxConv('amt');return}
  if(b=q('[data-sh]')){S.sh=+b.dataset.sh;save();renderNotes();return}
+ if(b=q('[data-scn]')){S.bud.sel=+b.dataset.scn;save();renderBud();return}
  if(!(b=q('[data-a]')))return;const a=b.dataset.a,v=curVal();
  switch(a){
   case 'close':return close();
@@ -15434,13 +15533,23 @@ function onClick(e){const t=e.target,q=s=>t.closest(s);let b;
   case 'tplus':return tapeAdd(1);
   case 'tminus':return tapeAdd(-1);
   case 'tundo':S.tape.pop();save();renderTape();return;
-  case 'tcopy':copy(tapeText()+'\n= '+clean(tapeTot()));return;
+  case 'tcopy':copy(tapeText()+'\n= '+clean(tapeTot())+tabNote('tape'));return;
   case 'tsheet':if(!S.tape.length)return;{const s=sheet();s.b=(s.b&&!/\n$/.test(s.b)?s.b+'\n':s.b||'')+tapeText();save();renderNotes();toast('انضاف لدفتر الحساب ✓')}return;
-  case 'tnaft':if(S.tape.length)toNaft('🧾 حسبة '+new Date().toLocaleDateString('ar-SA',{day:'numeric',month:'long'}),tapeText()+'\n\n= المجموع: '+clean(tapeTot()));return;
+  case 'tnaft':if(S.tape.length)toNaft('🧾 حسبة '+new Date().toLocaleDateString('ar-SA',{day:'numeric',month:'long'}),tapeText()+'\n\n= المجموع: '+clean(tapeTot())+tabNote('tape'));return;
   case 'tclr':if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='متأكد؟';setTimeout(()=>{b.dataset.arm='';b.textContent='تصفير'},2500);return}S.tape=[];b.dataset.arm='';b.textContent='تصفير';save();renderTape();return;
   case 'gsheet':{const tx=goalText();if(tx)toSheet('# هدف الادخار\n'+tx.split('\n').map(l=>'# '+l).join('\n'))}return;
-  case 'gnaft':{const tx=goalText();if(tx)toNaft('🎯 هدف الادخار',tx)}return;
-  case 'gcopy':{const tx=goalText();if(tx)copy(tx)}return;
+  case 'gnaft':{const tx=goalText();if(tx)toNaft('🎯 هدف الادخار',tx+tabNote('goal'))}return;
+  case 'gcopy':{const tx=goalText();if(tx)copy(tx+tabNote('goal'))}return;
+  case 'scnadd':{const c=JSON.parse(JSON.stringify(scn()));c.id=Date.now();c.n='خطة '+(S.bud.list.length+1);S.bud.list.push(c);S.bud.sel=S.bud.list.length-1;save();renderBud();const n=root.querySelector('[data-bn]');n.focus();n.select();toast('نسخت الخطة الحالية، عدّل عليها');return}
+  case 'addinc':case 'addexp':{const k=a==='addinc'?'inc':'exp';scn()[k].push(k==='inc'?{l:'',v:'',d:false}:{l:'',v:''});save();renderBud();const r=root.querySelectorAll('[data-rows='+k+'] [data-bf=l]');r[r.length-1].focus();return}
+  case 'daily':{const r=scn().inc[+b.dataset.bi];if(r){r.d=!r.d;b.setAttribute('aria-pressed',String(r.d));save();budSum()}return}
+  case 'rdel':{scn()[b.dataset.bk].splice(+b.dataset.bi,1);save();renderBud();return}
+  case 'bcopy':copy(budText());return;
+  case 'bnaft':toNaft('💰 '+(scn().n||'حسبتي'),budText());return;
+  case 'bgoal':{const r=budCalc(scn());if(r.sv>0){S.goal.m=String(r.sv);S.goal.t=S.bud.goal||S.goal.t;save();go('goal')}else toast('ما يبقى شي للادخار في هالخطة')}return;
+  case 'bdel':if(S.bud.list.length<2){toast('لازم تبقى خطة وحدة على الأقل');return}
+   if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='متأكد؟';setTimeout(()=>{b.dataset.arm='';b.textContent='حذف الخطة'},2500);return}
+   delete S.tn['bud:'+scn().id];S.bud.list.splice(S.bud.sel,1);S.bud.sel=Math.max(0,S.bud.sel-1);b.dataset.arm='';b.textContent='حذف الخطة';save();renderBud();return;
   case 'curadd':S.fx.list.push({n:'',r:'',at:0});S.fx.sel=S.fx.list.length-1;save();renderFx();root.querySelector('[data-fx=name]').focus();return;
   case 'snew':S.sheets.push({id:Date.now(),t:'صفحة '+(S.sheets.length+1),b:''});S.sh=S.sheets.length-1;save();renderNotes();root.querySelector('#ncSheetB').focus();return;
   case 'scopy':copy(sheetText());return;
@@ -15452,6 +15561,11 @@ function onInput(e){const el=e.target;
  if(el.id==='ncExpr'){S.expr=el.value;S.fresh=false;save();renderCalc();return}
  if(el.dataset.g){S.goal[el.dataset.g]=el.value;save();renderGoal();if(el.dataset.g==='m')remember();return}
  if(el.dataset.fx){return fxInput(el)}
+ if(el.dataset.nbk){S.tn[el.dataset.nbk]=el.value;save();nbGut(el);return}
+ if(el.dataset.bk){const r=scn()[el.dataset.bk][+el.dataset.bi];if(r){r[el.dataset.bf]=el.value;save();budSum()}return}
+ if(el.hasAttribute('data-bn')){scn().n=el.value.slice(0,30);save();const c=root.querySelector('.qc-scn [data-scn="'+S.bud.sel+'"]');if(c)c.textContent=scn().n||'خطة';budSum();return}
+ if(el.hasAttribute('data-bg')){S.bud.goal=el.value;save();budSum();return}
+ if(el.hasAttribute('data-bd')){scn().days=el.value;save();budSum();return}
  if(el.id==='ncSheetT'){sheet().t=el.value.slice(0,40);save();const c=root.querySelector('.qc-sheets [data-sh="'+S.sh+'"]');if(c)c.textContent=sheet().t||'صفحة';return}
  if(el.id==='ncSheetB'){sheet().b=el.value;save();gutter();return}}
 function onKey(e){
@@ -15484,7 +15598,7 @@ if(!document.getElementById('ncO'))document.addEventListener('keydown',onKey,tru
 /* ===== كرت في «المزيد» — أول كرت عشان يكون قريب ===== */
 const CSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="7" fill="#142a3d"/><rect x="13.5" y="10" width="21" height="9" rx="2.5" fill="#f6dd92"/><g fill="#fff3d1"><rect x="13.5" y="23" width="5.5" height="5" rx="1.5"/><rect x="21.3" y="23" width="5.5" height="5" rx="1.5"/><rect x="13.5" y="30.5" width="5.5" height="5" rx="1.5"/><rect x="21.3" y="30.5" width="5.5" height="5" rx="1.5"/></g><rect x="29" y="23" width="5.5" height="12.5" rx="1.5" fill="#c9a24f"/></svg>';
 function paintCard(){const c=document.querySelector('.qc-mcard');if(!c)return;const x=J(KEY,{})||{},h=A(x.hist);
- c.innerHTML=CSVG+'<div><b>الحاسبة</b><small>حاسبة، شريط، هدف الادخار، عملات، ودفتر حساب</small></div>'+(h.length?'<em>'+esc(fmt(h[0].v))+'</em>':'')}
+ c.innerHTML=CSVG+'<div><b>الحاسبة</b><small>حاسبة، حسبتي، الادخار، الشريط، العملات، والدفتر</small></div>'+(h.length?'<em>'+esc(fmt(h[0].v))+'</em>':'')}
 (function(){const ms=document.getElementById('msheet');if(!ms)return;
  new MutationObserver(()=>{if(!ms.classList.contains('on'))return;setTimeout(()=>{let c=ms.querySelector('.qc-mcard');const w=ms.querySelector('.w-mcard'),g=ms.querySelector('.v22 .grid');const anchor=w||g;if(!anchor)return;
   if(!c){c=document.createElement('button');c.type='button';c.className='qc-mcard';c.setAttribute('aria-label','الحاسبة')}
