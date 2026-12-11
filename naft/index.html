@@ -10378,7 +10378,7 @@ var DB=null,AS=null,UID=null,LS_COL=null,BK_COL=null,st={on:false,busy:0,last:+(
 var CH=190000,FCH=19*1024*1024;
 /* مفاتيح ما ترتفع: مؤقتة أو حساسة (مفتاح Claude يبقى في جهازك بس) */
 var SKIP=/^naft\.(v1$|auth|where|guard|cloud|tr\.|comp\.cache|llm|claude\.key|ds\.key|or\.|ai\.prov|desk|ru\.|pencil|snd20$)/;
-function syncable(k){return /^naft/i.test(k)&&!SKIP.test(k)}
+function syncable(k){return (/^naft/i.test(k)&&!SKIP.test(k))||/^(mirror-items|erApprovals_v1|apv_|daftari-|cvad20|ee-)/.test(k)}
 var META={};try{META=JSON.parse(localStorage.getItem('naft.cloud.meta')||'{}')}catch(e){}
 function saveMeta(){try{_set.call(localStorage,'naft.cloud.meta',JSON.stringify(META))}catch(e){}}
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+':'+s.length}
