@@ -195,7 +195,7 @@ nav.tab a.on{color:var(--a);background:var(--a2)}
   <h2>صلوات اليوم</h2>
   <div class="days" id="days"></div>
   <div class="list" id="list"></div>
-  <p class="note">بالمسجد ١٠، بالبيت ٥، الفجر بالمسجد +٥، الصورة +٢. الأوقات للرياض وتقريبية.</p>
+  <p class="note">بالمسجد ١٠، بالبيت ٥، الفجر بالمسجد +٥، الصورة +٢. المسجد يتسجل لين ٥٠ دقيقة بعد الأذان، والبيت طول وقت الصلاة. الأوقات للرياض وتقريبية.</p>
  </section>
 
  <section id="wheelS">
@@ -281,6 +281,7 @@ function ptimes(s){
  const mg=noon+T(.833);
  return{fajr:noon-T(18.5),sun:noon-T(.833),dhuhr:noon+2/60,asr:noon+T(asrA),maghrib:mg,isha:mg+1.5};
 }
+const MOSQ=50,adhanTs=(d,pr)=>pd(d).getTime()+ptimes(d)[pr]*3600000;
 const hm=h=>{let H=Math.floor(h),Mi=Math.round((h-H)*60);if(Mi===60){H++;Mi=0}const pm=H>=12,h12=((H+11)%12)+1;return nf.format(h12)+":"+nf.format(Mi).padStart(2,nf.format(0))+(pm?" م":" ص")};
 
 const S={db:null,me:"",names:{p1:"معاذ",p2:"مشاري"},logs:new Map(),photos:new Map(),spins:new Map(),rewards:null,day:today(),week:wkOf(today()),edit:null,img:null,keepPh:false,place:"m",rot:0,spinning:false,ready:false};
@@ -337,8 +338,8 @@ function renderNow(){
  const c=current(),me=S.me,o=other(me),l=S.logs.get(key(c.d,me,c.pr)),ph=S.photos.get(key(c.d,me,c.pr));
  const ol=S.logs.get(key(c.d,o,c.pr)),oph=S.photos.get(key(c.d,o,c.pr));
  let h="";
- if(!l){h=`<div class="lbl">وقت صلاة</div><h2>${PRN[c.pr]}</h2><div class="tm">أذّن ${hm(c.pt[c.pr])}${c.d!==today()?" أمس":""}</div>
- <label class="big" for="camIn" data-pl="m">${IC.cam}صليت بالمسجد وأصوّر</label>
+ if(!l){const am=(Date.now()-adhanTs(c.d,c.pr))/60000,mo=am<=MOSQ,left=Math.max(1,Math.ceil(MOSQ-am));h=`<div class="lbl">وقت صلاة</div><h2>${PRN[c.pr]}</h2><div class="tm">أذّن ${hm(ptimes(c.d)[c.pr])}${c.d!==today()?" أمس":""}</div>
+ ${mo?`<label class="big" for="camIn" data-pl="m">${IC.cam}صليت بالمسجد وأصوّر</label><div class="tm" style="text-align:center;margin-top:6px">المسجد يقفل بعد ${nf.format(left)} دقيقة</div>`:`<div class="big" style="opacity:.45;cursor:not-allowed" aria-disabled="true">${IC.m}المسجد انقفل لهالصلاة</div><div class="tm" style="text-align:center;margin-top:6px">المسجد يتسجل لين ٥٠ دقيقة بعد الأذان بس</div>`}
  <label class="soft alt" for="camIn" data-pl="h" style="width:100%;margin-top:10px;cursor:pointer">${IC.h}صليت بالبيت وأصوّر</label><button class="soft miss" id="qX">${IC.x}ما صليت</button>
  <p class="note">تسجّلها وقتها بس، وبعد الحفظ ما تتعدل ولا تنحذف</p>`}
  else{h=`<div class="lbl">التالي</div><h2>${PRN[c.next.pr]}</h2><div class="tm">${c.next.tom?"بكرة ":""}${hm(c.next.at)}</div>
@@ -398,9 +399,9 @@ function renderAll(){renderHero();renderNow();renderDays();renderList();drawWhee
 async function exifTime(file){const b=new DataView(await file.slice(0,262144).arrayBuffer());if(b.byteLength<4||b.getUint16(0)!==0xFFD8)return null;let o=2;while(o+4<b.byteLength){const m=b.getUint16(o),len=b.getUint16(o+2);if(m===0xFFE1&&b.getUint32(o+4)===0x45786966){const t=o+10,le=b.getUint16(t)===0x4949,u16=x=>b.getUint16(x,le),u32=x=>b.getUint32(x,le);const rd=(ifd,want)=>{const n=u16(t+ifd);for(let i=0;i<n;i++){const e=t+ifd+2+i*12;if(u16(e)===want)return e}return-1};const str=e=>{let r="";const off=t+u32(e+8);for(let i=0;i<19;i++)r+=String.fromCharCode(b.getUint8(off+i));return r};const i0=u32(t+4);let dt=null;const ep=rd(i0,0x8769);if(ep>=0){const e=rd(u32(ep+8),0x9003);if(e>=0)dt=str(e)}if(!dt){const e=rd(i0,0x0132);if(e>=0)dt=str(e)}const g=dt&&dt.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);return g?new Date(+g[1],g[2]-1,+g[3],+g[4],+g[5],+g[6]).getTime():null}if((m&0xFF00)!==0xFF00)return null;o+=2+len}return null}
 async function shrink(file){if(/png|gif/i.test(file.type||""))throw new Error("shot");if(file.lastModified&&Date.now()-file.lastModified>15*60000)throw new Error("old");let et=null;try{et=await exifTime(file)}catch(e){}if(et&&Date.now()-et>20*60000)throw new Error("old");return shrink0(file)}
 function shrink0(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const sc=Math.min(1,720/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);let q=.72,o=c.toDataURL("image/jpeg",q);while(o.length>170000&&q>.3){q-=.1;o=c.toDataURL("image/jpeg",q)}res(o)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
-function wErr(x){if(x&&x.code==="invalid_argument")return"ما عندك صلاحية تسجل. معاذ يضيفك من زر المشاركة بصلاحية محرر";if(x&&x.code==="quota_exceeded")return"المساحة امتلت";if(x&&x.message==="old")return"الصورة قديمة، لازم تصوّر الحين من الكاميرا";if(x&&x.message==="shot")return"لازم صورة من الكاميرا، مو سكرين شوت";if(x&&x.message==="late")return"وقت هالصلاة راح، ما ينفع تسجلها الحين";if(x&&x.message==="locked")return"سجّلتها من قبل، وما تتعدل";if(x&&x.message==="img")return"ما قدرت أقرأ الصورة، جرّب ثانية";if(x&&x.message==="nodb")return"الحفظ يحتاج تكون داخل حسابك في Claude";return"ما انحفظت، تأكد من النت وجرّب ثانية"}
+function wErr(x){if(x&&x.code==="invalid_argument")return"ما عندك صلاحية تسجل. معاذ يضيفك من زر المشاركة بصلاحية محرر";if(x&&x.code==="quota_exceeded")return"المساحة امتلت";if(x&&x.message==="old")return"الصورة قديمة، لازم تصوّر الحين من الكاميرا";if(x&&x.message==="shot")return"لازم صورة من الكاميرا، مو سكرين شوت";if(x&&x.message==="mlate")return"المسجد انقفل، يتسجل لين ٥٠ دقيقة بعد الأذان بس";if(x&&x.message==="late")return"وقت هالصلاة راح، ما ينفع تسجلها الحين";if(x&&x.message==="locked")return"سجّلتها من قبل، وما تتعدل";if(x&&x.message==="img")return"ما قدرت أقرأ الصورة، جرّب ثانية";if(x&&x.message==="nodb")return"الحفظ يحتاج تكون داخل حسابك في Claude";return"ما انحفظت، تأكد من النت وجرّب ثانية"}
 async function saveLog(d,pr,place,img,keep){
- if(!S.db)throw new Error("nodb");{const c0=current();if(d!==c0.d||pr!==c0.pr)throw new Error("late");const k0=key(d,S.me,pr);if(S.logs.has(k0))throw new Error("locked");const ex=await S.db.doc("logs/"+k0).get();if(ex.exists)throw new Error("locked");}if(place==="x"){img=null;keep=false;if(S.photos.has(key(d,S.me,pr))){await S.db.doc("photos/"+key(d,S.me,pr)).delete();S.photos.delete(key(d,S.me,pr))}}
+ if(!S.db)throw new Error("nodb");{const c0=current();if(d!==c0.d||pr!==c0.pr)throw new Error("late");if(place==="m"&&(Date.now()-adhanTs(d,pr))/60000>MOSQ)throw new Error("mlate");const k0=key(d,S.me,pr);if(S.logs.has(k0))throw new Error("locked");const ex=await S.db.doc("logs/"+k0).get();if(ex.exists)throw new Error("locked");}if(place==="x"){img=null;keep=false;if(S.photos.has(key(d,S.me,pr))){await S.db.doc("photos/"+key(d,S.me,pr)).delete();S.photos.delete(key(d,S.me,pr))}}
  const k=key(d,S.me,pr),hasPh=!!img||!!keep,t=Date.now();
  if(img)await S.db.doc("photos/"+k).set({d,p:S.me,pr,wk:wkOf(d),img,t});
  const l={d,p:S.me,pr,wk:wkOf(d),place,ph:hasPh,t};
