@@ -283,7 +283,7 @@ function ptimes(s){
 }
 const hm=h=>{let H=Math.floor(h),Mi=Math.round((h-H)*60);if(Mi===60){H++;Mi=0}const pm=H>=12,h12=((H+11)%12)+1;return nf.format(h12)+":"+nf.format(Mi).padStart(2,nf.format(0))+(pm?" م":" ص")};
 
-const S={db:null,me:lget("salah_me")||"",names:{p1:"معاذ",p2:"مشاري"},logs:new Map(),photos:new Map(),spins:new Map(),rewards:null,day:today(),week:wkOf(today()),edit:null,img:null,keepPh:false,place:"m",rot:0,spinning:false,ready:false};
+const S={db:null,me:"",names:{p1:"معاذ",p2:"مشاري"},logs:new Map(),photos:new Map(),spins:new Map(),rewards:null,day:today(),week:wkOf(today()),edit:null,img:null,keepPh:false,place:"m",rot:0,spinning:false,ready:false};
 const nm=p=>S.names[p]||(p==="p1"?"معاذ":"مشاري");
 const other=p=>p==="p1"?"p2":"p1";
 const pts=l=>l.place==="x"?0:(l.place==="m"?10:5)+(l.place==="m"&&l.pr==="fajr"?5:0)+(l.ph?2:0);
@@ -300,15 +300,15 @@ setTheme(lget("salah_theme")||"garden");
 
 // gate + picker
 const GATE="1421";
-function afterGate(){$("gate").classList.add("hide");if(!S.me)showPicker()}
+function afterGate(){$("gate").classList.add("hide");if(!S.me&&S.idDone)showPicker()}
 function showPicker(){$("pk1").textContent=nm("p1");$("pk2").textContent=nm("p2");$("picker").classList.remove("hide")}
 function tryCode(){const v=$("gc").value.replace(/\D/g,"");if(v.length<4)return;if(v===GATE){lset("salah_ok","1");$("gc").blur();afterGate()}else{$("gerr").textContent="الرمز غلط";$("gc").value=""}}
 $("gc").addEventListener("input",tryCode);
 $("gateF").onsubmit=e=>{e.preventDefault();tryCode()};
 if(lget("salah_ok")==="1")afterGate();else setTimeout(()=>{try{$("gc").focus()}catch(e){}},200);
-function pickMe(p){S.me=p;lset("salah_me",p);$("picker").classList.add("hide");renderAll();toast("أهلاً "+nm(p))}
+function pickMe(p){if(S.locked||(S.me&&lget("salah_fixed"))){$("picker").classList.add("hide");return}S.me=p;lset("salah_fixed","1");lset("salah_me",p);$("picker").classList.add("hide");renderAll();toast("أهلاً "+nm(p))}
 $("pk1").onclick=()=>pickMe("p1");$("pk2").onclick=()=>pickMe("p2");
-$("whoB").onclick=showPicker;
+$("whoB").onclick=()=>{if(S.locked||S.me){toast("اسمك مربوط بحسابك وما يتغير");return}showPicker()};
 
 // computations
 const has=(d,p,pr)=>{const l=S.logs.get(key(d,p,pr));return!!l&&l.place!=="x"};
@@ -333,32 +333,33 @@ function renderHero(){
  const h=new Date().getHours();$("hello").textContent=(h<12?"صباح الخير":"مساء الخير")+(S.me?" يا "+nm(S.me):"");
 }
 function renderNow(){
- const el=$("now");if(!S.me){el.innerHTML=`<div class="lbl">قبل ما تبدأ</div><h2>مين أنت؟</h2><button class="big" id="nowPick">اختر اسمك</button>`;$("nowPick").onclick=showPicker;return}
+ const el=$("now");if(!S.me){if(!S.idDone){el.innerHTML=`<div class="lbl">لحظة</div><h2>جاري التعرّف عليك…</h2>`;return}el.innerHTML=`<div class="lbl">قبل ما تبدأ</div><h2>مين أنت؟</h2><button class="big" id="nowPick">اختر اسمك</button>`;$("nowPick").onclick=showPicker;return}
  const c=current(),me=S.me,o=other(me),l=S.logs.get(key(c.d,me,c.pr)),ph=S.photos.get(key(c.d,me,c.pr));
  const ol=S.logs.get(key(c.d,o,c.pr)),oph=S.photos.get(key(c.d,o,c.pr));
  let h="";
  if(!l){h=`<div class="lbl">وقت صلاة</div><h2>${PRN[c.pr]}</h2><div class="tm">أذّن ${hm(c.pt[c.pr])}${c.d!==today()?" أمس":""}</div>
  <label class="big" for="camIn" data-pl="m">${IC.cam}صليت بالمسجد وأصوّر</label>
  <label class="soft alt" for="camIn" data-pl="h" style="width:100%;margin-top:10px;cursor:pointer">${IC.h}صليت بالبيت وأصوّر</label><button class="soft miss" id="qX">${IC.x}ما صليت</button>
- <button class="altcam" id="altCam">${lget("salah_alt")?"رجّع فتح الكاميرا مباشرة":"الكاميرا ما تفتح عندك؟ اضغط هنا"}</button>`}
+ <p class="note">تسجّلها وقتها بس، وبعد الحفظ ما تتعدل ولا تنحذف</p>`}
  else{h=`<div class="lbl">التالي</div><h2>${PRN[c.next.pr]}</h2><div class="tm">${c.next.tom?"بكرة ":""}${hm(c.next.at)}</div>
  <div class="done">${ph?`<img src="${esc(ph.img)}" alt="" data-ph="${esc(key(c.d,me,c.pr))}">`:IC.ok.replace("<svg",'<svg width="40" height="40" style="color:var(--a)"')}<div><b>${l.place==="x"?"سجّلت إنك ما صليت "+PRN[c.pr]:"سجّلت "+PRN[c.pr]+" "+(l.place==="m"?"بالمسجد":"بالبيت")}</b><div class="tm">${l.place==="x"?"الجاية إن شاء الله":"تقبّل الله"}</div></div></div>
- ${!l.ph&&l.place!=="x"?`<label class="soft" for="camIn" data-pl="${l.place}" style="margin-top:10px;cursor:pointer">${IC.cam}أضف صورة (+٢)</label>`:""}`}
+`}
  h+=`<div class="bro"><span class="dot ${ol&&ol.place!=="x"?"on":""}"></span><div style="flex:1">${esc(nm(o))}: ${ol?(ol.place==="x"?"ما صلّى "+PRN[c.pr]:ol.place==="m"?"صلّى "+PRN[c.pr]+" بالمسجد":"صلّى "+PRN[c.pr]+" بالبيت"):"ما سجّل "+PRN[c.pr]+" للحين"}</div>${oph?`<img src="${esc(oph.img)}" alt="صورة ${esc(nm(o))}" data-ph="${esc(key(c.d,o,c.pr))}">`:""}</div>`;
  el.innerHTML=h;
  el.querySelectorAll("label[data-pl]").forEach(b=>b.onclick=()=>{S.pend={c,place:b.dataset.pl}});
- const ac=$("altCam");if(ac)ac.onclick=()=>{lset("salah_alt",lget("salah_alt")?"":"1");applyAlt();renderNow();toast(lget("salah_alt")?"الحين يطلع لك اختيار الكاميرا، اختر الكاميرا وصوّر":"رجع فتح الكاميرا مباشرة")};
- const qx=$("qX");if(qx)qx.onclick=()=>quickNo(c,"x");
+ const qx=$("qX");if(qx)qx.onclick=()=>{if(qx.dataset.sure){qx.disabled=true;quickNo(c,"x");return}qx.dataset.sure="1";qx.textContent="متأكد؟ ما تتعدل بعدين، اضغط مرة ثانية";setTimeout(()=>{if(qx.isConnected&&!qx.disabled){delete qx.dataset.sure;qx.innerHTML=IC.x+"ما صليت"}},5000)};
 }
 function renderDays(){
  const t=today();let h="";
  for(let i=6;i>=0;i--){const d=add(t,-i);h+=`<button data-d="${d}" aria-current="${d===S.day}"><small>${i===0?"اليوم":i===1?"أمس":DN[pd(d).getDay()]}</small><b>${nf.format(pd(d).getDate())}</b><i class="${S.me&&dayFull(S.me,d)?"f":""}"></i></button>`}
  $("days").innerHTML=h;
 }
+const PI=Object.fromEntries(PR.map(([id],i)=>[id,i]));
+function slot(d,id){const c=current();if(d===c.d&&id===c.pr)return"now";if(d<c.d||(d===c.d&&PI[id]<PI[c.pr]))return"past";return"later"}
 function chip(p,d,id){
- const l=S.logs.get(key(d,p,id)),ph=S.photos.get(key(d,p,id)),mine=p===S.me,tag=mine?"button":"div",at=mine?` data-pr="${id}"`:"";
- if(!l)return mine?`<button class="chip no" data-pr="${id}">سجّل</button>`:`<div class="chip wait">لسا</div>`;
- return`<${tag} class="chip ${l.place}"${at}>${IC[l.place]}${l.place==="m"?"مسجد":l.place==="h"?"بيت":"ما صلّى"}${ph?`<img src="${esc(ph.img)}" alt="" data-ph="${esc(key(d,p,id))}">`:""}</${tag}>`;
+ const l=S.logs.get(key(d,p,id)),ph=S.photos.get(key(d,p,id));
+ if(!l){const st=slot(d,id);if(st==="now")return p===S.me?`<button class="chip no" data-now="1">سجّل الحين</button>`:`<div class="chip wait">لسا</div>`;if(st==="past")return`<div class="chip x">${IC.x}فاتت</div>`;return`<div class="chip wait">لسا</div>`}
+ return`<div class="chip ${l.place}">${IC[l.place]}${l.place==="m"?"مسجد":l.place==="h"?"بيت":"ما صلّى"}${ph?`<img src="${esc(ph.img)}" alt="" data-ph="${esc(key(d,p,id))}">`:""}</div>`;
 }
 function renderList(){
  const d=S.day,me=S.me||"p1",o=other(me),pt=ptimes(d);
@@ -394,10 +395,12 @@ function renderBoard(){
 function renderAll(){renderHero();renderNow();renderDays();renderList();drawWheel();renderWheel();renderBoard()}
 
 // photos
-function shrink(file){return new Promise((res,rej)=>{if(file.lastModified&&Date.now()-file.lastModified>15*60000){rej(new Error("old"));return}const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const sc=Math.min(1,720/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);let q=.72,o=c.toDataURL("image/jpeg",q);while(o.length>170000&&q>.3){q-=.1;o=c.toDataURL("image/jpeg",q)}res(o)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
-function wErr(x){if(x&&x.code==="invalid_argument")return"ما عندك صلاحية تسجل. معاذ يضيفك من زر المشاركة بصلاحية محرر";if(x&&x.code==="quota_exceeded")return"المساحة امتلت";if(x&&x.message==="old")return"الصورة قديمة، صوّر الحين من الكاميرا";if(x&&x.message==="img")return"ما قدرت أقرأ الصورة، جرّب ثانية";if(x&&x.message==="nodb")return"الحفظ يحتاج تكون داخل حسابك في Claude";return"ما انحفظت، تأكد من النت وجرّب ثانية"}
+async function exifTime(file){const b=new DataView(await file.slice(0,262144).arrayBuffer());if(b.byteLength<4||b.getUint16(0)!==0xFFD8)return null;let o=2;while(o+4<b.byteLength){const m=b.getUint16(o),len=b.getUint16(o+2);if(m===0xFFE1&&b.getUint32(o+4)===0x45786966){const t=o+10,le=b.getUint16(t)===0x4949,u16=x=>b.getUint16(x,le),u32=x=>b.getUint32(x,le);const rd=(ifd,want)=>{const n=u16(t+ifd);for(let i=0;i<n;i++){const e=t+ifd+2+i*12;if(u16(e)===want)return e}return-1};const str=e=>{let r="";const off=t+u32(e+8);for(let i=0;i<19;i++)r+=String.fromCharCode(b.getUint8(off+i));return r};const i0=u32(t+4);let dt=null;const ep=rd(i0,0x8769);if(ep>=0){const e=rd(u32(ep+8),0x9003);if(e>=0)dt=str(e)}if(!dt){const e=rd(i0,0x0132);if(e>=0)dt=str(e)}const g=dt&&dt.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);return g?new Date(+g[1],g[2]-1,+g[3],+g[4],+g[5],+g[6]).getTime():null}if((m&0xFF00)!==0xFF00)return null;o+=2+len}return null}
+async function shrink(file){if(/png|gif/i.test(file.type||""))throw new Error("shot");if(file.lastModified&&Date.now()-file.lastModified>15*60000)throw new Error("old");let et=null;try{et=await exifTime(file)}catch(e){}if(et&&Date.now()-et>20*60000)throw new Error("old");return shrink0(file)}
+function shrink0(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const sc=Math.min(1,720/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);let q=.72,o=c.toDataURL("image/jpeg",q);while(o.length>170000&&q>.3){q-=.1;o=c.toDataURL("image/jpeg",q)}res(o)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
+function wErr(x){if(x&&x.code==="invalid_argument")return"ما عندك صلاحية تسجل. معاذ يضيفك من زر المشاركة بصلاحية محرر";if(x&&x.code==="quota_exceeded")return"المساحة امتلت";if(x&&x.message==="old")return"الصورة قديمة، لازم تصوّر الحين من الكاميرا";if(x&&x.message==="shot")return"لازم صورة من الكاميرا، مو سكرين شوت";if(x&&x.message==="late")return"وقت هالصلاة راح، ما ينفع تسجلها الحين";if(x&&x.message==="locked")return"سجّلتها من قبل، وما تتعدل";if(x&&x.message==="img")return"ما قدرت أقرأ الصورة، جرّب ثانية";if(x&&x.message==="nodb")return"الحفظ يحتاج تكون داخل حسابك في Claude";return"ما انحفظت، تأكد من النت وجرّب ثانية"}
 async function saveLog(d,pr,place,img,keep){
- if(!S.db)throw new Error("nodb");if(place==="x"){img=null;keep=false;if(S.photos.has(key(d,S.me,pr))){await S.db.doc("photos/"+key(d,S.me,pr)).delete();S.photos.delete(key(d,S.me,pr))}}
+ if(!S.db)throw new Error("nodb");{const c0=current();if(d!==c0.d||pr!==c0.pr)throw new Error("late");const k0=key(d,S.me,pr);if(S.logs.has(k0))throw new Error("locked");const ex=await S.db.doc("logs/"+k0).get();if(ex.exists)throw new Error("locked");}if(place==="x"){img=null;keep=false;if(S.photos.has(key(d,S.me,pr))){await S.db.doc("photos/"+key(d,S.me,pr)).delete();S.photos.delete(key(d,S.me,pr))}}
  const k=key(d,S.me,pr),hasPh=!!img||!!keep,t=Date.now();
  if(img)await S.db.doc("photos/"+k).set({d,p:S.me,pr,wk:wkOf(d),img,t});
  const l={d,p:S.me,pr,wk:wkOf(d),place,ph:hasPh,t};
@@ -406,7 +409,7 @@ async function saveLog(d,pr,place,img,keep){
 }
 const cheer=(pr,place)=>place==="x"?"انسجلت، الجاية إن شاء الله":pr==="fajr"&&place==="m"?"فجر بالمسجد، الله يتقبّل منك":"تقبّل الله";
 async function quick(e,c,place,_){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;toast("جاري الحفظ…");try{const img=await shrink(f);await saveLog(c.d,c.pr,place,img,false);toast(cheer(c.pr,place)+" (+"+nf.format(pts({place,pr:c.pr,ph:1}))+")");renderAll()}catch(x){toast(wErr(x))}}
-function applyAlt(){for(const id of["camIn","fSheet"]){const i=$(id);if(!i)continue;if(lget("salah_alt"))i.removeAttribute("capture");else i.setAttribute("capture","environment")}}
+function applyAlt(){lset("salah_alt","");for(const id of["camIn","fSheet"]){const i=$(id);if(i)i.setAttribute("capture","environment")}}
 applyAlt();
 $("camIn").onchange=e=>{const p=S.pend;if(!p){e.target.value="";return}S.pend=null;quick(e,p.c,p.place,true)};
 async function quickNo(c,place){try{await saveLog(c.d,c.pr,place,null,false);toast(cheer(c.pr,place));renderAll()}catch(x){toast(wErr(x))}}
@@ -414,7 +417,7 @@ async function quickNo(c,place){try{await saveLog(c.d,c.pr,place,null,false);toa
 // events
 document.addEventListener("click",e=>{const im=e.target.closest("img[data-ph]");if(im){e.preventDefault();e.stopPropagation();openLb(im.dataset.ph)}},true);
 $("days").onclick=e=>{const b=e.target.closest("button[data-d]");if(b){S.day=b.dataset.d;renderDays();renderList()}};
-$("list").onclick=e=>{const b=e.target.closest("button[data-pr]");if(b)openSheet(b.dataset.pr)};
+$("list").onclick=e=>{if(e.target.closest("[data-now]"))$("now").scrollIntoView({behavior:"smooth",block:"center"})};
 $("album").onclick=e=>{const b=e.target.closest("[data-ph]");if(b)openLb(b.dataset.ph)};
 function openLb(k){const p=S.photos.get(k);if(!p)return;$("lbI").src=p.img;$("lbT").textContent=nm(p.p)+" · "+(PRN[p.pr]||"")+" · "+fmtD(p.d);$("lb").classList.add("open")}
 $("lbC").onclick=()=>$("lb").classList.remove("open");$("lb").onclick=e=>{if(e.target.id==="lb")$("lb").classList.remove("open")};
@@ -465,13 +468,19 @@ function subPhotos(){if(unPh)unPh();unPh=S.db.collection("photos").where("wk","i
 (async()=>{
  const tm=setTimeout(()=>{$("conn").textContent="ما وصلت للبيانات للحين، تأكد من النت"},10000);
  let db=null;try{db=(typeof claude!=="undefined"&&claude.use)?await claude.use("db"):null}catch(e){db=null}
- if(!db){clearTimeout(tm);$("conn").textContent="افتح الصفحة وأنت داخل حسابك في Claude عشان تحفظ";toast("افتحها وأنت داخل حسابك في Claude");return}
+ if(!db){S.idDone=true;S.me=lget("salah_me")||"";if(!S.me&&lget("salah_ok")==="1")showPicker();renderAll();clearTimeout(tm);$("conn").textContent="افتح الصفحة وأنت داخل حسابك في Claude عشان تحفظ";toast("افتحها وأنت داخل حسابك في Claude");return}
  S.db=db;
  db.collection("logs").onSnapshot(s=>{const m=new Map();for(const d of s.docs){const v=d.data();if(v&&typeof v.d==="string"&&typeof v.pr==="string")m.set(d.id,v)}S.logs=m;if(!s.metadata.fromCache){clearTimeout(tm);$("conn").textContent="متصل، كل شي يتحدث على طول"}renderAll()},()=>{clearTimeout(tm);$("conn").textContent="انقطع الاتصال، افتح الصفحة من جديد"});
  db.collection("players").onSnapshot(s=>{for(const d of s.docs){const v=d.data();if(v&&typeof v.name==="string"&&(d.id==="p1"||d.id==="p2"))S.names[d.id]=v.name.slice(0,20)}renderAll()},()=>{});
  db.collection("spins").onSnapshot(s=>{const m=new Map();for(const d of s.docs){const v=d.data();if(v&&typeof v.reward==="string"&&(v.w==="p1"||v.w==="p2"))m.set(d.id,v)}S.spins=m;renderWheel()},()=>{});
  db.doc("rewards/list").onSnapshot(s=>{const v=s.exists?s.data():null;S.rewards=v&&Array.isArray(v.items)?v.items.filter(x=>typeof x==="string").map(x=>x.slice(0,40)):null;drawWheel()},()=>{});
  subPhotos();
+ {let u=null,own=null;try{u=await claude.use("user");own=u?await u.isOwner():null}catch(e){}
+  S.idDone=true;
+  if(own===true||own===false){S.locked=true;S.me=own?"p1":"p2";lset("salah_me",S.me);$("picker").classList.add("hide")}
+  if(own===true){try{const r=await db.doc("meta/reset1").get();if(!r.exists){const q=await db.collection("logs").where("t","<",1797030600000).get();for(const d of q.docs){await db.doc("logs/"+d.id).delete();try{await db.doc("photos/"+d.id).delete()}catch(e){}}await db.doc("meta/reset1").set({at:Date.now()})}}catch(e){}}
+  else{S.me=lget("salah_me")||"";if(!S.me&&lget("salah_ok")==="1")showPicker()}
+  renderAll()}
  let last=today();setInterval(()=>{const t=today();if(t!==last){if(S.day===last)S.day=t;last=t;subPhotos()}renderNow();renderHero()},60000);
 })();
 }
