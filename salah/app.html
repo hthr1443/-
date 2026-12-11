@@ -385,7 +385,7 @@ function pendingSpins(){const out=[],c=current();
  for(let k=1;k<=2;k++){const w=add(wkOf(c.d),-7*k),id="W"+w;if(S.spins.has(id))continue;const A=weekPts("p1",w).s,B=weekPts("p2",w).s;if(A!==B)out.push({id,kind:"week",d:w,w:A>B?"p1":"p2",l:A>B?"p2":"p1",ws:Math.max(A,B),ls:Math.min(A,B)})}
  for(let i=1;i<=7;i++){const d=add(c.d,-i);if(S.spins.has(d))continue;const A=dayPts(d,"p1"),B=dayPts(d,"p2");if(A!==B)out.push({id:d,kind:"day",d,w:A>B?"p1":"p2",l:A>B?"p2":"p1",ws:Math.max(A,B),ls:Math.min(A,B)})}
  return out}
-const RW={day:["رسالة مدح صادقة","دعاء لك باسمك","مقطع صوتي يمدحك","تحويل ٥ ريال","تحويل ١٠ ريال","قهوة على حسابه","يختار لك مقطع مفيد","يقرأ لك صفحة ويرسلها"],week:["تحويل ٥٠ ريال","مقطع صوتي يمدحك","تحويل ٢٠ ريال","دعاء لك باسمك","وجبة توصيل على حسابه","رسالة يعترف إنك البطل","بطاقة شحن ٢٠ ريال","قهوة وحلا على حسابه"]};
+const RW={day:["رسالة مدح صادقة","دعاء لك باسمك","تحويل ٥ ريال","مقطع صوتي يمدحك","يرسل لك فائدة قصيرة","يناديك يا بطل طول اليوم","يختار لك مقطع مفيد","مفاجأة صغيرة منه"],week:["تحويل ٢٠ ريال","يعلن فوزك في قروب العيلة","تحويل ١٠ ريال","دعاء لك باسمك في سجوده","قهوة على حسابه","مقطع صوتي طويل يمدحك","بطاقة شحن ١٠ ريال","رسالة شكر مكتوبة منه"]};
 const CL={day:["#13996a","#e0a21a","#2c9ad6","#f08a6c","#7b6cf0","#16a39b","#d4508a","#5fb86e"],week:["#c78400","#e8b23a","#a86a00","#f0c45c","#b8860b","#dca13a","#9a6a10","#e0a21a"]};
 const KN={day:"يومية",week:"ذهبية"};
 function drawWheel(kind){kind=kind||S.wkind||"day";S.wkind=kind;const r=RW[kind],n=r.length,a=360/n,cl=CL[kind];let g="";r.forEach((t,i)=>{const s=(i*a-90)*rad,e=((i+1)*a-90)*rad,mid=i*a+a/2,lab=t.length>16?t.slice(0,15)+"…":t,flip=mid>180;g+=`<path d="M0 0L${(100*Math.cos(s)).toFixed(2)} ${(100*Math.sin(s)).toFixed(2)}A100 100 0 ${a>180?1:0} 1 ${(100*Math.cos(e)).toFixed(2)} ${(100*Math.sin(e)).toFixed(2)}z" fill="${cl[i%cl.length]}" stroke="#fff" stroke-width=".8"/><text transform="rotate(${(flip?mid-270:mid-90).toFixed(2)}) translate(${flip?-92:92} 0)" text-anchor="${flip?"end":"start"}" dominant-baseline="middle" direction="rtl" font-size="${n>7?7.6:8.4}" font-weight="700" fill="#fff" font-family="Noto Naskh Arabic,sans-serif">${esc(lab)}</text>`});g+=`<circle r="101" fill="none" stroke="${kind==="week"?"#f5c542":"#fff"}" stroke-width="${kind==="week"?7:5}"/>`;$("wheel").innerHTML=g;$("wbox").classList.toggle("gold",kind==="week");$("hub").textContent=kind==="week"?"ذهبية":"دوّر"}
@@ -434,7 +434,7 @@ async function saveLog(d,pr,place,img,keep){
  await S.db.doc("logs/"+k).set(l);
  S.logs.set(k,l);if(img)S.photos.set(k,{d,p:S.me,pr,wk:wkOf(d),img,t});
 }
-const cheer=(pr,place)=>place==="x"?"انسجلت، الجاية إن شاء الله":pr==="fajr"&&place==="m"?"فجر بالمسجد، الله يتقبّل منك":"تقبّل الله";
+const CH=["تقبّل الله منك","الله يثبتك","ما شاء الله عليك، كمّل","بارك الله فيك","الله يجزاك خير","خطوة لقدام، الله يتقبّل"],cheer=(pr,place)=>place==="x"?"انسجلت، الجاية إن شاء الله":pr==="fajr"&&place==="m"?"فجر بالمسجد! الله يتقبّل منك ويجعلها في ميزانك":CH[Math.floor(Math.random()*CH.length)];
 async function quick(e,c,place,_){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;toast("جاري الحفظ…");try{const img=await shrink(f);await saveLog(c.d,c.pr,place,img,false);toast(cheer(c.pr,place)+" (+"+nf.format(pts({place,pr:c.pr,ph:1}))+")");renderAll()}catch(x){toast(wErr(x))}}
 function applyAlt(){lset("salah_alt","");for(const id of["camIn","fSheet"]){const i=$(id);if(i)i.setAttribute("capture","environment")}}
 applyAlt();
