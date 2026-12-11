@@ -1,0 +1,410 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>إعلان سيفي ATS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a 9:16 vertical ad stage that plays six scenes on a loop, with a small control strip underneath for price, WhatsApp number and screen-recording mode. */
+:root {
+  --bg: #071A1F;
+  --panel: #0E2C33;
+  --paper: #F3F6F4;
+  --muted: #8FB0B3;
+  --accent: #FFB020;
+  --bad: #FF5A52;
+  --good: #35D49A;
+  --f-display: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --f-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--f-body);
+  padding-inline: 16px;
+  padding-block: 20px 32px;
+}
+.wrap { max-width: 420px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
+header h1 { margin: 0 0 4px; font: 900 22px/1.3 var(--f-display); text-wrap: balance; }
+header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.stage {
+  position: relative;
+  width: min(100%, 380px);
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 60% at 100% 0%, #0F3A43 0%, transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, #0B2A31 0%, transparent 70%),
+    var(--bg);
+  border: 1px solid #16414A;
+  font-family: var(--f-display);
+}
+.stage.paused * { animation-play-state: paused !important; }
+
+/* story-style progress */
+.prog { position: absolute; top: 4cqw; inset-inline: 5cqw; display: flex; gap: 1.2cqw; z-index: 5; direction: rtl; }
+.seg { flex: 1; height: 0.9cqw; background: #ffffff26; border-radius: 1cqw; overflow: hidden; }
+.seg i { display: block; height: 100%; width: 0; background: var(--paper); border-radius: 1cqw; }
+.seg.done i { width: 100%; }
+.seg.cur i { animation: fillbar linear forwards; animation-duration: var(--dur, 4s); }
+@keyframes fillbar { from { width: 0; } to { width: 100%; } }
+
+.scene {
+  position: absolute; inset: 0;
+  padding: 13cqw 7cqw 8cqw;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqw;
+  text-align: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity .35s ease, visibility .35s;
+}
+.scene.active { opacity: 1; visibility: visible; }
+
+.in { opacity: 0; transform: translateY(4cqw); }
+.scene.active .in { animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d, 0s); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+.h { margin: 0; font-weight: 900; font-size: 10.5cqw; line-height: 1.25; text-wrap: balance; }
+.h small { display: block; font-weight: 800; font-size: 6.4cqw; color: var(--muted); margin-top: 2cqw; }
+.sub { margin: 0; font-family: var(--f-body); font-size: 4.6cqw; line-height: 1.7; color: var(--muted); text-wrap: balance; }
+.hl { color: var(--accent); }
+.tag { font-family: var(--f-body); font-size: 3.4cqw; letter-spacing: .08em; color: var(--muted); }
+
+/* CV mockups */
+.cv { position: relative; background: var(--paper); border-radius: 1.6cqw; aspect-ratio: 3 / 4; overflow: hidden; box-shadow: 0 3cqw 8cqw #00000066; }
+.ln { height: .8cqw; background: #C5CFCD; border-radius: 1cqw; margin: 1.4cqw 0; }
+.ln.s { width: 60%; }
+.ln.m { width: 80%; }
+.cv.bad .band { height: 22%; background: linear-gradient(135deg, #E04E8B, #7A4DFF); display: flex; align-items: center; gap: 3cqw; padding-inline: 4cqw; }
+.cv.bad .ph { width: 12cqw; height: 12cqw; border-radius: 50%; background: #ffffffcc; flex: none; }
+.cv.bad .band .ln { background: #ffffffaa; flex: 1; margin: 0; }
+.cv.bad .cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3cqw; padding: 3cqw 4cqw; }
+.cv.bad .bar { height: 1.6cqw; background: #E3E9E7; border-radius: 1cqw; margin: 2cqw 0; position: relative; }
+.cv.bad .bar::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--w, 70%); background: #7A4DFF; border-radius: 1cqw; }
+.cv.good { padding: 5cqw 5cqw; }
+.cv.good .nm { height: 2.6cqw; width: 55%; background: #0E2C33; border-radius: 1cqw; }
+.cv.good .rule { height: .5cqw; background: #0E2C33; margin: 2cqw 0 2.4cqw; }
+.cv.good .hd { height: 1.5cqw; width: 28%; background: #0E2C33; border-radius: 1cqw; margin-top: 3.2cqw; }
+
+/* scene 1 */
+.s1 .cv { width: 44cqw; transform: rotate(-6deg); }
+.s1 .cv .cols { padding-top: 4cqw; }
+.stamp {
+  position: absolute; inset-inline-start: 50%; top: 52%;
+  translate: -50% -50%;
+  font-weight: 900; font-size: 13cqw; color: var(--bad);
+  border: 1.2cqw solid var(--bad); border-radius: 2cqw; padding: .5cqw 3.5cqw;
+  transform: rotate(-12deg) scale(2.2); opacity: 0; background: #071A1Fcc;
+}
+.scene.active .stamp { animation: slam .35s cubic-bezier(.3,1.6,.5,1) 1.5s forwards; }
+@keyframes slam { to { transform: rotate(-12deg) scale(1); opacity: 1; } }
+.cvwrap { position: relative; display: grid; place-items: center; }
+
+/* scene 2 */
+.row { position: relative; display: flex; gap: 2.4cqw; direction: rtl; padding-block: 3cqw; }
+.mini { position: relative; width: 14.5cqw; }
+.mini .cv { box-shadow: none; padding: 2cqw; }
+.mk { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 9cqw; opacity: 0; border-radius: 1.6cqw; }
+.mk.x { background: #FF5A52D9; color: #fff; }
+.mk.v { background: #35D49AD9; color: #04251B; }
+.scene.active .mk { animation: pop .4s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay: calc(1.3s + var(--i) * .38s); }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.scan { position: absolute; top: 0; bottom: 0; width: 1cqw; border-radius: 1cqw; background: var(--accent); box-shadow: 0 0 5cqw 1cqw #FFB02088; left: 100%; opacity: 0; }
+.scene.active .scan { animation: sweep 2.2s ease-in-out .9s forwards; }
+@keyframes sweep { 0% { left: 100%; opacity: 1; } 95% { opacity: 1; } 100% { left: 0; opacity: 0; } }
+
+/* scene 3 */
+.pair { display: flex; gap: 4cqw; align-items: flex-start; direction: rtl; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 2cqw; width: 36cqw; }
+.col .lab { font-weight: 800; font-size: 4.6cqw; }
+.col .lab.b { color: var(--bad); }
+.col .lab.g { color: var(--good); }
+.col .cv { width: 100%; }
+.arrow { align-self: center; font-size: 9cqw; color: var(--accent); font-weight: 900; margin-top: 8cqw; }
+.meter { width: 100%; font-family: var(--f-body); }
+.meter .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 4cqw; color: var(--muted); }
+.meter .num { font-family: var(--f-display); font-weight: 900; font-size: 13cqw; line-height: 1; color: var(--bad); font-variant-numeric: tabular-nums; }
+.meter .trk { height: 2.4cqw; background: #ffffff1c; border-radius: 2cqw; overflow: hidden; margin-top: 2cqw; direction: rtl; }
+.meter .fill { height: 100%; width: 38%; background: var(--bad); border-radius: 2cqw; }
+.meter.up .num { color: var(--good); }
+.meter.up .fill { background: var(--good); }
+
+/* scene 4 */
+.feats { display: flex; flex-direction: column; gap: 3cqw; width: 100%; }
+.feat { display: flex; align-items: center; gap: 3.4cqw; background: var(--panel); border: 1px solid #1A4A54; border-radius: 3cqw; padding: 3.6cqw 4cqw; font-weight: 800; font-size: 5cqw; text-align: start; }
+.feat span.sm { display: block; font-family: var(--f-body); font-weight: 400; font-size: 3.5cqw; color: var(--muted); margin-top: .6cqw; }
+.ck { flex: none; width: 8cqw; height: 8cqw; border-radius: 50%; background: var(--good); color: #04251B; display: grid; place-items: center; font-weight: 900; font-size: 5cqw; }
+
+/* scene 5 */
+.price { display: flex; align-items: baseline; justify-content: center; gap: 2.4cqw; direction: rtl; }
+.price b { font-weight: 900; font-size: 42cqw; line-height: .9; color: var(--accent); font-variant-numeric: tabular-nums; }
+.price span { font-weight: 800; font-size: 10cqw; }
+.pills { display: flex; flex-wrap: wrap; gap: 2.4cqw; justify-content: center; }
+.pill { font-family: var(--f-body); font-weight: 600; font-size: 4.2cqw; padding: 2cqw 4cqw; border-radius: 10cqw; background: var(--panel); border: 1px solid #1A4A54; }
+
+/* scene 6 */
+.cta { display: flex; flex-direction: column; align-items: center; gap: 2cqw; background: var(--good); color: #04251B; border-radius: 5cqw; padding: 5cqw 6cqw; width: 100%; box-sizing: border-box; }
+.cta .t { font-weight: 900; font-size: 7cqw; }
+.cta .n { font-family: var(--f-body); font-weight: 600; font-size: 8cqw; letter-spacing: .04em; direction: ltr; }
+.scene.active .cta.in { animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards, glow 1.6s ease-in-out 1.2s infinite; animation-delay: var(--d, 0s), 1.2s; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 #35D49A00; } 50% { box-shadow: 0 0 0 3cqw #35D49A33; } }
+
+/* controls */
+.ctl { display: flex; flex-direction: column; gap: 12px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+button {
+  font: 800 14px/1 var(--f-display); color: var(--paper); background: var(--panel);
+  border: 1px solid #1F5560; border-radius: 10px; padding: 12px 16px; cursor: pointer; min-height: 44px;
+}
+button.pri { background: var(--accent); color: #2A1B00; border-color: var(--accent); }
+button:hover { filter: brightness(1.12); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.flds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; color: var(--muted); }
+.fld input { font: 600 16px var(--f-body); color: var(--paper); background: var(--panel); border: 1px solid #1F5560; border-radius: 10px; padding: 11px 12px; min-width: 0; }
+.note { margin: 0; font-size: 13px; line-height: 1.8; color: var(--muted); }
+
+/* recording mode */
+body.rec { padding: 0; }
+body.rec header, body.rec .ctl { display: none; }
+body.rec .wrap { max-width: none; }
+body.rec .stage { width: min(100vw, calc(100svh * 9 / 16)); border-radius: 0; border: 0; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .in { opacity: 1; transform: none; }
+  .scene.active .in, .scene.active .cta.in { animation: none; }
+  .scene.active .stamp, .scene.active .mk { animation: none; opacity: 1; transform: rotate(-12deg); }
+  .scene.active .mk { transform: none; }
+  .scene.active .scan, .seg.cur i { animation: none; }
+}
+</style>
+
+<div dir="rtl" lang="ar" class="wrap">
+  <header>
+    <h1>إعلان سيفي ATS</h1>
+    <p>شغّله وصوّر الشاشة، وانشر المقطع في حراج وسناب وتيك توك. غيّر السعر والرقم من تحت.</p>
+  </header>
+
+  <div class="stage" id="stage" aria-label="مقطع إعلاني عمودي لخدمة السيرة الذاتية">
+    <div class="prog" id="prog" aria-hidden="true"></div>
+
+    <!-- 1: hook -->
+    <section class="scene s1">
+      <h2 class="h in" style="--d:.1s">سيفيك ينرفض<small>وإنت ما تدري؟</small></h2>
+      <div class="cvwrap in" style="--d:.5s">
+        <div class="cv bad">
+          <div class="band"><div class="ph"></div><div class="ln"></div></div>
+          <div class="cols">
+            <div><div class="bar" style="--w:80%"></div><div class="bar" style="--w:55%"></div><div class="bar" style="--w:90%"></div><div class="bar" style="--w:40%"></div></div>
+            <div><div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln"></div></div>
+          </div>
+        </div>
+        <div class="stamp">مرفوض</div>
+      </div>
+      <p class="sub in" style="--d:1s">قبل لا يوصل لموظف التوظيف</p>
+    </section>
+
+    <!-- 2: problem -->
+    <section class="scene s2">
+      <h2 class="h in" style="--d:.1s">الشركات تفلتر<small>بنظام اسمه <span class="hl">ATS</span></small></h2>
+      <div class="row in" style="--d:.5s">
+        <div class="scan"></div>
+        <div class="mini"><div class="cv bad"><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="mk x" style="--i:0">✕</div></div>
+        <div class="mini"><div class="cv bad"><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="mk x" style="--i:1">✕</div></div>
+        <div class="mini"><div class="cv good"><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="mk v" style="--i:2">✓</div></div>
+        <div class="mini"><div class="cv bad"><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="mk x" style="--i:3">✕</div></div>
+        <div class="mini"><div class="cv bad"><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="mk x" style="--i:4">✕</div></div>
+      </div>
+      <p class="sub in" style="--d:.9s">يقرأ سيرتك قبل الموظف، وكثير من السير تنتهي هنا بسبب التنسيق</p>
+    </section>
+
+    <!-- 3: transformation -->
+    <section class="scene s3">
+      <h2 class="h in" style="--d:.1s">نفس معلوماتك<small>بشكل يفهمه النظام</small></h2>
+      <div class="pair in" style="--d:.4s">
+        <div class="col">
+          <div class="lab b">قبل</div>
+          <div class="cv bad">
+            <div class="band"><div class="ph"></div><div class="ln"></div></div>
+            <div class="cols">
+              <div><div class="bar" style="--w:80%"></div><div class="bar" style="--w:55%"></div><div class="bar" style="--w:90%"></div></div>
+              <div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div><div class="ln"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="arrow">←</div>
+        <div class="col">
+          <div class="lab g">بعد</div>
+          <div class="cv good">
+            <div class="nm"></div><div class="rule"></div>
+            <div class="ln"></div><div class="ln m"></div>
+            <div class="hd"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div>
+            <div class="hd"></div><div class="ln"></div><div class="ln m"></div>
+          </div>
+        </div>
+      </div>
+      <div class="meter in" id="meter" style="--d:.8s">
+        <div class="top"><span>توافق ATS (مثال توضيحي)</span><span class="num" id="score">38</span></div>
+        <div class="trk"><div class="fill" id="fill"></div></div>
+      </div>
+    </section>
+
+    <!-- 4: features -->
+    <section class="scene s4">
+      <h2 class="h in" style="--d:.1s">وش بتاخذ؟</h2>
+      <div class="feats">
+        <div class="feat in" style="--d:.4s"><div class="ck">✓</div><div>تصميم نظيف يقرأه النظام<span class="sm">بدون جداول وصور تخرب القراءة</span></div></div>
+        <div class="feat in" style="--d:.8s"><div class="ck">✓</div><div>كلمات مفتاحية لمجالك<span class="sm">تطابق وصف الوظيفة</span></div></div>
+        <div class="feat in" style="--d:1.2s"><div class="ck">✓</div><div>عربي أو إنجليزي أو الاثنين<span class="sm">حسب الوظيفة اللي تقدم عليها</span></div></div>
+        <div class="feat in" style="--d:1.6s"><div class="ck">✓</div><div>تعديل مجاني لين ترضى<span class="sm">ملف Word وPDF</span></div></div>
+      </div>
+    </section>
+
+    <!-- 5: price -->
+    <section class="scene s5">
+      <p class="sub in" style="--d:.1s">سيفي احترافي جاهز خلال ٢٤ ساعة بس بـ</p>
+      <div class="price in" style="--d:.4s"><b id="priceNum">٩</b><span>ريال</span></div>
+      <div class="pills in" style="--d:.9s">
+        <span class="pill">خلال ٢٤ ساعة</span>
+        <span class="pill">تعديل مجاني</span>
+        <span class="pill">ATS جاهز</span>
+      </div>
+    </section>
+
+    <!-- 6: CTA -->
+    <section class="scene s6">
+      <h2 class="h in" style="--d:.1s">اطلب سيفيك<small>الحين</small></h2>
+      <div class="cta in" style="--d:.5s">
+        <span class="t">كلمني واتساب</span>
+        <span class="n" id="ctaNum">05XXXXXXXX</span>
+      </div>
+      <p class="sub in" style="--d:1s">ابعث اسمك ومجالك وأبدأ على طول</p>
+    </section>
+  </div>
+
+  <div class="ctl">
+    <div class="btns">
+      <button class="pri" id="bReplay" type="button">إعادة التشغيل</button>
+      <button id="bPause" type="button">إيقاف</button>
+      <button id="bRec" type="button">وضع التصوير</button>
+    </div>
+    <div class="flds">
+      <label class="fld" for="inPrice">السعر بالريال
+        <input id="inPrice" type="text" inputmode="numeric" value="9" maxlength="4">
+      </label>
+      <label class="fld" for="inPhone">رقم الواتساب
+        <input id="inPhone" type="text" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" maxlength="14">
+      </label>
+    </div>
+    <p class="note">المقطع حوالي ٢٦ ثانية ويعيد نفسه. لتسجيله: اضغط وضع التصوير، شغّل تسجيل الشاشة، واضغط على المقطع للرجوع. نسبة التوافق في المقارنة مثال توضيحي وليست نتيجة حقيقية. تأكد أن مدة التسليم والتعديل المجاني تطابق اللي تقدر تلتزم فيه.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll('.scene'));
+  var prog = document.getElementById('prog');
+  var durs = [3300, 4300, 5600, 4800, 3800, 5200];
+  var idx = 0, timer = null, paused = false, raf = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  scenes.forEach(function () { var s = document.createElement('div'); s.className = 'seg'; s.appendChild(document.createElement('i')); prog.appendChild(s); });
+  var segs = Array.prototype.slice.call(prog.children);
+
+  function toAr(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+
+  function setScore(v) {
+    var num = document.getElementById('score'), fill = document.getElementById('fill'), m = document.getElementById('meter');
+    num.textContent = Math.round(v);
+    fill.style.width = Math.round(v) + '%';
+    if (v >= 70) m.classList.add('up'); else m.classList.remove('up');
+  }
+  function runScore() {
+    cancelAnimationFrame(raf);
+    setScore(38);
+    var from = 38, to = 94, delay = reduce ? 0 : 1700, dur = reduce ? 1 : 2200, t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var el = ts - t0 - delay;
+      if (el < 0) { raf = requestAnimationFrame(step); return; }
+      var p = Math.min(1, el / dur), e = 1 - Math.pow(1 - p, 3);
+      setScore(from + (to - from) * e);
+      if (p < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  function show(i) {
+    scenes.forEach(function (s) { s.classList.remove('active'); });
+    segs.forEach(function (s, k) {
+      s.classList.remove('cur', 'done');
+      if (k < i) s.classList.add('done');
+    });
+    void stage.offsetWidth;
+    scenes[i].classList.add('active');
+    var cur = segs[i];
+    cur.style.setProperty('--dur', durs[i] + 'ms');
+    cur.classList.add('cur');
+    idx = i;
+    if (i === 2) runScore(); else { cancelAnimationFrame(raf); }
+  }
+
+  function advance() {
+    show((idx + 1) % scenes.length);
+    timer = setTimeout(advance, durs[idx]);
+  }
+  function play(from) {
+    clearTimeout(timer);
+    paused = false;
+    stage.classList.remove('paused');
+    document.getElementById('bPause').textContent = 'إيقاف';
+    show(from || 0);
+    timer = setTimeout(advance, durs[idx]);
+  }
+
+  document.getElementById('bReplay').addEventListener('click', function () { play(0); });
+  document.getElementById('bPause').addEventListener('click', function () {
+    if (!paused) {
+      paused = true; clearTimeout(timer); stage.classList.add('paused');
+      this.textContent = 'كمّل';
+    } else {
+      play(idx);
+    }
+  });
+
+  var bRec = document.getElementById('bRec');
+  function exitRec() {
+    document.body.classList.remove('rec');
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  }
+  bRec.addEventListener('click', function () {
+    document.body.classList.add('rec');
+    try {
+      var r = stage.requestFullscreen && stage.requestFullscreen();
+      if (r && r.catch) r.catch(function () {});
+    } catch (e) {}
+    play(0);
+  });
+  stage.addEventListener('click', function () { if (document.body.classList.contains('rec')) exitRec(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') exitRec(); });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) document.body.classList.remove('rec'); });
+
+  document.getElementById('inPrice').addEventListener('input', function () {
+    var v = this.value.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9]/g, '');
+    document.getElementById('priceNum').textContent = v ? toAr(v) : '٩';
+  });
+  document.getElementById('inPhone').addEventListener('input', function () {
+    var v = this.value.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9+]/g, '');
+    document.getElementById('ctaNum').textContent = v || '05XXXXXXXX';
+  });
+
+  play(0);
+})();
+</script>
+
+</body></html>

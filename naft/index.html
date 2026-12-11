@@ -15616,3 +15616,97 @@ function scan(){document.querySelectorAll('.naft-inline-tools').forEach(addEd)}
 let scT=0;scan();new MutationObserver(()=>{if(scT)return;scT=setTimeout(()=>{scT=0;scan()},250)}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="naft-tools-css">
+.qt-mcard{display:flex!important;align-items:center;gap:12px;width:100%;margin:10px 0 2px;padding:12px 14px;border-radius:18px;border:1px solid #7fb5a088;background:radial-gradient(120% 140% at 100% 0%,#eafaf3,#cfeede 55%,#a9dcc3);color:#12372b;text-align:right;font-family:"Noto Naskh Arabic",serif;cursor:pointer;box-shadow:0 8px 20px #2f7a5a33}
+.qt-mcard .qt-ic{font-size:34px;line-height:1;flex:none}
+.qt-mcard div{flex:1;min-width:0}
+.qt-mcard b{display:block;font:700 17px/1.5 "Noto Naskh Arabic",serif!important;color:#12372b!important}
+.qt-mcard small{display:block;font-size:12.5px;color:#41594f}
+.qt-mcard em{font-style:normal;font-family:system-ui,sans-serif;font-weight:800;background:#12372b;color:#d8f5e6;border-radius:999px;padding:2px 10px;font-size:13px}
+#qtO{position:fixed;inset:0;z-index:2147483300;display:none;background:#f7f4ec;color:#1d2a26;font-family:"Noto Naskh Arabic",serif;direction:rtl;overflow:hidden;flex-direction:column}
+#qtO.on{display:flex}
+#qtO *{box-sizing:border-box}
+#qtO .qt-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid #e3ddcd;flex:none}
+#qtO .qt-top h2{margin:0;flex:1;font:700 19px/1.4 "Noto Naskh Arabic",serif;color:#12372b}
+#qtO .qt-b{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 14px;border-radius:12px;background:#12372b;color:#fff;font:700 15px "Noto Naskh Arabic",serif;text-decoration:none}
+#qtO .qt-b.l{background:#eaf3ee;color:#12372b}
+#qtO .qt-body{flex:1;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+#qtO input.qt-s{display:block!important;width:100%!important;max-width:620px;margin:0 auto 14px!important;padding:12px 14px!important;border-radius:14px!important;border:1px solid #d9d2bf!important;background:#fff!important;color:#1d2a26!important;font:16px "Noto Naskh Arabic",serif!important;text-align:right!important;direction:rtl;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+#qtO .qt-g{max-width:980px;margin:0 auto 6px;font:700 14px "Noto Naskh Arabic",serif;color:#5b6b64;padding:6px 2px}
+#qtO .qt-grid{max-width:980px;margin:0 auto 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#qtO .qt-c{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;background:#fff;border:1px solid #e6dfcc;box-shadow:0 4px 14px #0001;text-align:right}
+#qtO .qt-c:active{transform:scale(.98)}
+#qtO .qt-c .i{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;flex:none;background:#eaf3ee}
+#qtO .qt-c b{display:block;font:700 16px/1.5 "Noto Naskh Arabic",serif;color:#12372b}
+#qtO .qt-c small{display:block;font:13px/1.5 "Noto Naskh Arabic",serif;color:#5b6b64}
+#qtO .qt-c .t{font:11.5px system-ui;color:#2f7a5a;font-weight:700}
+#qtO .qt-fr{flex:1;width:100%;border:0;background:#fff;display:none}
+#qtO.view .qt-body{display:none}
+#qtO.view .qt-fr{display:block}
+#qtO .qt-no{text-align:center;color:#7a857f;padding:30px 0}
+html.qt-open #natBtn{display:none!important}
+</style>
+<script id="naft-tools-js">
+(function(){
+if(window.NaftHub)return;
+var GH='https://hthr1443.github.io/-/';
+var CL='https://claude.ai/artifact/';
+var T=[
+ ['🧮','الحاسبة','حاسبة، حسبتي، الادخار، الشريط، العملات','in','calc'],
+ ['🪞','مرآة الأخطاء','قل غلطتك، يعطيك خطوات وقاعدة وسجل يتابعك','in','tools/mirror.html'],
+ ['🚑','ملاحظاتي وجدول الطوارئ','ملاحظات وجدول سريع لموافقات الطوارئ','in','tools/emergency-notes.html'],
+ ['📋','جدول الموافقات','جدول الموافقات ومتابعتها','in','tools/approvals.html'],
+ ['✍️','دفتري الذكي','كتابة بقلم الايباد وتحويلها لنص مرتب','in','tools/smart-notebook.html'],
+ ['🇬🇧','انجليزي ممتاز','موقع قناة اختبار ستيب','in','tools/english.html'],
+ ['🎬','إعلانات سيفي ATS (٢٠)','٢٠ إعلان عمودي متحرك للسيرة الذاتية','in','tools/cv-ads.html'],
+ ['🎞️','إعلان سيفي ATS','إعلان واحد متحرك جاهز لتصوير الشاشة','in','tools/cv-ad.html'],
+ ['📊','متابعة موافقات الحالة','جدول بيانات بصيغ وتحميل إكسل','out',CL+'LPWEo56X8oKGinPQcfL2nk'],
+ ['📄','دفتري','مستند قابل للتعديل','out',CL+'991Mq3AGMjgxqY69FXWYmb'],
+ ['🌱','مهارة الجذر','مستند المهارة','out',CL+'R1wFRjmaAPFqvkJm7eFyfk'],
+ ['💬','ربط Claude بواتساب','شرح الربط خطوة بخطوة','out',CL+'TVXuRL2h6D5NJnkonkvfkw'],
+ ['🎨','بوست أنا بخير','تصميم بوست','out',CL+'PiSd9d4zp82bq6FG9YgxwJ'],
+ ['🖼️','تصميم قيد العمل','لوحة تصميم بدون عنوان','out',CL+'565gZadYZ5RuNNvHYwmitv'],
+ ['📝','طلب تصميم لقناة انجليزي ممتاز','مستند طلب التصميم','out',CL+'3jcc4Q7RRcFySkcLYE5hRp'],
+ ['📐','Design Brief للقناة','Design Brief – Excellent English','out',CL+'SNY5Ad7HL43qq7w2QHwLuc'],
+ ['🚨','موقع الطوارئ','أداة إدخال موافقات الطوارئ على GitHub','out',GH+'emergency/'],
+ ['🌐','موقع انجليزي ممتاز','موقع القناة على GitHub','out',GH+'excellent-english/']
+];
+var G={in:'🧰 تفتح داخل نفط',out:'🔗 من كلاودي وGitHub (تفتح بتبويب جديد)'};
+var o,cur=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function build(){
+ if(o)return;o=document.createElement('div');o.id='qtO';o.setAttribute('dir','rtl');
+ o.innerHTML='<div class="qt-top"><button class="qt-b" id="qtBack" type="button">رجوع ›</button><h2 id="qtTi">الأدوات</h2><a class="qt-b l" id="qtWin" target="_blank" rel="noopener" style="display:none">نافذة ↗</a><button class="qt-b l" id="qtX" type="button">✕</button></div><div class="qt-body"><input class="qt-s" id="qtQ" placeholder="ابحث في الأدوات…" type="search"><div id="qtL"></div></div><iframe class="qt-fr" id="qtF" title="أداة" allow="clipboard-write; fullscreen"></iframe>';
+ document.body.appendChild(o);
+ o.querySelector('#qtX').onclick=close;o.querySelector('#qtBack').onclick=function(){if(o.classList.contains('view'))back();else close()};
+ o.querySelector('#qtQ').oninput=list;
+ o.addEventListener('click',function(e){var c=e.target.closest('.qt-c');if(!c)return;go(+c.getAttribute('data-i'))});
+ document.addEventListener('keydown',function(e){if(o.classList.contains('on')&&e.key==='Escape'){e.stopPropagation();o.classList.contains('view')?back():close()}},true);
+}
+function list(){
+ var q=(o.querySelector('#qtQ').value||'').trim().toLowerCase(),h='',any=false;
+ ['in','out'].forEach(function(k){var r='';T.forEach(function(t,i){if(t[3]!==k)return;if(q&&(t[1]+' '+t[2]).toLowerCase().indexOf(q)<0)return;
+  r+='<button type="button" class="qt-c" data-i="'+i+'"><span class="i">'+t[0]+'</span><span><b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small></span></button>'});
+  if(r){any=true;h+='<div class="qt-g">'+G[k]+'</div><div class="qt-grid">'+r+'</div>'}});
+ o.querySelector('#qtL').innerHTML=any?h:'<div class="qt-no">ما لقيت شي بهالاسم</div>';
+}
+function go(i){var t=T[i];if(!t)return;
+ if(t[3]==='out'){window.open(t[4],'_blank','noopener');return}
+ if(t[4]==='calc'){close();if(window.NaftCalc)window.NaftCalc.open();return}
+ cur=t;var f=o.querySelector('#qtF');f.src=t[4];o.classList.add('view');
+ o.querySelector('#qtTi').textContent=t[0]+' '+t[1];var w=o.querySelector('#qtWin');w.href=t[4];w.style.display='';
+}
+function back(){var f=o.querySelector('#qtF');f.removeAttribute('src');o.classList.remove('view');o.querySelector('#qtTi').textContent='الأدوات';o.querySelector('#qtWin').style.display='none';cur=null}
+function open(){build();list();o.classList.add('on');document.documentElement.classList.add('qt-open')}
+function close(){if(!o)return;back();o.classList.remove('on');document.documentElement.classList.remove('qt-open')}
+window.NaftHub={open:open,close:close,_t:T};
+(function(){var ms=document.getElementById('msheet');if(!ms)return;
+ new MutationObserver(function(){if(!ms.classList.contains('on'))return;setTimeout(function(){
+  var c=ms.querySelector('.qt-mcard');var calc=ms.querySelector('.qc-mcard');var w=ms.querySelector('.w-mcard'),g=ms.querySelector('.v22 .grid');var anchor=calc||w||g;if(!anchor)return;
+  if(!c){c=document.createElement('button');c.type='button';c.className='qt-mcard';c.setAttribute('aria-label','أدوات');
+   c.innerHTML='<span class="qt-ic">🧰</span><div><b>أدوات</b><small>كل أدواتك في مكان واحد</small></div><em>'+T.length+'</em>'}
+  if(anchor.previousSibling!==c&&anchor.nextSibling!==c){if(calc)calc.parentNode.insertBefore(c,calc);else anchor.parentNode.insertBefore(c,anchor)}},180)}).observe(ms,{attributes:true,attributeFilter:['class']});
+ ms.addEventListener('click',function(e){if(!e.target.closest('.qt-mcard'))return;e.stopImmediatePropagation();ms.classList.remove('on');open()},true)})();
+})();
+</script>

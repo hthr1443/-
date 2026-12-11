@@ -1,0 +1,494 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>انجليزي ممتاز</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: study-café landing page — dark hero band, soft body, caramel accents; 3 skins (Coffee, Caramel, Espresso) + AR/EN */
+:root{
+  --bg:#fbf6ef; --surface:#ffffff; --soft:#f3e9dc; --line:#e7d8c6;
+  --fg:#2b1d14; --muted:#6e5a4b; --head:#3b2418; --brown:#6f4e37;
+  --accent:#c8913a; --on-accent:#2b1a10;
+  --good:#2f7d4f; --bad:#b3412f;
+  --hero-bg:#3b2418; --hero-fg:#fbf1e4; --hero-muted:#dcc6ad; --hero-line:rgba(255,255,255,.1);
+  --ar:'Noto Naskh Arabic','Geeza Pro','Segoe UI',Tahoma,serif;
+  --en:'Poppins','Segoe UI',system-ui,sans-serif;
+  --body:var(--ar);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1a120d; --surface:#241912; --soft:#2e2118; --line:#3d2d22;
+  --fg:#f3e7d9; --muted:#bba48f; --head:#f3e7d9; --brown:#d9b48c;
+  --accent:#d9a24a; --on-accent:#1a120d; --good:#6cc28e; --bad:#e58872;
+  --hero-bg:#120c08; --hero-fg:#f8ecdd; --hero-muted:#c9b097; --hero-line:rgba(255,255,255,.08);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a120d; --surface:#241912; --soft:#2e2118; --line:#3d2d22;
+  --fg:#f3e7d9; --muted:#bba48f; --head:#f3e7d9; --brown:#d9b48c;
+  --accent:#d9a24a; --on-accent:#1a120d; --good:#6cc28e; --bad:#e58872;
+  --hero-bg:#120c08; --hero-fg:#f8ecdd; --hero-muted:#c9b097; --hero-line:rgba(255,255,255,.08);
+  color-scheme:dark}
+/* Skins chosen on the page win over the system theme */
+:root[data-skin="coffee"]{
+  --bg:#fbf6ef; --surface:#ffffff; --soft:#f3e9dc; --line:#e7d8c6;
+  --fg:#2b1d14; --muted:#6e5a4b; --head:#3b2418; --brown:#6f4e37;
+  --accent:#c8913a; --on-accent:#2b1a10; --good:#2f7d4f; --bad:#b3412f;
+  --hero-bg:#3b2418; --hero-fg:#fbf1e4; --hero-muted:#dcc6ad; --hero-line:rgba(255,255,255,.1);
+  color-scheme:light}
+:root[data-skin="caramel"]{
+  --bg:#fffaf3; --surface:#ffffff; --soft:#f8ead6; --line:#efd9bb;
+  --fg:#33210f; --muted:#7a6047; --head:#6b3f1d; --brown:#8a5a35;
+  --accent:#a8642a; --on-accent:#fff7ec; --good:#2f7d4f; --bad:#b3412f;
+  --hero-bg:#a8642a; --hero-fg:#fff7ec; --hero-muted:#f6dcc0; --hero-line:rgba(255,255,255,.18);
+  color-scheme:light}
+:root[data-skin="espresso"]{
+  --bg:#1a120d; --surface:#241912; --soft:#2e2118; --line:#3d2d22;
+  --fg:#f3e7d9; --muted:#bba48f; --head:#f3e7d9; --brown:#d9b48c;
+  --accent:#d9a24a; --on-accent:#1a120d; --good:#6cc28e; --bad:#e58872;
+  --hero-bg:#120c08; --hero-fg:#f8ecdd; --hero-muted:#c9b097; --hero-line:rgba(255,255,255,.08);
+  color-scheme:dark}
+:root[lang="en"]{--body:var(--en)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.85;margin:0;transition:background .25s,color .25s}
+:root[lang="en"] body{font-size:16px;line-height:1.7}
+.en{font-family:var(--en)}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.35;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:700;color:var(--head)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow{font-family:var(--en);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+section{padding-block:clamp(48px,8vw,84px)}
+.head{display:grid;gap:8px;margin-bottom:28px;max-width:640px}
+.head p{color:var(--muted)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero-bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hero-bg);color:var(--hero-fg);border-bottom:1px solid var(--hero-line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.mark{width:36px;height:36px;border-radius:50%;background:var(--hero-fg);color:var(--hero-bg);display:grid;place-items:center;font-family:var(--en);font-weight:700;flex:none}
+.links{display:flex;gap:18px;font-size:.95rem}
+.links a{text-decoration:none;color:var(--hero-muted)}
+.links a:hover{color:var(--hero-fg)}
+@media (max-width:900px){.links{display:none}}
+.tools{display:flex;align-items:center;gap:8px}
+.skins{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--hero-line)}
+.skin{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.skin[aria-pressed="true"]{border-color:var(--hero-fg)}
+.skin.s1{background:linear-gradient(135deg,#3b2418 50%,#fbf6ef 50%)}
+.skin.s2{background:linear-gradient(135deg,#a8642a 50%,#fffaf3 50%)}
+.skin.s3{background:linear-gradient(135deg,#120c08 50%,#d9a24a 50%)}
+.lang{font-family:var(--en);font-weight:600;font-size:.85rem;background:transparent;color:var(--hero-fg);border:1.5px solid var(--hero-line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;background:var(--accent);color:var(--on-accent);transition:transform .15s}
+.hero .btn,.join .btn,nav .btn{background:var(--hero-fg);color:var(--hero-bg)}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:7px 14px;font-size:.9rem}
+.btn.ghost{background:transparent!important;color:var(--hero-fg)!important;box-shadow:inset 0 0 0 1.5px var(--hero-muted)}
+@media (max-width:520px){nav .btn.sm{display:none}}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);padding-block:clamp(40px,7vw,80px) clamp(48px,8vw,90px);transition:background .25s}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:700}
+.hero h1 span{color:var(--hero-muted)}
+.hero .lead{color:var(--hero-muted);font-size:1.1rem;margin-top:14px;max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.score{background:var(--hero-line);border:1px solid var(--hero-line);border-radius:20px;padding:22px;min-width:0}
+.score .label{color:var(--hero-muted);font-size:.9rem}
+.sheet{display:grid;gap:12px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:.98rem}
+.bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--hero-line);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--hero-fg);opacity:.75;border-radius:99px}
+.row b{font-family:var(--en);font-weight:500;font-size:.85rem;color:var(--hero-muted)}
+:root[lang="en"] .row b{display:none}
+.score small{display:block;margin-top:14px;color:var(--hero-muted);font-size:.82rem}
+
+/* offer */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.item{padding:20px;border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 var(--r) var(--r)}
+.item h3{font-size:1.15rem;color:var(--head);margin-bottom:6px}
+.item p{color:var(--muted);font-size:.98rem}
+.ico{font-family:var(--en);font-size:.78rem;font-weight:600;color:var(--brown);letter-spacing:.06em;margin-bottom:8px;display:block}
+
+/* parts */
+.alt{background:var(--soft)}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+@media (max-width:860px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.parts{grid-template-columns:1fr}}
+.part{padding:20px;border-inline-start:1px solid var(--line);min-width:0}
+.part:first-child{border-inline-start:0}
+@media (max-width:860px){.part{border-inline-start:0;border-top:1px solid var(--line)}.part:first-child{border-top:0}}
+.part h3{font-size:1.1rem;color:var(--head)}
+.part .en{display:block;font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:6px}
+.part p{color:var(--muted);font-size:.95rem;margin-top:8px}
+.part p b{color:var(--fg)}
+.note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+/* word */
+.wotd{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:860px){.wotd{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0}
+.word{font-family:var(--en);font-size:clamp(2rem,5vw,2.8rem);font-weight:700;color:var(--head)}
+.pron{font-family:var(--en);color:var(--accent);font-weight:500}
+.meaning{font-size:1.3rem;font-weight:700;margin-top:14px}
+.ex{font-family:var(--en);font-size:.98rem;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.ex-ar{color:var(--muted);font-size:.95rem;margin-top:6px}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.wnav button{background:var(--soft);color:var(--head);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.count{font-family:var(--en);font-size:.85rem;color:var(--muted)}
+.tips{display:grid;gap:12px;align-content:start}
+.tips h3{color:var(--head);font-size:1.2rem}
+.tip{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.tip span{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:.9rem;font-family:var(--en)}
+.tip p{color:var(--muted)}
+.tip b{color:var(--fg)}
+
+/* quiz */
+.quiz{max-width:720px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.progress{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.qnum{font-family:var(--en);font-size:.85rem;color:var(--muted);white-space:nowrap}
+.qtext{font-family:var(--en);font-size:1.15rem;font-weight:500;line-height:1.6}
+.qtag{font-size:.85rem;color:var(--accent);font-weight:600;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{font-family:var(--en);font-size:1rem;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:.98rem}
+.qfoot{margin-top:16px}
+.result{text-align:center;padding-block:10px}
+.result .big{font-family:var(--en);font-size:3rem;font-weight:700;color:var(--accent)}
+.result .cta{justify-content:center}
+.btn.line{background:transparent;color:var(--head);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* plan */
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.weeks{grid-template-columns:1fr}}
+.week{padding-top:16px;border-top:2px solid var(--line);position:relative}
+.week::before{content:"";position:absolute;top:-2px;inset-inline-start:0;width:40%;height:2px;background:var(--accent)}
+.week .en{font-size:.8rem;color:var(--accent);font-weight:600}
+.week h3{font-size:1.1rem;color:var(--head);margin:4px 0 8px}
+.week ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:.95rem}
+.week li{margin:3px 0}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:760px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px}
+summary{cursor:pointer;font-weight:700;padding-block:12px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-family:var(--en);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);padding-bottom:14px}
+
+/* join + footer */
+.join{background:var(--hero-bg);color:var(--hero-fg)}
+.join .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+@media (max-width:720px){.join .wrap{grid-template-columns:1fr}}
+.join h2{color:var(--hero-fg)}
+.join p{color:var(--hero-muted);margin-top:8px}
+footer{background:var(--hero-bg);color:var(--hero-muted);font-size:.88rem;border-top:1px solid var(--hero-line)}
+footer .wrap{padding-block:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+
+<nav aria-label="Menu">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">E</span><span data-en="Excellent English">انجليزي ممتاز</span></a>
+    <div class="links">
+      <a href="#step" data-en="About STEP">عن ستيب</a>
+      <a href="#word" data-en="Word of the day">كلمة اليوم</a>
+      <a href="#quiz" data-en="Quick quiz">اختبر نفسك</a>
+      <a href="#plan" data-en="Study plan">خطة المذاكرة</a>
+      <a href="#faq" data-en="FAQ">أسئلة</a>
+    </div>
+    <div class="tools">
+      <div class="skins" role="group" aria-label="Theme">
+        <button class="skin s1" type="button" data-skin="coffee" title="قهوة / Coffee" aria-label="Coffee theme" aria-pressed="false"></button>
+        <button class="skin s2" type="button" data-skin="caramel" title="كراميل / Caramel" aria-label="Caramel theme" aria-pressed="false"></button>
+        <button class="skin s3" type="button" data-skin="espresso" title="إسبريسو / Espresso" aria-label="Espresso theme" aria-pressed="false"></button>
+      </div>
+      <button class="lang" type="button" id="lang-btn">EN</button>
+      <a class="btn sm tg" href="#join" data-en="Join">انضم</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">STEP Test Preparation</p>
+      <h1 data-en="Get ready for the STEP test<br><span>simply, step by step</span>">جهّز لاختبار ستيب<br><span>بشرح بسيط وخطوة بخطوة</span></h1>
+      <p class="lead" data-en="A Telegram channel that explains every part of the STEP test and gives you a word, a question and a rule every day, so you walk into the test with confidence.">قناة تليجرام تشرح لك أقسام اختبار ستيب، وتعطيك كل يوم كلمة وسؤال وقاعدة، لين تدخل الاختبار وأنت واثق.</p>
+      <div class="cta">
+        <a class="btn tg" href="#join" data-en="Join the channel on Telegram">انضم للقناة على تليجرام</a>
+        <a class="btn ghost" href="#quiz" data-en="Try a quick quiz">جرّب اختبار قصير</a>
+      </div>
+    </div>
+    <aside class="score">
+      <p class="label" data-en="STEP sections we cover">أقسام اختبار ستيب اللي نغطيها</p>
+      <div class="sheet">
+        <div class="row"><span data-en="Reading">القراءة</span><b>Reading</b><div class="bar"><i></i></div></div>
+        <div class="row"><span data-en="Structure &amp; grammar">التراكيب والقواعد</span><b>Structure</b><div class="bar"><i></i></div></div>
+        <div class="row"><span data-en="Listening">الاستماع</span><b>Listening</b><div class="bar"><i></i></div></div>
+        <div class="row"><span data-en="Writing analysis">التحليل الكتابي</span><b>Writing Analysis</b><div class="bar"><i></i></div></div>
+      </div>
+      <small data-en="Every section has lessons and practice questions in the channel.">كل الأقسام لها شرح وأسئلة تدريب داخل القناة.</small>
+    </aside>
+  </div>
+</header>
+
+<main>
+<section id="offer">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Inside the channel</p>
+      <h2 data-en="What you get in the channel">وش تلقى في القناة؟</h2>
+      <p data-en="Short, focused content you can follow on your phone in a few minutes a day.">محتوى قصير ومركّز، تقدر تتابعه من جوالك كل يوم بدقائق.</p>
+    </div>
+    <div class="grid">
+      <div class="item"><span class="ico">LESSONS</span><h3 data-en="Ordered video lessons">دروس فيديو مرتبة</h3><p data-en="A lesson for every STEP section, numbered from the first to the last.">شرح لكل قسم من أقسام ستيب، مرقّم من أول درس لآخر درس.</p></div>
+      <div class="item"><span class="ico">WORD OF THE DAY</span><h3 data-en="Word of the day">كلمة اليوم</h3><p data-en="A word that often appears in the test, with pronunciation, meaning and an example.">كلمة تتكرر في الاختبار، مع نطقها ومعناها ومثال عليها.</p></div>
+      <div class="item"><span class="ico">DAILY QUESTION</span><h3 data-en="Question of the day">سؤال اليوم</h3><p data-en="A STEP-style question, with the answer and why it is correct.">سؤال بنفس أسلوب ستيب، والحل مع شرح سبب الإجابة.</p></div>
+      <div class="item"><span class="ico">SUMMARIES</span><h3 data-en="Lesson summaries">ملخص كل درس</h3><p data-en="The key points in one image to save and review before the test.">أهم النقاط في صورة وحدة، تحفظها وترجع لها قبل الاختبار.</p></div>
+      <div class="item"><span class="ico">COMMON MISTAKES</span><h3 data-en="Common mistakes">أخطاء شائعة</h3><p data-en="The mistakes most students make, and the correct way.">الغلط اللي يقع فيه أغلب الطلاب، والطريقة الصحيحة.</p></div>
+      <div class="item"><span class="ico">COUNTDOWN</span><h3 data-en="Test countdown">عداد الاختبار</h3><p data-en="A reminder of the days left, so you follow a clear plan.">تذكير بكم باقي على الاختبار، عشان تمشي على خطة واضحة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="step" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">About the test</p>
+      <h2 data-en="What is the STEP test?">وش هو اختبار ستيب؟</h2>
+      <p data-en="The Standardized Test of English Proficiency (STEP) measures your English level. Many universities and employers ask for it for admission, jobs and scholarships.">اختبار كفايات اللغة الإنجليزية (STEP)، يقيس مستواك في الإنجليزي، وتطلبه الجامعات وجهات كثيرة للقبول والتوظيف والابتعاث.</p>
+    </div>
+    <div class="parts">
+      <div class="part"><span class="en">Reading</span><h3 data-en="Reading">القراءة</h3><p data-en="Passages with questions. <b>Tip:</b> read the question before the passage and look for key words.">نصوص تقرأها وتجاوب عليها. <b>السر:</b> اقرأ السؤال قبل النص، ودوّر على الكلمات المفتاحية.</p></div>
+      <div class="part"><span class="en">Structure</span><h3 data-en="Structure">التراكيب</h3><p data-en="Grammar and sentence structure. <b>Tip:</b> focus on tenses, subject–verb agreement and prepositions.">قواعد وتركيب الجمل. <b>السر:</b> ركّز على الأزمنة، والفاعل والفعل، وحروف الجر.</p></div>
+      <div class="part"><span class="en">Listening</span><h3 data-en="Listening">الاستماع</h3><p data-en="Audio clips with questions. <b>Tip:</b> read the options before the audio starts.">مقاطع صوتية وأسئلة عليها. <b>السر:</b> اقرأ الخيارات قبل ما يبدأ الصوت.</p></div>
+      <div class="part"><span class="en">Writing Analysis</span><h3 data-en="Writing analysis">التحليل الكتابي</h3><p data-en="Find the error in a sentence. <b>Tip:</b> check the verb, the tense, and singular vs plural.">تكتشف الخطأ في الجملة. <b>السر:</b> افحص الفعل والزمن والمفرد والجمع.</p></div>
+    </div>
+    <p class="note" data-en="Test dates, registration and required scores change, so always check them on the official website of the Education and Training Evaluation Commission (Qiyas).">مواعيد الاختبار والتسجيل والدرجات المطلوبة تتغير، فتأكد منها دايم من موقع هيئة تقويم التعليم والتدريب (قياس).</p>
+  </div>
+</section>
+
+<section id="word">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Word of the day</p>
+      <h2 data-en="Words that keep coming up in STEP">كلمات تتكرر في ستيب</h2>
+      <p data-en="A sample of the daily word we post in the channel. Flip through the words.">نموذج من «كلمة اليوم» اللي تنزل في القناة. قلّب بين الكلمات.</p>
+    </div>
+    <div class="wotd">
+      <div class="card" aria-live="polite">
+        <div class="word ltr" id="w-word"></div>
+        <div class="pron ltr" id="w-pron"></div>
+        <div class="meaning" id="w-mean"></div>
+        <div class="ex ltr" id="w-ex"></div>
+        <div class="ex-ar" id="w-exar"></div>
+        <div class="wnav">
+          <button type="button" id="w-prev" data-en="Previous">السابقة</button>
+          <span class="count" id="w-count"></span>
+          <button type="button" id="w-next" data-en="Next">التالية</button>
+        </div>
+      </div>
+      <div class="card tips">
+        <h3 data-en="How to memorize words">كيف تحفظ الكلمات صح؟</h3>
+        <div class="tip"><span>1</span><p data-en="<b>One word a day</b> beats 50 words at once."><b>كلمة وحدة كل يوم</b> أحسن من ٥٠ كلمة مرة وحدة.</p></div>
+        <div class="tip"><span>2</span><p data-en="<b>Learn it in a sentence</b>, not alone, so you know how to use it."><b>احفظها في جملة</b>، مو لحالها، عشان تعرف تستخدمها.</p></div>
+        <div class="tip"><span>3</span><p data-en="<b>Review it after a day and after a week</b> so it sticks."><b>رجّع لها بعد يوم، وبعد أسبوع</b>، عشان تثبت في الذاكرة.</p></div>
+        <div class="tip"><span>4</span><p data-en="<b>Say it out loud</b>; pronunciation helps you in listening."><b>قلها بصوت</b>، لأن النطق يساعدك في قسم الاستماع.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Quick practice</p>
+      <h2 data-en="Test yourself in two minutes">اختبر نفسك في دقيقتين</h2>
+      <p data-en="6 short STEP-style questions, with the answer and the reason right away.">٦ أسئلة قصيرة على أسلوب ستيب، وتعرف الإجابة وسببها على طول.</p>
+    </div>
+    <div class="card quiz" id="quiz-box"></div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">30-day plan</p>
+      <h2 data-en="30-day study plan">خطة مذاكرة ٣٠ يوم</h2>
+      <p data-en="One hour a day is enough if you stick to it.">ساعة في اليوم تكفي إذا مشيت عليها بانتظام.</p>
+    </div>
+    <div class="weeks">
+      <div class="week"><span class="en">Week 1</span><h3 data-en="The basics">الأساسيات</h3><ul data-en="<li>Core tenses</li><li>7 new words</li><li>A structure question daily</li>"><li>الأزمنة الأساسية</li><li>٧ كلمات جديدة</li><li>سؤال تراكيب يومياً</li></ul></div>
+      <div class="week"><span class="en">Week 2</span><h3 data-en="Reading">القراءة</h3><ul data-en="<li>A short passage every day</li><li>The key-word technique</li><li>Review week 1 words</li>"><li>نص قصير كل يوم</li><li>تكتيك الكلمات المفتاحية</li><li>مراجعة كلمات الأسبوع الأول</li></ul></div>
+      <div class="week"><span class="en">Week 3</span><h3 data-en="Listening &amp; writing">الاستماع والكتابة</h3><ul data-en="<li>A listening clip daily</li><li>Spotting sentence errors</li><li>Common mistakes</li>"><li>مقطع استماع يومياً</li><li>اكتشاف الخطأ في الجمل</li><li>الأخطاء الشائعة</li></ul></div>
+      <div class="week"><span class="en">Week 4</span><h3 data-en="Full practice tests">اختبارات كاملة</h3><ul data-en="<li>A practice test every two days</li><li>Review your mistakes after each test</li><li>Sleep well before test day</li>"><li>اختبار تجريبي كل يومين</li><li>راجع أخطاءك بعد كل اختبار</li><li>نوم كافي قبل يوم الاختبار</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">FAQ</p>
+      <h2 data-en="Common questions">أسئلة تتكرر</h2>
+    </div>
+    <div class="faq">
+      <details><summary data-en="Is the channel free?">القناة مجانية؟</summary><p data-en="Yes. Everything in the channel is free, and you can join or leave any time.">إيه، كل المحتوى في القناة مجاني، وتقدر تنضم وتطلع متى ما تبي.</p></details>
+      <details><summary data-en="My English is weak. Will the channel help me?">مستواي ضعيف في الإنجليزي، تنفعني القناة؟</summary><p data-en="Yes. Lessons start from the basics and build up, and each one is short and simple.">إيه، الشرح يبدأ من الأساسيات ويتدرج، وكل درس قصير وبسيط.</p></details>
+      <details><summary data-en="How long do I need to prepare?">كم أحتاج وقت عشان أستعد؟</summary><p data-en="It depends on your level and target score. Most students need one to three months of regular daily study.">يختلف حسب مستواك والدرجة اللي تبيها. أغلب الطلاب يحتاجون من شهر لثلاثة أشهر مع مذاكرة يومية منتظمة.</p></details>
+      <details><summary data-en="Where do I register for the test?">من وين أسجل في الاختبار؟</summary><p data-en="Registration is through the Education and Training Evaluation Commission (Qiyas). Check dates and fees on their official website.">التسجيل يكون عن طريق هيئة تقويم التعليم والتدريب (قياس). تأكد من المواعيد والرسوم من موقعهم الرسمي.</p></details>
+      <details><summary data-en="How do I follow the lessons in order?">كيف أتابع الدروس بالترتيب؟</summary><p data-en="The channel has a pinned “Start here” message with an index of all lessons in order.">داخل القناة فيه رسالة مثبتة اسمها «ابدأ من هنا»، فيها فهرس كل الدروس مرتبة.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="join">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Start preparing today">ابدأ استعدادك اليوم</h2>
+      <p data-en="Join Excellent English on Telegram and let every day bring you closer to your score.">انضم لقناة «انجليزي ممتاز» على تليجرام، وخلّ كل يوم يقربك من درجتك.</p>
+    </div>
+    <a class="btn tg" href="#join" data-en="Join the channel on Telegram">انضم للقناة على تليجرام</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-en="Excellent English · A STEP test learning channel">انجليزي ممتاز · قناة تعليمية لاختبار ستيب</span>
+    <span class="en">Excellent English</span>
+  </div>
+</footer>
+
+<script>
+// ضع رابط القناة هنا
+const TELEGRAM_URL = "";
+const root = document.documentElement;
+const $ = id => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+
+function wireLinks(){
+  if (!TELEGRAM_URL) return;
+  document.querySelectorAll('.tg').forEach(a => { a.href = TELEGRAM_URL; a.target = "_blank"; a.rel = "noopener"; });
+}
+
+/* Themes */
+function setSkin(s){
+  if (s) root.dataset.skin = s; else delete root.dataset.skin;
+  document.querySelectorAll('.skin').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skin === s)));
+}
+document.querySelectorAll('.skin').forEach(b => b.onclick = () => { setSkin(b.dataset.skin); store.set('ee-skin', b.dataset.skin); });
+
+/* Language */
+const t = (ar,en) => lang === 'en' ? en : ar;
+let lang = 'ar';
+document.querySelectorAll('[data-en]').forEach(el => el.dataset.ar = el.innerHTML);
+function setLang(l){
+  lang = l;
+  root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
+  document.title = t('انجليزي ممتاز','Excellent English');
+  document.querySelectorAll('[data-en]').forEach(el => el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.ar);
+  $('lang-btn').textContent = l === 'en' ? 'ع' : 'EN';
+  $('lang-btn').setAttribute('aria-label', l === 'en' ? 'التبديل للعربية' : 'Switch to English');
+  showWord(); qi < qs.length ? renderQ(true) : renderResult();
+  wireLinks();
+}
+$('lang-btn').onclick = () => { const n = lang === 'ar' ? 'en' : 'ar'; setLang(n); store.set('ee-lang', n); };
+
+/* Word of the day */
+const words = [
+  {w:"Significant", p:"/sɪɡˈnɪfɪkənt/", m:"مهم، كبير", d:"important, large", e:"There was a significant increase in prices.", a:"صار فيه ارتفاع كبير في الأسعار."},
+  {w:"Require", p:"/rɪˈkwaɪər/", m:"يتطلب، يحتاج", d:"to need", e:"The job requires good English.", a:"الوظيفة تتطلب إنجليزي جيد."},
+  {w:"Available", p:"/əˈveɪləbəl/", m:"متوفر، متاح", d:"ready to use or get", e:"The tickets are available online.", a:"التذاكر متوفرة أونلاين."},
+  {w:"Improve", p:"/ɪmˈpruːv/", m:"يحسّن", d:"to make better", e:"Reading every day will improve your English.", a:"القراءة كل يوم تحسّن إنجليزيك."},
+  {w:"Although", p:"/ɔːlˈðoʊ/", m:"مع أن، بالرغم من", d:"even though", e:"Although it was late, he kept studying.", a:"مع إن الوقت متأخر، كمّل مذاكرة."},
+  {w:"Purpose", p:"/ˈpɜːrpəs/", m:"هدف، غرض", d:"the reason for something", e:"What is the purpose of this passage?", a:"وش هدف هذا النص؟"},
+  {w:"Decrease", p:"/dɪˈkriːs/", m:"ينخفض، يقل", d:"to become less", e:"The number of visitors decreased last year.", a:"عدد الزوار قلّ السنة الماضية."}
+];
+let wi = 0;
+function showWord(){
+  const x = words[wi];
+  $('w-word').textContent = x.w; $('w-pron').textContent = x.p;
+  $('w-mean').textContent = t(x.m, "Meaning: " + x.d);
+  $('w-ex').textContent = x.e;
+  $('w-exar').textContent = lang === 'en' ? "" : x.a;
+  $('w-exar').hidden = lang === 'en';
+  $('w-count').textContent = (wi+1) + " / " + words.length;
+}
+$('w-next').onclick = () => { wi = (wi+1) % words.length; showWord(); };
+$('w-prev').onclick = () => { wi = (wi-1+words.length) % words.length; showWord(); };
+
+/* Quiz */
+const qs = [
+  {t:["التراكيب","Structure"], q:"She ___ to school every day.", o:["go","goes","going","gone"], c:1, x:["مع He/She/It في المضارع البسيط نضيف s للفعل: goes.","With he/she/it in the present simple, add -s to the verb: goes."]},
+  {t:["التراكيب","Structure"], q:"I have lived in Riyadh ___ 2020.", o:["for","since","from","at"], c:1, x:["نستخدم since مع نقطة بداية (سنة، يوم)، وfor مع مدة (3 years).","Use since with a starting point (a year, a day) and for with a period (3 years)."]},
+  {t:["التراكيب","Structure"], q:"If I ___ more time, I would travel.", o:["have","had","has","will have"], c:1, x:["الشرطية الثانية: If + ماضي بسيط، ثم would + فعل.","Second conditional: If + past simple, then would + verb."]},
+  {t:["المفردات","Vocabulary"], q:"The opposite of \"increase\" is ___.", o:["improve","decrease","require","develop"], c:1, x:["increase يعني يزيد، وعكسها decrease يعني يقل.","Increase means to go up; its opposite, decrease, means to go down."]},
+  {t:["التحليل الكتابي","Writing analysis"], q:"Find the mistake: \"The students was in the library.\"", o:["The","students","was","library"], c:2, x:["students جمع، فالفعل الصحيح were وليس was.","Students is plural, so the verb should be were, not was."]},
+  {t:["التراكيب","Structure"], q:"This book is ___ than that one.", o:["more interesting","most interesting","interestinger","interesting"], c:0, x:["الصفات الطويلة في المقارنة نستخدم معها more ... than.","Long adjectives use more ... than in comparisons."]}
+];
+let qi = 0, score = 0, answered = null;
+const box = $('quiz-box');
+function renderQ(keep){
+  if (!keep) answered = null;
+  const q = qs[qi], L = lang === 'en' ? 1 : 0;
+  box.innerHTML = `
+    <div class="qtop"><div class="progress"><i style="width:${(qi/qs.length)*100}%"></i></div><span class="qnum">${qi+1} / ${qs.length}</span></div>
+    <div class="qtag">${q.t[L]}</div>
+    <div class="qtext ltr"></div>
+    <div class="opts ltr"></div>
+    <div class="explain" hidden></div>
+    <div class="qfoot"><button class="btn sm" type="button" hidden>${qi < qs.length-1 ? t("السؤال التالي","Next question") : t("شوف نتيجتك","See your score")}</button></div>`;
+  box.querySelector('.qtext').textContent = q.q;
+  const opts = box.querySelector('.opts'), ex = box.querySelector('.explain'), nx = box.querySelector('.qfoot button');
+  const reveal = i => {
+    opts.querySelectorAll('button').forEach(z => z.disabled = true);
+    opts.children[q.c].classList.add('right');
+    if (i === q.c) ex.textContent = "✓ " + t("صح. ","Correct. ") + q.x[L];
+    else { opts.children[i].classList.add('wrong'); ex.textContent = "✗ " + t("الإجابة الصحيحة: ","Correct answer: ") + q.o[q.c] + ". " + q.x[L]; }
+    ex.hidden = false; nx.hidden = false;
+  };
+  q.o.forEach((o,i) => {
+    const b = document.createElement('button'); b.type = "button"; b.className = "opt"; b.textContent = o;
+    b.onclick = () => { answered = i; if (i === q.c) score++; reveal(i); nx.focus(); };
+    opts.appendChild(b);
+  });
+  if (keep && answered !== null) reveal(answered);
+  nx.onclick = () => { qi++; qi < qs.length ? renderQ() : renderResult(); };
+}
+function renderResult(){
+  const msg = score >= 5 ? t("ممتاز! مستواك قوي، كمّل على التدريب.","Excellent! Your level is strong. Keep practicing.")
+            : score >= 3 ? t("زين! عندك أساس، والقناة بتقويك أكثر.","Good! You have a base, and the channel will make it stronger.")
+            : t("ولا يهمك، ابدأ من الأساسيات في القناة وبتلاحظ الفرق.","No worries. Start with the basics in the channel and you will see the difference.");
+  box.innerHTML = `<div class="result"><div class="big">${score} / ${qs.length}</div><p style="margin-top:6px">${msg}</p>
+    <div class="cta"><a class="btn tg" href="#join">${t("انضم للقناة","Join the channel")}</a><button class="btn line" type="button" id="again">${t("أعد الاختبار","Try again")}</button></div></div>`;
+  $('again').onclick = () => { qi = 0; score = 0; renderQ(); };
+  wireLinks();
+}
+
+/* Start */
+setSkin(store.get('ee-skin'));
+showWord(); renderQ();
+setLang(store.get('ee-lang') === 'en' ? 'en' : 'ar');
+</script>
+
+</body></html>

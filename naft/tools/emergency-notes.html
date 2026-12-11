@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملاحظاتي وجدول الطوارئ</title>
+<meta name="claude:search" content="تطبيق ملاحظات فيه جدول طوارئ لموظف الموافقات: يلصق الإيميل ويفرز الاسم ورقم الملف، ويتابع كل حالة بعداد ملوّن وتنبيه، ويقفل الصفحة برمز من أربعة أرقام. فيه مكتبة جمل جاهزة، وتصدير إكسل، وحذف تلقائي بعد 24 ساعة، وأربع لغات. شكله فاتح وحديث ببطاقات ناعمة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وعملي، أداة شغل في شفت مزدحم
+   IDEA: دفتر ملاحظات فيه لوح حالات الطوارئ، كل حالة بطاقة وشريط لونها يقول وضعها
+   PICTURE: بطاقات الحالات بعداداتها الملوّنة
+   COLOUR/TYPE: فاتح دائمًا، خمس ثيمات ناعمة، Noto Naskh Arabic للعربي والأردو
+   LAYOUT: شريط علوي مدوّر، بطاقات، إعدادات في نافذة وحدة */
+:root{color-scheme:light;--bg:#f4faf7;--card:#fff;--ink:#14201b;--mut:#62716a;--line:#dde8e3;--pri:#12b07a;--pri2:#e2f7ee;--soft:#c9f0de;--ok:#1f9d55;--warn:#e0a100;--bad:#e5484d;--done:#8a969f}
+body[data-th=sky]{--bg:#f3f8fd;--line:#dbe6f2;--pri:#2f8be6;--pri2:#e4f0fc;--soft:#cfe4fa}
+body[data-th=peach]{--bg:#fff7f2;--line:#f1e2d8;--pri:#f27a4b;--pri2:#ffeee6;--soft:#ffd9c7}
+body[data-th=rose]{--bg:#fdf5f8;--line:#f0dde5;--pri:#e0598b;--pri2:#fde8f0;--soft:#f9cfe0}
+body[data-th=lav]{--bg:#f7f6fd;--line:#e3e0f3;--pri:#7b6cf0;--pri2:#eeebfd;--soft:#dcd6fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Naskh Arabic","Noto Sans","Noto Sans Devanagari",Tahoma,sans-serif;overflow-x:clip}
+body.lt{font-family:"Noto Sans","Noto Sans Devanagari","Noto Naskh Arabic",system-ui,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.btn-p{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.btn-d{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
+input,select,textarea{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-height:44px;width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 70%,#fff));color:#fff;padding:18px 0 22px;border-radius:0 0 28px 28px;box-shadow:0 10px 30px -18px var(--pri)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(26px,4.5vw,40px);line-height:1.1}
+header p{margin:2px 0 0;opacity:.92;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button,.back{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--bad);font-weight:700;border-radius:999px;padding:4px 12px;font-size:15px}
+.testbar{background:var(--warn);color:#1a1300;text-align:center;font-weight:700;padding:6px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin:22px 0 40px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:150px;text-align:start;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 24px -20px rgba(0,0,0,.35);transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}.tile b{font-size:20px}.tile span{color:var(--mut);font-size:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.tile.er{background:linear-gradient(160deg,var(--soft),var(--card));border-color:var(--soft)}.tile.er .ic{font-size:34px}
+.tile.new{border:2px dashed var(--line);align-items:center;justify-content:center;color:var(--pri);font-weight:700;font-size:18px;box-shadow:none}
+.ned{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:20px 0 40px}
+.ned input{font-size:22px;font-weight:700;border:0;padding:6px 4px}.ned textarea{border:0;min-height:55vh;resize:vertical;line-height:1.9;padding:6px 4px}
+</style>
+<div id="testbar" class="testbar hide" data-t="testOn"></div>
+
+<section id="vHome">
+<header><div class="wrap">
+  <div><h1 data-t="appName"></h1><p data-t="appSub"></p></div>
+  <div class="tools"><button data-set>⚙️ <span data-t="settings"></span></button><button data-lockbtn>🔒 <span data-t="lock"></span></button></div>
+</div></header>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+</section>
+
+<section id="vNote" class="hide">
+<header><div class="wrap"><button class="back" id="nBack" data-t="back"></button><div class="tools"><button id="nDel">🗑 <span data-t="delNote"></span></button></div></div></header>
+<main class="wrap"><div class="ned"><input id="nTitle" data-tp="title" data-ta="title"><textarea id="nBody" data-tp="notePh" data-ta="note"></textarea><small style="color:var(--mut)" data-t="autosave"></small></div></main>
+</section>
+
+<section id="vER" class="hide">
+<header><div class="wrap">
+  <div><button class="back" id="erBack" style="margin-bottom:8px" data-t="toHome"></button><h1 data-t="erTitle"></h1><p data-t="erSub"></p></div>
+  <div class="tools">
+    <span id="redBadge" class="badge hide">🔴 <span id="redTxt"></span></span>
+    <button id="bPhr" data-t="phrases"></button>
+    <button id="bExp" data-t="export"></button>
+    <button id="bHide"></button>
+    <button data-lockbtn>🔒 <span data-t="lock"></span></button>
+    <button id="bSnd"></button>
+    <button data-set>⚙️ <span data-t="settings"></span></button>
+  </div>
+</div></header>
+
+<style>
+.add{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+.add label{display:block;font-size:14px;color:var(--mut);margin-bottom:2px}
+.add textarea{min-height:88px;resize:vertical}
+.add .full{grid-column:1/-1}
+.mic{flex:none;border-radius:999px;background:var(--pri2);border-color:var(--soft);font-weight:700}.mic.on{background:var(--bad);border-color:var(--bad);color:#fff;animation:pl 1s infinite}@keyframes pl{50%{opacity:.6}}
+.pv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:6px;margin:4px 0}
+#prev h4{margin:4px 0;font-size:15px;color:var(--mut)}
+.msg{grid-column:1/-1;font-size:15px;border-radius:12px;padding:8px 12px}
+.msg.w{background:#fff4d6}.msg.e{background:#fde8e6}
+</style>
+<main class="wrap">
+<form class="add" id="fAdd">
+  <div class="full"><div style="display:flex;justify-content:space-between;align-items:end;gap:8px"><label for="iPaste" data-t="pasteLbl"></label><button type="button" id="bMic" class="mic hide"></button></div><small id="micHint" class="hide" style="color:var(--mut)"></small>
+    <textarea id="iPaste" data-tp="pastePh"></textarea></div>
+  <div class="full hide" id="prev"></div>
+  <div><label for="iType" data-t="caseType"></label><select id="iType"></select></div>
+  <div><label for="iIns" data-t="insurer"></label><select id="iIns"></select></div>
+  <div class="full"><button class="btn-p" type="submit" style="width:100%" data-t="addCase"></button></div>
+  <div id="addMsg" class="msg hide"></div>
+</form>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input{flex:1 1 200px;width:auto}.bar select{width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border-radius:999px;min-height:38px}.chips button.on{background:var(--pri2);border-color:var(--pri);font-weight:700}
+.list{display:grid;gap:10px;margin-bottom:40px}
+.c{background:var(--card);border:1px solid var(--line);border-inline-start:8px solid var(--ok);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.c.y{border-inline-start-color:var(--warn)}.c.r{border-inline-start-color:var(--bad)}.c.d{border-inline-start-color:var(--done);opacity:.75}
+.c.flash{animation:fl 1s 3}@keyframes fl{50%{background:#fde8e6}}
+.nm{font-size:19px;font-weight:700;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:15px}
+.tm{font-weight:700;font-size:20px;white-space:nowrap;text-align:center;padding:2px 12px;border-radius:10px;background:#e7f6ee;color:var(--ok);align-self:start}
+.y .tm{background:#fff4d6;color:#a87900}.r .tm{background:#fde8e6;color:var(--bad)}.d .tm{background:#eef0f2;color:var(--done)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.acts button{min-height:40px;font-size:15px}
+.note{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.del-warn{grid-column:1/-1;background:#fff4d6;border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;border:2px dashed var(--line);border-radius:18px}
+.pin{color:var(--warn)}
+body.hn .nm .t{filter:blur(7px);cursor:pointer}body.hn .nm .t.show{filter:none}
+</style>
+<div class="bar">
+  <input id="q" type="search" data-tp="searchPh" data-ta="search">
+  <select id="fIns" data-ta="filterIns"></select>
+  <div class="chips" id="chips">
+    <button data-f="all" class="on" data-t="all"></button><button data-f="pend" data-t="pending"></button><button data-f="done" data-t="done"></button>
+  </div>
+</div>
+<p class="note" style="margin:0 0 8px" data-t="sampleNote"></p>
+<div class="list" id="list"></div>
+</main>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,30,25,.4);display:grid;place-items:center;padding:14px;z-index:9}
+.dlg{background:var(--card);border-radius:22px;width:min(640px,100%);max-height:88vh;overflow:auto;padding:20px}
+.dlg h2{margin:0 0 10px;font-size:24px}
+.dlg h3{margin:18px 0 6px;font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row>*{flex:1 1 160px}
+.sec{border:1px solid var(--line);border-radius:16px;padding:4px 14px 12px;margin:10px 0}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.langs button.on{background:var(--pri2);border-color:var(--pri);font-weight:700}
+@media(max-width:480px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ths{display:flex;gap:10px;flex-wrap:wrap}.ths button{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.ths button.on{box-shadow:0 0 0 3px var(--ink)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tg{position:relative;width:56px;height:32px;min-height:32px;border-radius:999px;background:#cfd8d4;border:0;padding:0;flex:none}
+.tg::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.tg[aria-checked=true]{background:var(--pri)}.tg[aria-checked=true]::after{inset-inline-start:28px}
+.ph{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;display:flex;gap:8px;align-items:flex-start}
+.ph p{margin:0;flex:1;cursor:pointer}.ph button{min-height:36px;padding:0 10px;font-size:14px}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:30;font-weight:600}
+.lock{position:fixed;inset:0;background:linear-gradient(160deg,var(--pri),color-mix(in srgb,var(--pri) 65%,#fff));color:#fff;z-index:20;display:grid;place-items:center;text-align:center;padding:20px}
+.lock h2{font-size:30px;margin:0 0 6px}.dots{display:flex;gap:14px;justify-content:center;margin:18px 0}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}.dots i.f{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;direction:ltr}.pad button{height:64px;font-size:26px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);color:#fff;border-radius:50%}
+.lock .cancel{margin-top:16px;background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div id="ov" class="ov hide"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast hide"></div>
+<div id="lock" class="lock hide" role="dialog" aria-modal="true"><div><h2 id="lockH"></h2><p id="lockMsg"></p><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="pad" id="pad"></div><button class="cancel hide" id="lockCancel" data-t="cancel"></button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- languages ---------- */
+const LANGS={ar:{n:'العربية',dir:'rtl',sr:'ar-SA'},en:{n:'English',dir:'ltr',sr:'en-US'},ur:{n:'اردو',dir:'rtl',sr:'ur-PK'},hi:{n:'हिन्दी',dir:'ltr',sr:'hi-IN'}};
+const D={
+appName:['ملاحظاتي','My Notes','میرے نوٹس','मेरे नोट्स'],
+appSub:['جدول الطوارئ وملاحظاتك في مكان واحد','Emergency board and your notes in one place','ایمرجنسی بورڈ اور آپ کے نوٹس ایک جگہ','इमरजेंसी बोर्ड और आपके नोट्स एक जगह'],
+settings:['الإعدادات','Settings','سیٹنگز','सेटिंग्स'],
+lock:['قفل','Lock','لاک','लॉक'],
+back:['رجوع','Back','واپس','वापस'],
+toHome:['ملاحظاتي','My Notes','میرے نوٹس','मेरे नोट्स'],
+delNote:['حذف الملاحظة','Delete note','نوٹ حذف کریں','नोट हटाएँ'],
+delNoteQ:['حذف الملاحظة؟','Delete this note?','یہ نوٹ حذف کریں؟','यह नोट हटाएँ?'],
+title:['العنوان','Title','عنوان','शीर्षक'],
+note:['الملاحظة','Note','نوٹ','नोट'],
+notePh:['اكتب ملاحظتك هنا… (لا تكتب بيانات مرضى هنا)','Write your note here… (no patient data here)','یہاں نوٹ لکھیں… (مریض کا ڈیٹا نہ لکھیں)','यहाँ नोट लिखें… (मरीज़ का डेटा न लिखें)'],
+autosave:['تنحفظ تلقائي وأنت تكتب','Saved automatically as you type','لکھتے ہی خود محفوظ ہو جاتا ہے','लिखते ही अपने आप सेव होता है'],
+newNote:['+ ملاحظة جديدة','+ New note','+ نیا نوٹ','+ नया नोट'],
+untitled:['بدون عنوان','Untitled','بغیر عنوان','बिना शीर्षक'],
+erTitle:['جدول الطوارئ','Emergency board','ایمرجنسی بورڈ','इमरजेंसी बोर्ड'],
+erSub:['كل حالة تنحذف نهائي بعد 24 ساعة، والبيانات تنحفظ في جهازك بس','Every case is deleted for good after 24 hours, and data stays on this device only','ہر کیس 24 گھنٹے بعد مکمل حذف ہو جاتا ہے، اور ڈیٹا صرف اسی ڈیوائس پر رہتا ہے','हर केस 24 घंटे बाद पूरी तरह हट जाता है, और डेटा सिर्फ़ इसी डिवाइस पर रहता है'],
+tilePend:['{0} معلقة','{0} pending','{0} زیر التوا','{0} लंबित'],
+tileLate:['{0} متأخرة','{0} late','{0} تاخیر','{0} देर से'],
+lateBadge:['{0} حالة متأخرة','{0} late case(s)','{0} تاخیر والے کیس','{0} देर वाले केस'],
+phrases:['الجمل','Phrases','جملے','वाक्य'],
+export:['تصدير إكسل','Export Excel','ایکسل ایکسپورٹ','एक्सेल एक्सपोर्ट'],
+hideN:['🙈 إخفاء الأسماء','🙈 Hide names','🙈 نام چھپائیں','🙈 नाम छिपाएँ'],
+showN:['👁 إظهار الأسماء','👁 Show names','👁 نام دکھائیں','👁 नाम दिखाएँ'],
+sndOn:['🔔 الصوت شغّال','🔔 Sound on','🔔 آواز آن','🔔 आवाज़ चालू'],
+sndOff:['🔕 الصوت مكتوم','🔕 Sound off','🔕 آواز بند','🔕 आवाज़ बंद'],
+pasteLbl:['الصق نص الإيميل كامل أو الاسم ورقم الملف، والموقع يفرزهم لحاله','Paste the whole email or the name and file number, the site sorts them out','پوری ای میل یا نام اور فائل نمبر پیسٹ کریں، سائٹ خود الگ کر دے گی','पूरा ईमेल या नाम और फ़ाइल नंबर पेस्ट करें, साइट खुद अलग कर देगी'],
+pastePh:['مثال: Patient Name: محمد أحمد   MRN: 552341','Example: Patient Name: John Smith   MRN: 552341','مثال: Patient Name: احمد علی   MRN: 552341','उदाहरण: Patient Name: राम कुमार   MRN: 552341'],
+mic:['🎤 قول الاسم والرقم','🎤 Say name and number','🎤 نام اور نمبر بولیں','🎤 नाम और नंबर बोलें'],
+micOn:['🎙 أسمعك… قول الاسم بعده الرقم','🎙 Listening… say the name, then the number','🎙 سن رہا ہوں… پہلے نام پھر نمبر','🎙 सुन रहा हूँ… पहले नाम फिर नंबर'],
+micNo:['متصفحك ما يدعم الإدخال بالصوت هنا. اضغط على خانة اللصق واستخدم زر المايك اللي في الكيبورد.','Your browser has no voice input here. Tap the paste box and use the keyboard mic.','آپ کا براؤزر یہاں آواز کی سہولت نہیں دیتا۔ پیسٹ خانے پر ٹیپ کر کے کی بورڈ کا مائیک استعمال کریں۔','आपका ब्राउज़र यहाँ आवाज़ इनपुट नहीं देता। पेस्ट बॉक्स पर टैप करके कीबोर्ड का माइक इस्तेमाल करें।'],
+micErr:['ما وضح الصوت، جرّب مرة ثانية.','Could not hear clearly, try again.','آواز واضح نہیں تھی، دوبارہ کوشش کریں۔','आवाज़ साफ़ नहीं थी, फिर कोशिश करें।'],
+micPerm:['لازم تسمح للموقع يستخدم المايك من إعدادات المتصفح.','Allow this site to use the microphone in your browser settings.','براؤزر سیٹنگز میں اس سائٹ کو مائیک کی اجازت دیں۔','ब्राउज़र सेटिंग्स में इस साइट को माइक की अनुमति दें।'],
+micNoNum:['سمعت: «{0}» بس ما لقيت رقم ملف. عيدها وقول الرقم واضح.','I heard "{0}" but found no file number. Say it again clearly.','میں نے سنا: «{0}» مگر فائل نمبر نہیں ملا۔ دوبارہ واضح بولیں۔','मैंने सुना: "{0}" पर फ़ाइल नंबर नहीं मिला। फिर साफ़ बोलें।'],
+checkPv:['تأكد من الفرز، وعدّل إذا تبغى:','Check the result and edit if needed:','نتیجہ دیکھیں اور ضرورت ہو تو درست کریں:','नतीजा देखें और ज़रूरत हो तो बदलें:'],
+pName:['اسم المريض','Patient name','مریض کا نام','मरीज़ का नाम'],
+pFile:['رقم الملف','File number','فائل نمبر','फ़ाइल नंबर'],
+caseType:['نوع الحالة','Case type','کیس کی قسم','केस का प्रकार'],
+insurer:['شركة التأمين','Insurance company','انشورنس کمپنی','बीमा कंपनी'],
+addCase:['أضف الحالة','Add case','کیس شامل کریں','केस जोड़ें'],
+newIns:['+ شركة جديدة…','+ New company…','+ نئی کمپنی…','+ नई कंपनी…'],
+newInsH:['شركة جديدة','New company','نئی کمپنی','नई कंपनी'],
+insName:['اسم الشركة','Company name','کمپنی کا نام','कंपनी का नाम'],
+save:['حفظ','Save','محفوظ کریں','सेव करें'],
+cancel:['إلغاء','Cancel','منسوخ','रद्द करें'],
+close:['سكّر','Close','بند کریں','बंद करें'],
+pasteFirst:['الصق الاسم ورقم الملف أول.','Paste the name and file number first.','پہلے نام اور فائل نمبر پیسٹ کریں۔','पहले नाम और फ़ाइल नंबर पेस्ट करें।'],
+noFileNum:['ما لقيت رقم ملف في النص. تأكد إنه فيه رقم ملف.','No file number found in the text.','متن میں فائل نمبر نہیں ملا۔','टेक्स्ट में फ़ाइल नंबर नहीं मिला।'],
+dupMsg:['هذا الرقم موجود: <b>{0}</b>.','This number already exists: <b>{0}</b>.','یہ نمبر پہلے سے موجود ہے: <b>{0}</b>۔','यह नंबर पहले से है: <b>{0}</b>।'],
+openOld:['افتح القديمة','Open existing','پرانا کھولیں','पुराना खोलें'],
+addVisit:['أضفها زيارة جديدة','Add as new visit','نئی وزٹ کے طور پر شامل کریں','नई विज़िट के रूप में जोड़ें'],
+added1:['تمت إضافة الحالة','Case added','کیس شامل ہو گیا','केस जुड़ गया'],
+addedN:['تمت إضافة {0} حالات','{0} cases added','{0} کیس شامل ہو گئے','{0} केस जुड़ गए'],
+noName:['بدون اسم','No name','بغیر نام','बिना नाम'],
+searchPh:['ابحث بالاسم أو رقم الملف','Search by name or file number','نام یا فائل نمبر سے تلاش کریں','नाम या फ़ाइल नंबर से खोजें'],
+search:['بحث','Search','تلاش','खोज'],
+filterIns:['فلترة بالشركة','Filter by company','کمپنی کے لحاظ سے','कंपनी से फ़िल्टर'],
+allIns:['كل الشركات','All companies','تمام کمپنیاں','सभी कंपनियाँ'],
+all:['الكل','All','سب','सभी'],
+pending:['المعلقة','Pending','زیر التوا','लंबित'],
+done:['تم الرفع','Submitted','جمع ہو گیا','जमा हो गया'],
+sampleNote:['البيانات اللي تشوفها تحت أمثلة للتجربة، امسحها وابدأ بحالاتك.','The cases below are samples for testing; clear them and start with yours.','نیچے والے کیس صرف آزمائشی ہیں، انہیں مٹا کر اپنے کیس شروع کریں۔','नीचे के केस सिर्फ़ टेस्ट के लिए हैं, इन्हें मिटाकर अपने केस शुरू करें।'],
+file:['ملف','File','فائل','फ़ाइल'],
+min:['{0} دقيقة','{0} min','{0} منٹ','{0} मिनट'],
+hrs:['{0} ساعة','{0} h','{0} گھنٹے','{0} घंटे'],
+sec:['{0} ثانية','{0} sec','{0} سیکنڈ','{0} सेकंड'],
+willDel:['⏳ بتنحذف هالحالة نهائي بعد {0}، لأن ما فيه حالة تعدّي 24 ساعة.','⏳ This case will be deleted in {0}, no case stays over 24 hours.','⏳ یہ کیس {0} میں حذف ہو جائے گا، کوئی کیس 24 گھنٹے سے زیادہ نہیں رہتا۔','⏳ यह केस {0} में हट जाएगा, कोई केस 24 घंटे से ज़्यादा नहीं रहता।'],
+delNow:['احذفها الحين','Delete now','ابھی حذف کریں','अभी हटाएँ'],
+copyNum:['نسخ الرقم','Copy number','نمبر کاپی کریں','नंबर कॉपी करें'],
+copyName:['نسخ الاسم','Copy name','نام کاپی کریں','नाम कॉपी करें'],
+markDone:['تم الرفع ✓','Submitted ✓','جمع ہو گیا ✓','जमा हो गया ✓'],
+undoDone:['رجّعها معلقة','Mark pending','دوبارہ زیر التوا','फिर से लंबित'],
+backPend:['رجعت معلقة','Back to pending','دوبارہ زیر التوا','फिर से लंबित'],
+noteBtn:['ملاحظة','Note','نوٹ','नोट'],
+pinBtn:['تثبيت','Pin','پن کریں','पिन करें'],
+unpinBtn:['فك التثبيت','Unpin','ان پن','अनपिन'],
+del:['حذف','Delete','حذف','हटाएँ'],
+caseNoteH:['ملاحظة على الحالة','Note on this case','کیس پر نوٹ','केस पर नोट'],
+caseNotePh:['مثل: ناقص تقرير','e.g. report missing','مثلاً: رپورٹ باقی ہے','जैसे: रिपोर्ट बाकी है'],
+delQ:['حذف نهائي؟','Delete for good?','مکمل حذف کریں؟','पूरी तरह हटाएँ?'],
+delTxt:['حالة {0} ({1}) بتنحذف وما ترجع.','{0} ({1}) will be deleted and cannot come back.','{0} ({1}) حذف ہو جائے گا اور واپس نہیں آئے گا۔','{0} ({1}) हट जाएगा और वापस नहीं आएगा।'],
+deleted:['انحذفت','Deleted','حذف ہو گیا','हट गया'],
+copied:['تم النسخ','Copied','کاپی ہو گیا','कॉपी हो गया'],
+copyFail:['ما قدرت أنسخ','Could not copy','کاپی نہیں ہو سکا','कॉपी नहीं हो सका'],
+empty:['ما فيه حالات هنا. الصق اسم ورقم ملف فوق وابدأ.','No cases here. Paste a name and file number above to start.','یہاں کوئی کیس نہیں۔ اوپر نام اور فائل نمبر پیسٹ کریں۔','यहाँ कोई केस नहीं। ऊपर नाम और फ़ाइल नंबर पेस्ट करें।'],
+phrH:['الجمل الجاهزة','Ready phrases','تیار جملے','तैयार वाक्य'],
+phrSearch:['ابحث في الجمل','Search phrases','جملوں میں تلاش','वाक्यों में खोजें'],
+noRes:['ما فيه نتائج.','No results.','کوئی نتیجہ نہیں۔','कोई नतीजा नहीं।'],
+newPhr:['+ جملة جديدة','+ New phrase','+ نیا جملہ','+ नया वाक्य'],
+editPhr:['تعديل جملة','Edit phrase','جملہ ترمیم','वाक्य बदलें'],
+newPhrH:['جملة جديدة','New phrase','نیا جملہ','नया वाक्य'],
+phrTip:['اضغط على أي جملة تنسخها. لا تكتب بيانات مرضى هنا.','Tap any phrase to copy it. No patient data here.','کسی بھی جملے پر ٹیپ کر کے کاپی کریں۔ مریض کا ڈیٹا نہ لکھیں۔','किसी भी वाक्य पर टैप करके कॉपी करें। मरीज़ का डेटा न लिखें।'],
+edit:['تعديل','Edit','ترمیم','बदलें'],
+cat:['القسم','Category','زمرہ','श्रेणी'],
+phr:['الجملة','Phrase','جملہ','वाक्य'],
+general:['عام','General','عام','सामान्य'],
+expH:['تصدير إكسل','Export to Excel','ایکسل ایکسپورٹ','एक्सेल एक्सपोर्ट'],
+expQ:['وش تبغى تصدّر؟','What do you want to export?','کیا ایکسپورٹ کرنا ہے؟','क्या एक्सपोर्ट करना है?'],
+expAll:['كل الحالات','All cases','تمام کیس','सभी केस'],
+expPend:['المعلقة بس','Pending only','صرف زیر التوا','सिर्फ़ लंबित'],
+expToday:['حالات اليوم','Today\'s cases','آج کے کیس','आज के केस'],
+expNone:['ما فيه حالات للتصدير','No cases to export','ایکسپورٹ کے لیے کوئی کیس نہیں','एक्सपोर्ट के लिए कोई केस नहीं'],
+expOk:['تم التصدير','Exported','ایکسپورٹ ہو گیا','एक्सपोर्ट हो गया'],
+expLib:['مكتبة الإكسل ما حمّلت، تأكد من النت','Excel library did not load, check internet','ایکسل لائبریری لوڈ نہیں ہوئی، انٹرنیٹ چیک کریں','एक्सेल लाइब्रेरी लोड नहीं हुई, इंटरनेट देखें'],
+expFail:['ما تم التصدير، حاول مرة ثانية','Export failed, try again','ایکسپورٹ نہیں ہوا، دوبارہ کوشش کریں','एक्सपोर्ट नहीं हुआ, फिर कोशिश करें'],
+xCols:['اسم المريض|رقم الملف|نوع الحالة|شركة التأمين|وقت الإدخال|المدة|الحالة|ملاحظة','Patient name|File number|Case type|Insurance|Entered at|Duration|Status|Note','مریض کا نام|فائل نمبر|کیس کی قسم|انشورنس|اندراج کا وقت|دورانیہ|حالت|نوٹ','मरीज़ का नाम|फ़ाइल नंबर|केस प्रकार|बीमा|दर्ज समय|अवधि|स्थिति|नोट'],
+xSheet:['الحالات','Cases','کیس','केस'],
+xFile:['حالات-الطوارئ','emergency-cases','ایمرجنسی-کیس','इमरजेंसी-केस'],
+stPend:['معلقة','Pending','زیر التوا','लंबित'],
+lockH:['الصفحة مقفلة','Page locked','صفحہ لاک ہے','पेज लॉक है'],
+lockMsg:['اكتب الرمز السري (4 أرقام)','Enter your 4-digit PIN','اپنا 4 ہندسوں کا پن لکھیں','अपना 4 अंकों का पिन डालें'],
+setH:['رمز القفل','Lock PIN','لاک پن','लॉक पिन'],
+setMsg:['اختار رمز سري من 4 أرقام','Choose a 4-digit PIN','4 ہندسوں کا پن چنیں','4 अंकों का पिन चुनें'],
+again:['أعد الرمز مرة ثانية للتأكيد','Enter the PIN again to confirm','تصدیق کے لیے پن دوبارہ لکھیں','पुष्टि के लिए पिन फिर डालें'],
+mismatch:['الرمزين مختلفين، اختار من جديد','PINs did not match, choose again','پن مختلف ہیں، دوبارہ چنیں','पिन मेल नहीं खाए, फिर चुनें'],
+wrong:['الرمز غلط، جرّب مرة ثانية','Wrong PIN, try again','غلط پن، دوبارہ کوشش کریں','गलत पिन, फिर कोशिश करें'],
+pinSaved:['انحفظ الرمز، والقفل شغّال','PIN saved, lock is on','پن محفوظ ہو گیا، لاک آن ہے','पिन सेव हो गया, लॉक चालू है'],
+needPin:['اختار رمز سري أول من الإعدادات','Set a PIN first in Settings','پہلے سیٹنگز میں پن بنائیں','पहले सेटिंग्स में पिन बनाएँ'],
+sLang:['اللغة','Language','زبان','भाषा'],
+sTheme:['الثيم','Theme','تھیم','थीम'],
+sPin:['الرمز السري','PIN lock','پن لاک','पिन लॉक'],
+pinNone:['ما فيه رمز سري للحين.','No PIN set yet.','ابھی کوئی پن نہیں۔','अभी कोई पिन नहीं।'],
+pinYes:['الرمز السري شغّال.','PIN lock is on.','پن لاک آن ہے۔','पिन लॉक चालू है।'],
+pinCreate:['إنشاء رمز سري','Create PIN','پن بنائیں','पिन बनाएँ'],
+pinChange:['تغيير الرمز السري','Change PIN','پن تبدیل کریں','पिन बदलें'],
+pinRemove:['إلغاء الرمز','Remove PIN','پن ہٹائیں','पिन हटाएँ'],
+pinRemoved:['انلغى الرمز','PIN removed','پن ہٹا دیا گیا','पिन हटा दिया'],
+oldPin:['اكتب الرمز الحالي أول','Enter your current PIN first','پہلے موجودہ پن لکھیں','पहले मौजूदा पिन डालें'],
+idle:['القفل التلقائي بعد (دقيقة بدون استخدام)','Auto-lock after (minutes idle)','خودکار لاک (منٹ بغیر استعمال)','ऑटो-लॉक (बिना इस्तेमाल मिनट)'],
+sER:['جدول الطوارئ','Emergency board','ایمرجنسی بورڈ','इमरजेंसी बोर्ड'],
+red:['الحالة تصير حمرا بعد (دقيقة)','A case turns red after (minutes)','کیس سرخ ہو جاتا ہے (منٹ بعد)','केस लाल हो जाता है (मिनट बाद)'],
+test:['وضع التجربة (24 ساعة = دقيقتين)','Test mode (24 hours = 2 minutes)','ٹیسٹ موڈ (24 گھنٹے = 2 منٹ)','टेस्ट मोड (24 घंटे = 2 मिनट)'],
+testOn:['وضع التجربة شغّال: الـ24 ساعة صارت دقيقتين','Test mode on: 24 hours is now 2 minutes','ٹیسٹ موڈ آن: 24 گھنٹے اب 2 منٹ ہیں','टेस्ट मोड चालू: 24 घंटे अब 2 मिनट हैं'],
+wipe:['مسح كل الحالات','Clear all cases','تمام کیس مٹائیں','सभी केस मिटाएँ'],
+wipeQ:['مسح كل الحالات؟','Clear all cases?','تمام کیس مٹائیں؟','सभी केस मिटाएँ?'],
+wipeTxt:['كل الحالات بتنحذف نهائي.','All cases will be deleted for good.','تمام کیس مکمل حذف ہو جائیں گے۔','सभी केस पूरी तरह हट जाएँगे।'],
+wipeOk:['امسح','Clear','مٹائیں','मिटाएँ'],
+wiped:['انمسحت','Cleared','مٹ گئے','मिट गए'],
+sVoice:['الأوامر الصوتية','Voice input','آواز سے اندراج','आवाज़ से इनपुट'],
+voiceTxt:['زر المايك يكتب الاسم ورقم الملف بصوتك. انتبه: المتصفح يرسل الصوت لشركته (قوقل أو مايكروسوفت أو أبل) عشان يحوله لكلام.','The mic button types the name and file number from your voice. Note: the browser sends the audio to its company (Google, Microsoft or Apple) to turn it into text.','مائیک بٹن آپ کی آواز سے نام اور فائل نمبر لکھتا ہے۔ نوٹ: براؤزر آواز کو اپنی کمپنی (گوگل، مائیکروسافٹ یا ایپل) کو بھیجتا ہے۔','माइक बटन आपकी आवाज़ से नाम और फ़ाइल नंबर लिखता है। ध्यान दें: ब्राउज़र आवाज़ को अपनी कंपनी (गूगल, माइक्रोसॉफ्ट या ऐपल) को भेजता है।'],
+saved:['انحفظ','Saved','محفوظ ہو گیا','सेव हो गया']
+};
+const TY={'طوارئ':['طوارئ','Emergency','ایمرجنسی','इमरजेंसी'],'تنويم':['تنويم','Admission','داخلہ','भर्ती'],'عملية':['عملية','Surgery','آپریشن','ऑपरेशन'],'أشعة':['أشعة','Radiology','ریڈیولوجی','रेडियोलॉजी'],'مختبر':['مختبر','Lab','لیب','लैब'],'أدوية':['أدوية','Medication','ادویات','दवाइयाँ'],'أخرى':['أخرى','Other','دیگر','अन्य']};
+const IN={'بوبا':'Bupa','التعاونية':'Tawuniya','ميدغلف':'MedGulf','الراجحي تكافل':'Al Rajhi Takaful','ملاذ':'Malath','ولاء':'Walaa','الخليجية العامة':'Gulf General','أخرى':''};
+const KEY='erApprovals_v1';
+let S={cases:[],phr:[],red:60,mute:false,test:false,seeded:false,lang:'ar',voice:false,notes:[]};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d)S={...S,...d}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const LI=['ar','en','ur','hi'];const li=()=>Math.max(0,LI.indexOf(S.lang));
+const t=(k,...a)=>{const r=D[k];let s=r?(r[li()]||r[0]):k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
+const ty=v=>TY[v]?TY[v][li()]:v;
+const ins=v=>v==='أخرى'?TY['أخرى'][li()]:(li()&&IN[v]?IN[v]:v);
+function applyLang(){const L=LANGS[S.lang]||LANGS.ar;document.documentElement.lang=S.lang;document.documentElement.dir=L.dir;document.body.classList.toggle('lt',L.dir==='ltr');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+ document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+ document.title=t('appName')+' · '+t('erTitle')}
+applyLang();
+
+/* ---------- data ---------- */
+if(!S.phr.length)S.phr=[
+ {cat:'طوارئ',t:'الحالة طارئة وتحتاج موافقة عاجلة حسب تقرير الطبيب المرفق.'},
+ {cat:'طوارئ',t:'تم إرفاق التقرير الطبي ونتائج الفحوصات الأولية.'},
+ {cat:'رفض',t:'نرجو إعادة النظر في الطلب، ومرفق تبرير طبي إضافي من الطبيب المعالج.'},
+ {cat:'رفض',t:'نرجو توضيح سبب الرفض بالتفصيل حتى نستكمل المطلوب.'},
+ {cat:'تواصل مع الشركة',t:'نرجو تحديث حالة الطلب، الطلب مرفوع منذ أكثر من ساعة.'},
+ {cat:'تواصل مع الشركة',t:'نرجو تزويدنا برقم الموافقة بعد الاعتماد.'}].map((p,i)=>({id:'p'+i,...p,n:0}));
+if(!S.seeded){const n=Date.now();S.cases=[
+ {id:'s1',name:'مريض تجريبي أول',file:'100001',type:'طوارئ',ins:'بوبا',at:n-12*60e3,done:0},
+ {id:'s2',name:'مريض تجريبي ثاني',file:'100002',type:'تنويم',ins:'التعاونية',at:n-42*60e3,done:0},
+ {id:'s3',name:'مريض تجريبي ثالث',file:'100003',type:'أشعة',ins:'ميدغلف',at:n-75*60e3,done:0}];S.seeded=true}
+save();
+
+const LIFE=()=>S.test?120e3:24*3600e3, WARN=()=>S.test?30e3:3600e3, unit=()=>S.test?120e3/(24*60):60e3;
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),1800)};
+const fmt=ms=>{const m=Math.max(0,Math.floor(ms/60e3));return m<60?t('min',m):t('hrs',Math.floor(m/60)+':'+String(m%60).padStart(2,'0'))};
+const stamp=x=>{const d=new Date(x),p=v=>String(v).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
+const age=c=>((c.done||Date.now())-c.at)*(60e3/unit());
+const level=c=>{if(c.done)return'd';const m=age(c)/60e3;return m>=S.red?'r':m>=S.red/2?'y':''};
+const TYPES=Object.keys(TY),INS=Object.keys(IN);
+$('#iType').innerHTML=TYPES.map(v=>`<option value="${esc(v)}">${esc(ty(v))}</option>`).join('');
+const insOpts=()=>{const l=[...new Set([...INS,...(S.insX||[])])];$('#iIns').innerHTML=l.map(v=>`<option value="${esc(v)}">${esc(ins(v))}</option>`).join('')+`<option value="+">${esc(t('newIns'))}</option>`;$('#fIns').innerHTML=`<option value="">${esc(t('allIns'))}</option>`+l.map(v=>`<option value="${esc(v)}">${esc(ins(v))}</option>`).join('')};
+insOpts();
+
+/* ---------- dialog ---------- */
+function openDlg(h){$('#dlg').innerHTML=h;$('#ov').classList.remove('hide');$('#dlg').querySelector('input,button')?.focus()}
+function closeDlg(){$('#ov').classList.add('hide')}
+$('#ov').onclick=e=>{if(e.target.id==='ov'||e.target.closest('[data-x]'))closeDlg()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+const okCancel=(ok,id,cls='btn-p')=>`<div class="row"><button class="${cls}" id="${id}">${esc(ok)}</button><button data-x>${esc(t('cancel'))}</button></div>`;
+
+$('#iIns').onchange=e=>{if(e.target.value!=='+')return;openDlg(`<h2>${esc(t('newInsH'))}</h2><input id="nIns" placeholder="${esc(t('insName'))}">`+okCancel(t('save'),'okIns'));
+ $('#okIns').onclick=()=>{const v=$('#nIns').value.trim();if(v){S.insX=[...(S.insX||[]),v];save();insOpts();$('#iIns').value=v}else $('#iIns').value=INS[0];closeDlg()}};
+
+/* ---------- smart paste ---------- */
+const msg=(h,k)=>{const m=$('#addMsg');m.className='msg '+(k||'');m.innerHTML=h;m.classList.toggle('hide',!h)};
+const LBL=/(\b(er|opd|icu|ed|male|female)\b|patient\s*name|patient|name|mrn|m\.r\.n|file\s*(no|number|#)?|medical\s*record(\s*(no|number))?|record\s*no|id|dear|hi|hello|age|dob|اسم\s*المريض|اسم\s*المريضة|المريضة|المريض|الاسم|اسم|رقم\s*الملف|رقم\s*ملف|الملف|ملف|رقم|السلام\s*عليكم|مرحبا)\s*[:：\-]?/gi;
+const clean=s=>s.replace(LBL,' ').replace(/[^\p{L}\p{M}\s'-]/gu,' ').replace(/\s+/g,' ').trim();
+const isFile=n=>n.length>=4&&n.length<=12&&!/^05\d{8}$/.test(n)&&!/^9665\d{8}$/.test(n);
+const AD={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9,'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9};
+const ND=s=>s.replace(/[٠-٩۰-۹०-९]/g,d=>AD[d]).replace(/(\d)\s+(?=\d)/g,'$1');
+function smartParse(txt){const lines=ND(txt).replace(/\r/g,'').split('\n');const out=[];let lastName='';
+ lines.forEach(l=>{const nums=(l.match(/\d+/g)||[]).filter(isFile).filter(n=>!new RegExp('\\d'+n+'|'+n+'[-/.]\\d').test(l));const nm=clean(l);
+  if(!nums.length){if(nm&&nm.split(' ').length>=2&&nm.length<40)lastName=nm;return}
+  nums.forEach(f=>{if(!out.some(o=>o.file===f))out.push({file:f,name:nm||lastName||''})});lastName=''});
+ return out}
+let PV=[],pendingDup=null;
+function showPrev(){const box=$('#prev');if(!PV.length){box.classList.add('hide');return}
+ box.classList.remove('hide');box.innerHTML=`<h4>${esc(t('checkPv'))}</h4>`+PV.map((r,i)=>`<div class="pv"><input data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="${esc(t('pName'))}" aria-label="${esc(t('pName'))}"><input data-i="${i}" data-k="file" value="${esc(r.file)}" inputmode="numeric" placeholder="${esc(t('pFile'))}" aria-label="${esc(t('pFile'))}"><button type="button" data-rm="${i}" aria-label="${esc(t('del'))}">✕</button></div>`).join('')}
+$('#iPaste').addEventListener('input',()=>{PV=smartParse($('#iPaste').value);pendingDup=null;showPrev()});
+$('#prev').addEventListener('input',e=>{const x=e.target;if(x.dataset.i)PV[x.dataset.i][x.dataset.k]=x.value.trim()});
+$('#prev').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){PV.splice(+b.dataset.rm,1);showPrev()}});
+$('#fAdd').onsubmit=e=>{e.preventDefault();
+ if(!$('#iPaste').value.trim())return msg(esc(t('pasteFirst')),'e');
+ const items=PV.filter(r=>r.file).map(r=>({file:r.file.replace(/\D/g,''),name:r.name||t('noName')})).filter(r=>r.file);
+ if(!items.length)return msg(esc(t('noFileNum')),'e');
+ const dups=items.filter(x=>S.cases.some(c=>c.file===x.file));
+ if(dups.length&&!pendingDup){pendingDup=items;msg(t('dupMsg',dups.map(d=>esc(d.file)).join('، '))+` <button type="button" id="goOld">${esc(t('openOld'))}</button> <button type="button" id="addNew">${esc(t('addVisit'))}</button>`,'w');
+  $('#goOld').onclick=()=>{pendingDup=null;msg('');$('#q').value=dups[0].file;render()};$('#addNew').onclick=()=>$('#fAdd').requestSubmit();return}
+ pendingDup=null;const n=Date.now(),type=$('#iType').value,iv=$('#iIns').value==='+'?'أخرى':$('#iIns').value;
+ items.forEach((x,i)=>S.cases.unshift({id:'c'+n+i,...x,type,ins:iv,at:n,done:0}));
+ save();$('#iPaste').value='';PV=[];showPrev();msg('');toast(items.length>1?t('addedN',items.length):t('added1'));render()};
+
+/* ---------- list ---------- */
+let filt='all';
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('#chips').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+$('#q').oninput=render;$('#fIns').onchange=render;
+function view(){const q=$('#q').value.trim(),fi=$('#fIns').value;
+ return S.cases.filter(c=>(filt==='all'||(filt==='pend'?!c.done:c.done))&&(!fi||c.ins===fi)&&(!q||c.name.includes(q)||c.file.includes(q)))
+  .sort((a,b)=>(b.pin|0)-(a.pin|0)||(a.done?1:0)-(b.done?1:0)||a.at-b.at)}
+function render(){const L=view(),now=Date.now();
+ $('#list').innerHTML=L.length?L.map(c=>{const lv=level(c),left=c.at+LIFE()-now;
+  const w=left<=WARN()?`<div class="del-warn">${esc(t('willDel',S.test?t('sec',Math.max(0,Math.ceil(left/1e3))):fmt(left)))} <button data-a="del">${esc(t('delNow'))}</button></div>`:'';
+  return `<article class="c ${lv}" data-id="${esc(c.id)}"><div><div class="nm">${c.pin?'<span class="pin">📌</span> ':''}<span class="t">${esc(c.name)}</span></div>
+  <div class="meta"><span>${esc(t('file'))}: <b>${esc(c.file)}</b></span><span>${esc(ty(c.type))}</span><span>${esc(ins(c.ins))}</span><span dir="ltr">${stamp(c.at)}</span></div></div>
+  <div class="tm">${c.done?esc(t('done')):esc(fmt(age(c)))}</div>
+  ${c.note?`<div class="note">📝 ${esc(c.note)}</div>`:''}${w}
+  <div class="acts"><button data-a="cf">${esc(t('copyNum'))}</button><button data-a="cn">${esc(t('copyName'))}</button>
+  <button data-a="done">${esc(c.done?t('undoDone'):t('markDone'))}</button><button data-a="note">${esc(t('noteBtn'))}</button><button data-a="pin">${esc(c.pin?t('unpinBtn'):t('pinBtn'))}</button><button data-a="del">${esc(t('del'))}</button></div></article>`}).join('')
+ :`<div class="empty">${esc(t('empty'))}</div>`;
+ const reds=S.cases.filter(c=>level(c)==='r').length;$('#redTxt').textContent=t('lateBadge',reds);$('#redBadge').classList.toggle('hide',!reds)}
+const copy=s=>{(navigator.clipboard?.writeText(s)||Promise.reject()).then(()=>toast(t('copied')),()=>{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();try{document.execCommand('copy');toast(t('copied'))}catch(e){toast(t('copyFail'))}a.remove()})};
+$('#list').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.c').dataset.id,c=S.cases.find(x=>x.id===id);if(!c)return;const a=b.dataset.a;
+ if(a==='cf')copy(c.file);if(a==='cn')copy(c.name);
+ if(a==='done'){c.done=c.done?0:Date.now();toast(c.done?t('done'):t('backPend'))}
+ if(a==='pin')c.pin=!c.pin;
+ if(a==='note'){openDlg(`<h2>${esc(t('caseNoteH'))}</h2><input id="nNote" value="${esc(c.note||'')}" placeholder="${esc(t('caseNotePh'))}">`+okCancel(t('save'),'okN'));$('#okN').onclick=()=>{c.note=$('#nNote').value.trim();save();render();closeDlg()};return}
+ if(a==='del'){openDlg(`<h2>${esc(t('delQ'))}</h2><p>${esc(t('delTxt',c.name,c.file))}</p>`+okCancel(t('del'),'okD','btn-d'));$('#okD').onclick=()=>{S.cases=S.cases.filter(x=>x!==c);save();render();closeDlg();toast(t('deleted'))};return}
+ save();render()};
+
+/* ---------- sound + red alert + auto delete ---------- */
+let ac=null;const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+document.addEventListener('pointerdown',unlock,{once:true});document.addEventListener('keydown',unlock,{once:true});
+const beep=()=>{if(S.mute||!ac)return;try{[0,.25].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.2);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}};
+const sndBtn=()=>$('#bSnd').textContent=S.mute?t('sndOff'):t('sndOn');
+$('#bSnd').onclick=()=>{S.mute=!S.mute;save();sndBtn();unlock()};
+function tick(){const now=Date.now();let changed=false;const newRed=[];
+ const before=S.cases.length;S.cases=S.cases.filter(c=>now<c.at+LIFE());if(S.cases.length!==before)changed=true;
+ S.cases.forEach(c=>{const r=level(c)==='r';if(r&&!c.alerted){c.alerted=1;newRed.push(c.id);changed=true}if(!r&&c.alerted&&!c.done)c.alerted=0});
+ if(changed)save();if(!$('#vER').classList.contains('hide'))render();if(!$('#vHome').classList.contains('hide'))grid();
+ if(newRed.length){beep();newRed.forEach(id=>document.querySelector(`.c[data-id="${CSS.escape(id)}"]`)?.classList.add('flash'))}}
+
+/* ---------- phrases ---------- */
+function phrDlg(){const q=($('#pq')?.value||'').trim(),cats=[...new Set(S.phr.map(p=>p.cat))];
+ const L=S.phr.filter(p=>!q||p.t.includes(q)||p.cat.includes(q)).sort((a,b)=>b.n-a.n);
+ openDlg(`<h2>${esc(t('phrH'))}</h2><input id="pq" type="search" placeholder="${esc(t('phrSearch'))}" value="${esc(q)}">
+ ${cats.map(c=>{const g=L.filter(p=>p.cat===c);return g.length?`<h3>${esc(c)}</h3>`+g.map(p=>`<div class="ph" data-p="${esc(p.id)}"><p>${esc(p.t)}</p><button data-pa="ed">${esc(t('edit'))}</button><button data-pa="rm">${esc(t('del'))}</button></div>`).join(''):''}).join('')||`<p>${esc(t('noRes'))}</p>`}
+ <div class="row"><button class="btn-p" id="pAdd">${esc(t('newPhr'))}</button><button data-x>${esc(t('close'))}</button></div><small style="color:var(--mut)">${esc(t('phrTip'))}</small>`);
+ const pq=$('#pq');pq.focus();pq.setSelectionRange(pq.value.length,pq.value.length);pq.oninput=phrDlg;
+ $('#pAdd').onclick=()=>phrEdit();
+ $('#dlg').querySelectorAll('.ph').forEach(el=>{const p=S.phr.find(x=>x.id===el.dataset.p);
+  el.querySelector('p').onclick=()=>{p.n++;save();copy(p.t);closeDlg()};
+  el.querySelector('[data-pa=ed]').onclick=()=>phrEdit(p);
+  el.querySelector('[data-pa=rm]').onclick=()=>{S.phr=S.phr.filter(x=>x!==p);save();phrDlg()}})}
+function phrEdit(p){const cats=[...new Set(S.phr.map(x=>x.cat))];
+ openDlg(`<h2>${esc(p?t('editPhr'):t('newPhrH'))}</h2><label>${esc(t('cat'))}</label><input id="pc" list="pcl" value="${esc(p?.cat||cats[0]||'')}"><datalist id="pcl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <label>${esc(t('phr'))}</label><textarea id="pt" rows="4">${esc(p?.t||'')}</textarea><div class="row"><button class="btn-p" id="pok">${esc(t('save'))}</button><button id="pback">${esc(t('back'))}</button></div>`);
+ $('#pback').onclick=phrDlg;$('#pok').onclick=()=>{const c=$('#pc').value.trim()||t('general'),x=$('#pt').value.trim();if(!x)return;if(p){p.cat=c;p.t=x}else S.phr.push({id:'p'+Date.now(),cat:c,t:x,n:0});save();phrDlg()}}
+$('#bPhr').onclick=phrDlg;
+
+/* ---------- voice ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recOn=false;
+const micUI=()=>{$('#bMic').classList.toggle('hide',!S.voice);$('#bMic').textContent=recOn?t('micOn'):t('mic');$('#bMic').classList.toggle('on',recOn)};
+const hint=h=>{const e=$('#micHint');e.textContent=h||'';e.classList.toggle('hide',!h)};
+$('#bMic').onclick=()=>{if(!SR)return hint(t('micNo'));if(recOn){rec&&rec.stop();return}
+ try{rec=new SR();rec.lang=(LANGS[S.lang]||LANGS.ar).sr;rec.interimResults=false;rec.continuous=false}catch(e){return hint(t('micErr'))}
+ rec.onstart=()=>{recOn=true;micUI();hint('')};
+ rec.onresult=e=>{const x=[...e.results].map(r=>r[0].transcript).join(' ').trim();if(!x)return;const ta=$('#iPaste');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+x;ta.dispatchEvent(new Event('input'));if(!PV.length)hint(t('micNoNum',x))};
+ rec.onerror=e=>hint(e.error==='not-allowed'?t('micPerm'):t('micErr'));
+ rec.onend=()=>{recOn=false;micUI()};
+ try{rec.start()}catch(e){}};
+
+/* ---------- hide names ---------- */
+const hideBtn=()=>{document.body.classList.toggle('hn',!!S.hide);$('#bHide').textContent=S.hide?t('showN'):t('hideN')};
+$('#bHide').onclick=()=>{S.hide=!S.hide;save();hideBtn()};
+$('#list').addEventListener('click',e=>{const x=e.target.closest('.nm .t');if(x&&S.hide){x.classList.add('show');setTimeout(()=>x.classList.remove('show'),5000)}},true);
+
+/* ---------- PIN lock ---------- */
+const hp=s=>{let h=5381;for(const c of 'erx'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
+let code='',mode='unlock',first='',idle=Date.now();
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button type="button" data-k="${k}">${k}</button>`).join('');
+const dots=()=>[...$('#dots').children].forEach((d,i)=>d.classList.toggle('f',i<code.length));
+function lockScreen(m){mode=m;first='';code='';dots();
+ $('#lockH').textContent=m==='unlock'?t('lockH'):t('setH');
+ $('#lockMsg').textContent=m==='unlock'?t('lockMsg'):(m==='verify'||m==='remove')?t('oldPin'):t('setMsg');
+ $('#lockCancel').classList.toggle('hide',m==='unlock');$('#lock').classList.remove('hide');
+ if(m==='unlock'){S.locked=true;save()}}
+const hideLock=()=>{$('#lock').classList.add('hide');idle=Date.now()};
+$('#lockCancel').onclick=hideLock;
+function shake(m){const d=$('#dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');$('#lockMsg').textContent=m}
+function key(k){if(k==='⌫'){code=code.slice(0,-1);return dots()}if(code.length>=4)return;code+=String(k);dots();
+ if(code.length<4)return;const c=code;setTimeout(()=>{code='';
+  if(mode==='verify'||mode==='remove'){if(hp(c)===S.pin){if(mode==='remove'){S.pin=null;S.locked=false;save();hideLock();toast(t('pinRemoved'))}else{mode='set';$('#lockMsg').textContent=t('setMsg')}}else shake(t('wrong'));return dots()}
+  if(mode==='set'){first=c;mode='confirm';$('#lockMsg').textContent=t('again');return dots()}
+  if(mode==='confirm'){if(c===first){S.pin=hp(c);S.locked=false;save();hideLock();toast(t('pinSaved'))}else{mode='set';first='';$('#lockMsg').textContent=t('mismatch')}return dots()}
+  if(hp(c)===S.pin){S.locked=false;save();hideLock()}else shake(t('wrong'));dots()},120)}
+$('#pad').onclick=e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)};
+document.addEventListener('keydown',e=>{if($('#lock').classList.contains('hide'))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')});
+document.querySelectorAll('[data-lockbtn]').forEach(b=>b.onclick=()=>S.pin?lockScreen('unlock'):toast(t('needPin')));
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>idle=Date.now(),{passive:true}));
+setInterval(()=>{if(S.pin&&$('#lock').classList.contains('hide')&&Date.now()-idle>(S.idleMin||5)*60e3)lockScreen('unlock')},5e3);
+
+/* ---------- settings ---------- */
+const TH=[['mint','#12b07a'],['sky','#2f8be6'],['peach','#f27a4b'],['rose','#e0598b'],['lav','#7b6cf0']];
+const applyTh=()=>document.body.dataset.th=S.th||'mint';
+function settings(){
+ openDlg(`<h2>⚙️ ${esc(t('settings'))}</h2>
+ <div class="sec"><h3>🌐 ${esc(t('sLang'))}</h3><div class="langs">${Object.entries(LANGS).map(([k,v])=>`<button data-lang="${k}" class="${S.lang===k?'on':''}">${esc(v.n)}</button>`).join('')}</div></div>
+ <div class="sec"><h3>🎨 ${esc(t('sTheme'))}</h3><div class="ths">${TH.map(([k,c])=>`<button data-th="${k}" style="background:${c}" class="${(S.th||'mint')===k?'on':''}" aria-label="${k}"></button>`).join('')}</div></div>
+ <div class="sec"><h3>🔒 ${esc(t('sPin'))}</h3><p style="margin:0 0 6px;color:var(--mut)">${esc(S.pin?t('pinYes'):t('pinNone'))}</p>
+  <div class="row">${S.pin?`<button id="sChg">${esc(t('pinChange'))}</button><button id="sRem">${esc(t('pinRemove'))}</button>`:`<button class="btn-p" id="sNew">${esc(t('pinCreate'))}</button>`}</div>
+  <label for="sIdle">${esc(t('idle'))}</label><input id="sIdle" type="number" min="1" max="60" value="${S.idleMin||5}"></div>
+ <div class="sec"><h3>🚑 ${esc(t('sER'))}</h3><label for="sRed">${esc(t('red'))}</label><input id="sRed" type="number" min="5" max="600" value="${S.red}">
+  <div class="sw" style="margin-top:10px"><span>${esc(t('test'))}</span><button class="tg" role="switch" id="sTest" aria-checked="${!!S.test}" aria-label="${esc(t('test'))}"></button></div>
+  <div class="row"><button id="sWipe" style="color:var(--bad)">${esc(t('wipe'))}</button></div></div>
+ <div class="sec"><div class="sw" style="margin-top:12px"><h3 style="margin:0">🎤 ${esc(t('sVoice'))}</h3><button class="tg" role="switch" id="sVoice" aria-checked="${!!S.voice}" aria-label="${esc(t('sVoice'))}"></button></div><p style="margin:6px 0 0;color:var(--mut);font-size:14px">${esc(t('voiceTxt'))}</p></div>
+ <div class="row"><button class="btn-p" id="sOk">${esc(t('save'))}</button><button data-x>${esc(t('close'))}</button></div>`);
+ const d=$('#dlg');
+ d.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();location.reload()});
+ d.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.th=b.dataset.th;save();applyTh();d.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b))});
+ d.querySelectorAll('.tg').forEach(b=>b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'));
+ if($('#sNew'))$('#sNew').onclick=()=>{closeDlg();lockScreen('set')};
+ if($('#sChg'))$('#sChg').onclick=()=>{closeDlg();lockScreen('verify')};
+ if($('#sRem'))$('#sRem').onclick=()=>{closeDlg();lockScreen('remove')};
+ $('#sWipe').onclick=()=>{openDlg(`<h2>${esc(t('wipeQ'))}</h2><p>${esc(t('wipeTxt'))}</p>`+okCancel(t('wipeOk'),'wOk','btn-d'));$('#wOk').onclick=()=>{S.cases=[];save();render();grid();closeDlg();toast(t('wiped'))}};
+ $('#sOk').onclick=()=>{S.red=Math.max(5,+$('#sRed').value||60);S.idleMin=Math.min(60,Math.max(1,+$('#sIdle').value||5));
+  const nt=$('#sTest').getAttribute('aria-checked')==='true',ch=nt!==!!S.test;S.test=nt;S.voice=$('#sVoice').getAttribute('aria-checked')==='true';
+  S.cases.forEach(c=>c.alerted=0);save();closeDlg();toast(t('saved'));if(ch)location.reload();else{micUI();render();grid()}}}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=settings);
+
+/* ---------- views + notes ---------- */
+const show=v=>{['vHome','vNote','vER'].forEach(id=>$('#'+id).classList.toggle('hide',id!==v));scrollTo(0,0);if(v==='vHome')grid();if(v==='vER')render()};
+function grid(){const pend=S.cases.filter(c=>!c.done).length,red=S.cases.filter(c=>level(c)==='r').length;
+ $('#grid').innerHTML=`<button class="tile er" data-g="er"><span class="ic">🚑</span><b>${esc(t('erTitle'))}</b><span>${esc(t('tilePend',pend))}${red?' · '+esc(t('tileLate',red)):''}</span></button>`+
+ S.notes.slice().sort((a,b)=>b.up-a.up).map(n=>`<button class="tile" data-g="${esc(n.id)}"><b>${esc(n.title||t('untitled'))}</b><span>${esc(n.body||'')}</span></button>`).join('')+
+ `<button class="tile new" data-g="new">${esc(t('newNote'))}</button>`}
+let cur=null;
+$('#grid').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
+ if(g==='er')return show('vER');
+ if(g==='new'){cur={id:'n'+Date.now(),title:'',body:'',up:Date.now()};S.notes.push(cur);save()}else cur=S.notes.find(n=>n.id===g);
+ $('#nTitle').value=cur.title;$('#nBody').value=cur.body;show('vNote');if(g==='new')$('#nTitle').focus()};
+const upd=()=>{if(!cur)return;cur.title=$('#nTitle').value;cur.body=$('#nBody').value;cur.up=Date.now();save()};
+$('#nTitle').oninput=upd;$('#nBody').oninput=upd;
+$('#nBack').onclick=()=>{if(cur&&!cur.title.trim()&&!cur.body.trim()){S.notes=S.notes.filter(n=>n!==cur);save()}show('vHome')};
+$('#nDel').onclick=()=>{openDlg(`<h2>${esc(t('delNoteQ'))}</h2>`+okCancel(t('del'),'okND','btn-d'));$('#okND').onclick=()=>{S.notes=S.notes.filter(n=>n!==cur);save();closeDlg();show('vHome')}};
+$('#erBack').onclick=()=>show('vHome');
+
+/* ---------- excel ---------- */
+let dl=null;try{window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{})}catch(e){}
+$('#bExp').onclick=()=>{openDlg(`<h2>${esc(t('expH'))}</h2><p>${esc(t('expQ'))}</p><div class="row"><button data-e="all">${esc(t('expAll'))}</button><button data-e="pend">${esc(t('expPend'))}</button><button data-e="today">${esc(t('expToday'))}</button></div><div class="row"><button data-x>${esc(t('cancel'))}</button></div>`);
+ $('#dlg').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>exportX(b.dataset.e))};
+async function exportX(k){
+ try{if(!window.XLSX)throw new Error('lib');
+  const d0=new Date();d0.setHours(0,0,0,0);
+  const L=S.cases.filter(c=>k==='all'||(k==='pend'?!c.done:c.at>=d0.getTime())).sort((a,b)=>a.at-b.at);
+  if(!L.length){closeDlg();return toast(t('expNone'))}
+  const rows=[t('xCols').split('|')].concat(L.map(c=>[c.name,c.file,ty(c.type),ins(c.ins),stamp(c.at),fmt(age(c)),c.done?t('done'):t('stPend'),c.note||'']));
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[28,14,12,16,18,12,12,28].map(w=>({wch:w}));
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:(LANGS[S.lang]||LANGS.ar).dir==='rtl'}]};XLSX.utils.book_append_sheet(wb,ws,t('xSheet'));
+  const p=x=>String(x).padStart(2,'0'),name=`${t('xFile')}-${d0.getFullYear()}-${p(d0.getMonth()+1)}-${p(d0.getDate())}.xlsx`;
+  if(dl){const data=XLSX.write(wb,{bookType:'xlsx',type:'array'});await dl.save({filename:name,data:new Uint8Array(data)})}else XLSX.writeFile(wb,name);
+  closeDlg();toast(t('expOk'))
+ }catch(e){closeDlg();toast(e.message==='lib'?t('expLib'):t('expFail'))}}
+
+/* ---------- start ---------- */
+applyTh();sndBtn();hideBtn();micUI();
+$('#testbar').classList.toggle('hide',!S.test);
+show('vHome');
+setInterval(tick,S.test?1e3:15e3);tick();
+if(S.pin&&S.locked)lockScreen('unlock');
+}
+</script>
+</body>
+</html>

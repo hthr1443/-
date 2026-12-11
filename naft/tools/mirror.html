@@ -1,0 +1,317 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مرآة الأخطاء</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, personal, calm but sharp
+   IDEA a coach's pocket mirror: say the slip, get a card of moves, then a toolbox of 20 tools around it
+   PICTURE the answer card, large, with numbered moves and a severity meter
+   COLOUR deep teal band, warm paper cards, amber accent, red for danger
+   TYPE Noto Naskh Arabic throughout
+   LAYOUT laptop: input left, card right, toolbox under; phone: title, input, card, tools, log */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#10171a);--band:light-dark(#0f4c4a,#0b2e2d);--card:light-dark(#fffdf8,#18221f);--ink:light-dark(#1b1a17,#ecebe6);--mute:light-dark(#6b675e,#9aa39f);--line:light-dark(#e2ddd1,#2a3632);--acc:#e0a526;--bad:light-dark(#b8362a,#ff7b6e);--ok:light-dark(#1d7a4e,#5fd39a);--soft:light-dark(#efe9dc,#1f2b27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Naskh Arabic",serif;overflow-x:clip;direction:rtl;text-align:right;margin:0}
+.band{padding-block:clamp(22px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:#f6f3ea;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.2;margin:0 0 2px;font-weight:700}
+.sub{margin:0 0 18px;color:#cfe3df}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.inbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;border-radius:12px;padding:12px}
+textarea{min-height:120px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.18);color:#fff;resize:vertical}
+textarea::placeholder{color:#b9cfca}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+button{font:inherit;font-weight:700;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#1b1a17;flex:1}
+.go:disabled,.tool:disabled{opacity:.55;cursor:wait}
+.mic{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.mic.on{background:var(--bad);border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:transparent;border:1px solid rgba(255,255,255,.3);color:#e6efec;min-height:34px;font-weight:400;font-size:15px;padding:0 12px}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;min-height:300px}
+.card h2{margin:0 0 4px;font-size:24px;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:14px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.tag.red{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-weight:700}
+.tag.green{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);font-weight:700}
+.sev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:12px}
+.sev i{display:block;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.sev i span{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--bad))}
+.why{color:var(--mute);margin:0 0 12px}
+ol.do{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+ol.do li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;font-size:18px;font-weight:600}
+ol.do li b{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#1b1a17;display:grid;place-items:center}
+.avoid{border-top:1px dashed var(--line);padding-top:10px;margin:0;color:var(--bad);font-weight:600}
+.ifthen{margin:10px 0 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
+.rule{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,transparent);font-weight:700}
+.empty{color:var(--mute);display:grid;place-items:center;text-align:center;min-height:256px}
+.empty strong{display:block;color:var(--ink);font-size:20px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600;min-height:40px;font-size:15px}
+h3{font-size:22px;margin:0 0 4px}
+.hint{color:var(--mute);margin:0 0 14px;font-size:15px}
+.tools{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.tool{background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:right;padding:12px 14px;min-height:72px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-weight:400}
+.tool:hover{border-color:var(--acc)}
+.tool .n{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px}
+.tool .k{font-weight:700;display:block;font-size:16px;line-height:1.4}
+.tool .d{color:var(--mute);font-size:13.5px;line-height:1.5;display:block}
+.tool.ai .n{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.out{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:14px;padding:16px 18px;margin-top:16px}
+.out h4{margin:0 0 8px;font-size:18px}
+.out p,.out li{margin:0 0 6px}
+.out ul{padding-inline-start:20px;margin:0}
+.ask{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ask input{flex:1;min-width:200px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.remind{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.remind .dot{width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--mute);font-size:14px}
+.stats b{display:block;color:var(--ink);font-size:24px;line-height:1.3}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.filters input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
+.f{background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:38px;font-weight:400;font-size:15px}
+.f.on{background:var(--ink);color:var(--bg)}
+.log{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:right;font-weight:400;color:var(--ink);display:block;width:100%}
+.item .t{font-weight:700;font-size:17px}
+.item .m{color:var(--mute);font-size:14px}
+.item.done{opacity:.6}
+.item.done .t::after{content:" ✓";color:var(--ok)}
+.rep{color:var(--bad);font-weight:700}
+.err{color:#ffd2cc;margin-top:8px;font-size:15px}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+.sec{margin-top:clamp(26px,4vw,40px)}
+@media(max-width:600px){.card{padding:18px}ol.do li{font-size:17px}.tool{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.card,.out{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+
+<header class="band top">
+ <div class="wrap">
+  <h1>مرآة الأخطاء</h1>
+  <p class="sub">قول غلطتك بكلمتين، وتاخذ وش تسوي باختصار. وتحت ٢٠ أداة تساعدك ما تعيدها.</p>
+  <div class="grid">
+   <div class="inbox">
+    <label for="q" style="display:block;margin-bottom:6px;color:#e6efec">وش الغلطة؟</label>
+    <textarea id="q" placeholder="مثلاً: سهرت لين الفجر وفاتتني المحاضرة"></textarea>
+    <div class="row">
+     <button class="go" id="go">علّمني وش أسوي</button>
+     <button class="mic" id="mic" hidden>🎤 قول</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="err" id="err" hidden></div>
+   </div>
+   <div class="card" id="card">
+    <div class="empty"><div><strong>هنا يطلع لك الحل</strong>اكتب غلطتك أو قولها بصوتك، ويرد عليك بثلاث خطوات، خطة "إذا صار كذا أسوي كذا"، وقاعدة تحفظها.</div></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="remind" id="remind" hidden><span class="dot"></span><div id="remindTxt"></div></div>
+
+  <h3>صندوق الأدوات</h3>
+  <p class="hint" id="toolHint">الأدوات الذهبية تشتغل بالذكاء على الغلطة المفتوحة فوق أو على سجلك كله.</p>
+  <div class="tools" id="tools"></div>
+  <div class="ask" id="askBox" hidden><input type="text" id="askQ" placeholder="اسأل المدرب: ليش دايم أأجل؟"><button class="go" id="askGo" style="flex:none">اسأل</button></div>
+  <div id="out"></div>
+
+  <div class="sec">
+   <h3>سجل أخطائي</h3>
+   <div class="stats" id="stats"></div>
+   <div class="filters" id="filters"></div>
+   <div class="log" id="log"></div>
+   <p class="note" id="note"></p>
+  </div>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[],store=null,sample=null,tts=null,dl=null,current=null,cat='الكل',search='';
+const CATS=['الوقت','الفلوس','العلاقات','الدراسة','الشغل','الصحة','العادات','أخرى'];
+const examples=['أجلت المذاكرة لآخر يوم','صرفت فلوس على شي ما أحتاجه','رديت بعصبية على أحد','نسيت موعد مهم','قعدت ساعات على الجوال'];
+$('chips').innerHTML=examples.map(e=>`<button class="chip">${esc(e)}</button>`).join('');
+$('chips').onclick=e=>{if(e.target.classList.contains('chip')){$('q').value=e.target.textContent;$('q').focus()}};
+
+const LK='mirror-items';
+const local={load(){try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return[]}},save(){try{localStorage.setItem(LK,JSON.stringify(items))}catch(e){}}};
+const DAY=864e5;
+const daysSince=t=>Math.max(0,Math.floor((Date.now()-t)/DAY));
+const fmt=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short'});
+const parse=txt=>{const m=txt.match(/[\{\[][\s\S]*[\}\]]/);return JSON.parse(m?m[0]:txt)};
+const pick=()=>current||items.find(i=>!i.done)||items[0];
+
+/* ===== 20 tools ===== */
+const TOOLS=[
+ {k:'السبب الجذري',d:'خمس "ليش" توصلك لأصل الغلطة',ai:1,need:1,run:i=>aiTool('السبب الجذري',`حلل هذي الغلطة بطريقة "٥ ليش" (5 Whys). اعط 5 أسئلة ليش متسلسلة مع جواب قصير لكل وحدة، ثم السبب الجذري بسطر.`,i)},
+ {k:'رسالة تصليح',d:'اعتذار أو توضيح جاهز ترسله',ai:1,need:1,run:i=>aiTool('رسالة تصليح',`اكتب رسالة قصيرة جاهزة للإرسال (واتساب) يصلح فيها أثر الغلطة إذا فيها طرف ثاني (اعتذار رجولي محترم بدون مبالغة). إذا ما فيها طرف ثاني اكتب رسالة لنفسه يلتزم فيها. اعطها كفقرة واحدة في "items" بعنصر واحد.`,i)},
+ {k:'تمرين المرة الجاية',d:'موقف تجريبي تتدرب عليه',ai:1,need:1,run:i=>aiTool('تمرين المرة الجاية',`اعمل محاكاة: موقف واقعي قصير يتكرر فيه نفس الإغراء، ثم 3 خيارات (أ، ب، ج) مع توضيح الصح وليش.`,i)},
+ {k:'تحدي ٧ أيام',d:'مهمة صغيرة لكل يوم',ai:1,need:1,run:i=>aiTool('تحدي ٧ أيام',`سو تحدي 7 أيام: مهمة صغيرة جداً لكل يوم (اليوم 1: ...) تبني العادة المعاكسة لهذي الغلطة.`,i)},
+ {k:'تكلفة الغلطة',d:'وش تخسر لو استمرت سنة',ai:1,need:1,run:i=>aiTool('تكلفة الغلطة',`احسب بشكل تقريبي وواقعي وش يخسر لو استمرت الغلطة سنة كاملة: وقت، فلوس، صحة، علاقات، فرص. اذكر أرقام تقريبية وقل إنها تقديرية.`,i)},
+ {k:'المحفز والبديل',d:'وش يشعلها، ووش تسوي بدالها',ai:1,need:1,run:i=>aiTool('المحفز والبديل',`حدد 3 محفزات محتملة لهذي الغلطة (وقت، مكان، شعور، شخص)، ولكل محفز بديل عملي سريع يسويه بداله.`,i)},
+ {k:'الوجه الثاني',d:'وش الدرس الحلو المخفي فيها',ai:1,need:1,run:i=>aiTool('الوجه الثاني',`طلع 3 دروس أو مكاسب حقيقية من هذي الغلطة (بدون تجميل مبالغ)، وجملة وحدة يقولها لنفسه بدل جلد الذات.`,i)},
+ {k:'حلول ولد شارع',d:'مخارج ذكية سريعة لو انحشرت',ai:1,need:1,run:i=>aiTool('حلول ولد شارع',`اعط 10 مخارج ذكية وعملية وغير تقليدية (مخارج ولد شارع، حلال ونظيفة) يطلع فيها من أثر هذي الغلطة الحين، كل وحدة بسطر.`,i)},
+ {k:'كاشف الأنماط',d:'يقرأ سجلك كله ويطلع النمط',ai:1,all:1,run:()=>aiAll('كاشف الأنماط',`حلل سجل الأخطاء كامل. طلع: النمط المشترك الأكبر، الوقت أو الظرف اللي تتكرر فيه، والغلطة "الأم" اللي تولد الباقي، وخطوة وحدة تضرب أكثر من غلطة مرة وحدة.`)},
+ {k:'تقرير الأسبوع',d:'وين تحسنت ووين لا',ai:1,all:1,run:()=>aiAll('تقرير الأسبوع',`سو تقرير أسبوعي مختصر: وش تحسن (الأخطاء المتعلمة والأيام بدون تكرار)، وش يحتاج انتباه، وأهم 3 أولويات للأسبوع الجاي.`)},
+ {k:'خطة الأولويات',d:'أي غلطة تعالجها أول',ai:1,all:1,run:()=>aiAll('خطة الأولويات',`رتب الأخطاء المفتوحة حسب الأولوية (الأخطر × الأكثر تكرار) واعط أول 3 مع سبب الترتيب بسطر.`)},
+ {k:'اسأل المدرب',d:'سؤال حر عن أي غلطة',ai:1,run:()=>{$('askBox').hidden=false;$('askQ').focus()}},
+ {k:'اسمعها بصوت',d:'يقرأ لك الحل',run:i=>{if(!i)return msg('افتح غلطة أول');if(!tts)return msg('القراءة بالصوت مو متاحة هنا');tts.speak(cardText(i),{language:'ar'}).catch(()=>{})},need:1},
+ {k:'انسخ الحل',d:'ينسخ الخطوات والقاعدة',need:1,run:i=>{navigator.clipboard.writeText(cardText(i)).then(()=>msg('انسخ ✓')).catch(()=>msg('ما قدرت أنسخ، حدد النص يدوي'))}},
+ {k:'رجعت لها',d:'سجل إنها تكررت اليوم',need:1,run:i=>{i.count=(i.count||1)+1;i.t=Date.now();i.done=false;persist(i);showCard(i);render();msg('انسجلت. لا تجلد نفسك، شوف الخطوات مرة ثانية.')}},
+ {k:'تعلمتها',d:'علّمها كدرس منتهي',need:1,run:i=>{i.done=!i.done;persist(i);showCard(i);render()}},
+ {k:'عداد النظافة',d:'كم يوم بدون ما تعيدها',run:()=>{const o=items.filter(i=>!i.done);if(!o.length)return msg('ما عندك أخطاء مفتوحة');show('عداد النظافة',o.map(i=>`<li><b>${daysSince(i.t)} يوم</b> بدون: ${esc(i.title)}</li>`).join(''))}},
+ {k:'غلطة عشوائية',d:'راجع غلطة قديمة بسرعة',run:()=>{if(!items.length)return msg('السجل فاضي');showCard(items[Math.floor(Math.random()*items.length)]);$('card').scrollIntoView({behavior:'smooth',block:'nearest'})}},
+ {k:'بطاقة القواعد',d:'كل قواعدك الذهبية بصفحة',run:()=>{const r=items.filter(i=>i.rule);if(!r.length)return msg('ما فيه قواعد للحين');show('قواعدي الذهبية',r.map(i=>`<li>${esc(i.rule)}</li>`).join(''))}},
+ {k:'نزّل السجل',d:'ملف نصي فيه كل شي',run:async()=>{if(!items.length)return msg('السجل فاضي');const txt=items.map(i=>`■ ${i.title} (${i.cat||''}) — تكررت ${i.count||1}\n${cardText(i)}\n`).join('\n');try{if(!dl)throw 0;await dl.save({filename:'سجل-أخطائي.txt',data:txt});}catch(e){show('سجلك (انسخه)',`<li style="white-space:pre-wrap">${esc(txt)}</li>`)}}}
+];
+$('tools').innerHTML=TOOLS.map((t,n)=>`<button class="tool ${t.ai?'ai':''}" data-n="${n}"><span class="n">${n+1}</span><span><span class="k">${esc(t.k)}</span><span class="d">${esc(t.d)}</span></span></button>`).join('');
+$('tools').onclick=e=>{const b=e.target.closest('.tool');if(!b)return;const t=TOOLS[+b.dataset.n];const i=pick();if(t.need&&!i)return msg('اكتب غلطة فوق أول، بعدين استخدم الأداة.');if(t.all&&!items.length)return msg('سجلك فاضي، أضف كم غلطة أول.');t.run(i,b)};
+
+function msg(s){$('out').innerHTML=`<div class="out"><p>${esc(s)}</p></div>`}
+function show(title,lis){$('out').innerHTML=`<div class="out"><h4>${esc(title)}</h4><ul>${lis}</ul></div>`;$('out').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function cardText(i){return `${i.title}\n${(i.do||[]).map((d,k)=>`${k+1}. ${d}`).join('\n')}\nلا تسوي: ${i.avoid||''}\n${i.ifthen?'الخطة: '+i.ifthen+'\n':''}القاعدة: ${i.rule||''}`}
+
+const STYLE='أنت مدرب شخصي ذكي جداً وصريح بدون قسوة. المستخدم شاب سعودي يحب الكلام المختصر باللهجة السعودية البسيطة (مدينية). بدون وعظ ولا حشو.';
+const FORMAT='رد بـ JSON فقط: {"items":["سطر","سطر",...]} كل سطر قصير.';
+async function ask(prompt,btn){
+ if(!sample){msg('الذكاء مو متاح هنا. افتح الصفحة من داخل Claude.');return null}
+ const old=btn&&btn.innerHTML;if(btn)btn.disabled=true;
+ $('out').innerHTML='<div class="out"><p>يفكر…</p></div>';
+ try{const r=await sample(prompt,{modelTier:'default'});return parse(r.text)}
+ catch(e){msg(e&&e.code==='not_granted'?'لازم تسمح للصفحة تستخدم Claude.':e&&e.code==='rate_limited'?'استنى شوي وجرب.':'صار خلل بسيط، جرب مرة ثانية.');return null}
+ finally{if(btn){btn.disabled=false;btn.innerHTML=old}}
+}
+async function aiTool(title,task,i){
+ const b=document.activeElement;
+ const a=await ask(`${STYLE}\nالغلطة: "${i.title}" (${i.last||''}). سببها المتوقع: ${i.why||''}.\nالمهمة: ${task}\n${FORMAT}`,b);
+ if(a)show(`${title}: ${i.title}`,(a.items||[]).map(x=>`<li>${esc(x)}</li>`).join(''));
+}
+async function aiAll(title,task){
+ const b=document.activeElement;
+ const log=items.slice(0,60).map(i=>`- ${i.title} | ${i.cat||''} | شدة ${i.sev||'?'} | تكررت ${i.count||1} | ${i.done?'تعلمها':'مفتوحة'} | آخر مرة قبل ${daysSince(i.t)} يوم`).join('\n');
+ const a=await ask(`${STYLE}\nسجل أخطائه:\n${log}\nالمهمة: ${task}\n${FORMAT}`,b);
+ if(a)show(title,(a.items||[]).map(x=>`<li>${esc(x)}</li>`).join(''));
+}
+$('askGo').onclick=async()=>{const q=$('askQ').value.trim();if(!q)return;const log=items.slice(0,40).map(i=>`- ${i.title} (${i.count||1}x)`).join('\n')||'فاضي';const a=await ask(`${STYLE}\nسجل أخطائه:\n${log}\nسؤاله: ${q}\nجاوب بذكاء ومباشرة. ${FORMAT}`,$('askGo'));if(a)show('جواب المدرب',(a.items||[]).map(x=>`<li>${esc(x)}</li>`).join(''))};
+$('askQ').onkeydown=e=>{if(e.key==='Enter')$('askGo').click()};
+
+/* ===== render ===== */
+function render(){
+ const done=items.filter(i=>i.done).length,reps=items.reduce((a,i)=>a+((i.count||1)-1),0);
+ const open=items.filter(i=>!i.done);
+ const best=open.length?Math.max(...open.map(i=>daysSince(i.t))):0;
+ $('stats').innerHTML=items.length?`<div><b>${items.length}</b>غلطة</div><div><b>${done}</b>تعلمتها</div><div><b>${reps}</b>تكرار</div><div><b>${best}</b>أطول فترة نظافة (يوم)</div>`:'';
+ const cs=['الكل',...CATS.filter(c=>items.some(i=>i.cat===c))];
+ $('filters').innerHTML=items.length?`<input type="text" id="srch" placeholder="ابحث في أخطائك" value="${esc(search)}">`+cs.map(c=>`<button class="f ${c===cat?'on':''}">${esc(c)}</button>`).join(''):'';
+ const s=$('srch');if(s)s.oninput=()=>{search=s.value;drawLog()};
+ drawLog();
+ if(open.length){const r=open.slice().sort((a,b)=>((b.count||1)*(b.sev||5))-((a.count||1)*(a.sev||5)))[0];$('remind').hidden=false;$('remindTxt').innerHTML=`<b>تذكير اليوم:</b> ${esc(r.title)} — ${esc(r.rule||'')}`}else $('remind').hidden=true;
+}
+function drawLog(){
+ const L=items.filter(i=>(cat==='الكل'||i.cat===cat)&&(!search||(i.title+' '+(i.last||'')).includes(search)));
+ $('log').innerHTML=items.length?(L.length?L.map(i=>`<button class="item ${i.done?'done':''}" data-id="${esc(i.id)}"><div class="t">${esc(i.title)}</div><div class="m">${esc(i.cat||'')} · ${fmt(i.t)}${(i.count||1)>1?` · <span class="rep">تكررت ${i.count}</span>`:''}${!i.done?` · ${daysSince(i.t)} يوم بدونها`:''}</div></button>`).join(''):'<p class="note">ما فيه نتائج.</p>'):'<p class="note">السجل فاضي. أول غلطة تكتبها تنحفظ هنا عشان أذكرك فيها.</p>';
+}
+$('filters').onclick=e=>{const b=e.target.closest('.f');if(b){cat=b.textContent;render()}};
+$('log').onclick=e=>{const b=e.target.closest('.item');if(!b)return;const i=items.find(x=>x.id===b.dataset.id);if(i){showCard(i);$('card').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+
+function showCard(i){
+ current=i;const sv=Math.min(10,Math.max(1,+i.sev||5));
+ $('card').innerHTML=`<div class="meta">${i.cat?`<span class="tag">${esc(i.cat)}</span>`:''}${(i.count||1)>1?`<span class="tag red">تكررت ${i.count} مرات</span>`:''}${i.done?'<span class="tag green">تعلمتها</span>':''}</div>
+ <h2>${esc(i.title)}</h2>
+ <div class="sev"><span>الخطورة</span><i><span style="width:${sv*10}%"></span></i><b>${sv}/10</b></div>
+ <p class="why">${esc(i.why)}</p>
+ <ol class="do">${(i.do||[]).map((d,k)=>`<li><b>${k+1}</b><span>${esc(d)}</span></li>`).join('')}</ol>
+ ${i.avoid?`<p class="avoid">لا تسوي: ${esc(i.avoid)}</p>`:''}
+ ${i.ifthen?`<p class="ifthen"><b>خطتك:</b> ${esc(i.ifthen)}</p>`:''}
+ ${i.rule?`<p class="rule">القاعدة: ${esc(i.rule)}</p>`:''}
+ <div class="acts"><button class="ghost" id="tgl">${i.done?'رجّعها للمتابعة':'تعلمتها ✓'}</button><button class="ghost" id="del">احذفها</button></div>`;
+ $('tgl').onclick=()=>{i.done=!i.done;persist(i);showCard(i);render()};
+ $('del').onclick=()=>{if($('del').dataset.sure){remove(i);current=null;$('card').innerHTML='<div class="empty"><div><strong>انحذفت</strong></div></div>'}else{$('del').dataset.sure=1;$('del').textContent='متأكد؟ اضغط مرة ثانية'}};
+}
+
+async function persist(i){if(store){try{const {id,...body}=i;await store.doc(id).set(body)}catch(e){}}else local.save()}
+async function remove(i){items=items.filter(x=>x!==i);render();if(store){try{await store.doc(i.id).delete()}catch(e){}}else local.save()}
+
+/* ===== main AI ===== */
+$('go').onclick=async()=>{
+ const q=$('q').value.trim();if(!q){$('q').focus();return}
+ $('err').hidden=true;
+ if(!sample){$('err').hidden=false;$('err').textContent='الذكاء مو متاح هنا. افتح الصفحة من داخل Claude.';return}
+ $('go').disabled=true;$('go').textContent='يفكر…';
+ $('card').innerHTML='<div class="empty"><div><strong>لحظة…</strong>أشوف غلطتك وأجهز لك الحل</div></div>';
+ const past=items.slice(0,40).map((i,k)=>`${k}: ${i.title}`).join('\n')||'لا يوجد';
+ const prompt=`${STYLE}
+يكتب غلطة سواها، وأنت ترد بحل ذكي فوري.
+الغلطة: """${q}"""
+أخطاؤه السابقة (رقم: عنوان):
+${past}
+رد بـ JSON فقط:
+{"title":"عنوان أقل من 7 كلمات","cat":"وحدة من: ${CATS.join('، ')}","sev":رقم 1-10 لخطورتها,"why":"سطر: السبب الحقيقي غالباً","do":["خطوة 1 تبدأ بفعل أمر، قصيرة جداً","خطوة 2","خطوة 3"],"avoid":"شي واحد لا يسويه","ifthen":"إذا [موقف محدد] ← [تصرف محدد]","rule":"قاعدة ذهبية 5-8 كلمات","repeat_of":رقم الغلطة السابقة إذا هي نفسها أو null}
+خطوات محددة تنفع اليوم، مو نصايح عامة.`;
+ try{
+  const r=await sample(prompt,{modelTier:'default'});
+  const a=parse(r.text);
+  const ri=Number.isInteger(a.repeat_of)?a.repeat_of:-1;
+  const f={why:a.why,do:(a.do||[]).slice(0,3),avoid:a.avoid,ifthen:a.ifthen,rule:a.rule,cat:CATS.includes(a.cat)?a.cat:'أخرى',sev:+a.sev||5,t:Date.now(),last:q,done:false};
+  let i;
+  if(ri>=0&&items[ri]){i=items[ri];Object.assign(i,f,{count:(i.count||1)+1});items.splice(ri,1);items.unshift(i)}
+  else{i={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:a.title,count:1,...f};items.unshift(i)}
+  showCard(i);render();persist(i);$('q').value='';$('out').innerHTML='';
+ }catch(e){
+  $('card').innerHTML='<div class="empty"><div><strong>ما ضبطت</strong>جرب مرة ثانية بعد شوي</div></div>';
+  $('err').hidden=false;$('err').textContent=e&&e.code==='not_granted'?'لازم تسمح للصفحة تستخدم Claude.':'صار خلل بسيط، جرب مرة ثانية.';
+ }
+ $('go').disabled=false;$('go').textContent='علّمني وش أسوي';
+};
+
+/* ===== voice ===== */
+let dict=null,listening=false;
+$('mic').onclick=()=>{if(!dict)return;if(listening){dict.stop().catch(()=>{});return}dict.start().catch(e=>{if(e&&e.code==='not_granted')$('mic').hidden=true})};
+
+items=local.load();render();
+
+(async()=>{
+ try{sample=await claude.use('sample')}catch(e){}
+ try{tts=await claude.use('tts')}catch(e){}
+ try{dl=await claude.use('downloads')}catch(e){}
+ try{
+  dict=await claude.use('dictation');
+  if(dict){
+   $('mic').hidden=false;let base='';
+   dict.onState(({state})=>{listening=state==='listening';$('mic').classList.toggle('on',listening);$('mic').textContent=listening?'⏹ وقف':'🎤 قول';if(listening)base=$('q').value?$('q').value+' ':''});
+   dict.onPartial(({text})=>{$('q').value=base+text});
+   dict.onFinal(({text})=>{base=base+text+' ';$('q').value=base});
+  }
+ }catch(e){}
+ try{
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(db&&user){
+   const uid=await user.id();
+   if(uid){
+    store=db.collection('data/users/'+uid+'/mistakes');
+    const timer=setTimeout(()=>{$('note').textContent='السجل ما وصل للحين، يمكن النت ضعيف.'},10000);
+    store.orderBy('t','desc').limit(300).onSnapshot(s=>{
+     if(!s.metadata?.fromCache){clearTimeout(timer);$('note').textContent='سجلك محفوظ لك وحدك ويطلع لك من أي جهاز.'}
+     items=s.docs.map(d=>({id:d.id,...d.data()}));
+     if(current)current=items.find(x=>x.id===current.id)||null;
+     render();
+    },()=>clearTimeout(timer));
+   }
+  }
+ }catch(e){}
+})();
+}
+</script>
+
+</body></html>
