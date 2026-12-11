@@ -92,6 +92,16 @@ section{padding:22px 0 6px}
 .owe{display:grid;gap:8px;margin-top:12px;text-align:start}
 .ow{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:10px 12px;background:var(--g2)}
 .ow.paid{background:var(--a2);opacity:.75}
+.ow.late{background:#fdecec;box-shadow:inset 0 0 0 1.5px #f2b8b8}
+.ow.wk:not(.paid){background:linear-gradient(135deg,#fff4d4,#ffe2a8)}
+.ow .tg{display:inline-block;border-radius:99px;padding:0 8px;background:#fff;font-weight:600;color:var(--a);margin-inline-end:4px}
+.ow.wk .tg{color:#a86a00}
+.ow .st{font-size:13px;color:var(--mut);flex:none;max-width:40%;text-align:end}
+.ow .st.ok{color:var(--a);font-weight:600}
+.wsum:empty{display:none}
+.wsum{margin-top:10px;border-radius:14px;padding:8px 12px;background:var(--g2);color:#7a5200;font-weight:700}
+#wbox.gold{background:linear-gradient(180deg,#fffaf0,#fff);border-color:#f5d68a;box-shadow:0 0 0 3px #ffe6a6}
+#wbox.gold .hub{color:#a86a00}
 .ow small{display:block;color:var(--mut);font-size:13px}
 .ow button{border-radius:12px;background:#fff;padding:0 12px;font-weight:600;flex:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:12px}
@@ -200,10 +210,12 @@ nav.tab a.on{color:var(--a);background:var(--a2)}
 
  <section id="wheelS">
   <h2>عجلة المكافآت</h2>
-  <div class="wheelBox">
-   <p class="wsub" id="wrule">آخر اليوم، اللي صلّى أكثر من أخوه يدوّر العجلة، والثاني يرسل له المكافأة عن بعد.</p>
+  <div class="wheelBox" id="wbox">
+   <p class="wsub" id="wrule">كل يوم: اللي جاب نقاط أكثر يدوّر العجلة بعد الفجر. كل أسبوع: بطل الأسبوع يدوّر العجلة الذهبية. والخسران يرسل المكافأة خلال ٤٨ ساعة.</p>
    <div class="wh"><svg class="pin" viewBox="0 0 32 40"><path d="M16 40 2 10a14 14 0 1 1 28 0z" fill="var(--ink)"/><circle cx="16" cy="13" r="5" fill="#fff"/></svg><svg class="w" id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="عجلة المكافآت"></svg><button class="hub" id="hub">دوّر</button></div>
    <div class="wmsg" id="wmsg" aria-live="polite"></div>
+   <p class="wsub" id="wlive"></p>
+   <div class="wsum" id="wsum"></div>
    <div class="owe" id="owe"></div>
   </div>
  </section>
@@ -368,21 +380,35 @@ function renderList(){
  for(const[id,n]of PR)h+=`<div class="li"><div class="pn">${n}<small>${hm(pt[id])}</small></div>${chip(me,d,id)}${chip(o,d,id)}</div>`;
  $("list").innerHTML=h;
 }
-function pendingSpins(){const out=[],t=today();for(let i=1;i<=7;i++){const d=add(t,-i);if(S.spins.has(d))continue;const a=cnt(d,"p1"),b=cnt(d,"p2");if(a!==b)out.push({d,w:a>b?"p1":"p2",l:a>b?"p2":"p1",wn:Math.max(a,b),ln:Math.min(a,b)})}return out}
-const DEF_RW=["رسالة حلوة","تحويل ١٠ ريال","دعاء لك باسمك","مقطع صوتي يمدحك","قهوة على حسابه","يختار لك مقطع مفيد"];
-const rws=()=>(S.rewards&&S.rewards.length>1?S.rewards:DEF_RW).slice(0,10);
-const CL=["#13996a","#e0a21a","#2c9ad6","#f08a6c","#7b6cf0","#16a39b","#d4508a","#5fb86e","#c78400","#3f6fd8"];
-function drawWheel(){const r=rws(),n=r.length,a=360/n;let g="";r.forEach((t,i)=>{const s=(i*a-90)*rad,e=((i+1)*a-90)*rad,mid=i*a+a/2,lab=t.length>15?t.slice(0,14)+"…":t;g+=`<path d="M0 0L${(100*Math.cos(s)).toFixed(2)} ${(100*Math.sin(s)).toFixed(2)}A100 100 0 ${a>180?1:0} 1 ${(100*Math.cos(e)).toFixed(2)} ${(100*Math.sin(e)).toFixed(2)}z" fill="${CL[i%CL.length]}"/><text transform="rotate(${(mid-90).toFixed(2)}) translate(93 0)" text-anchor="start" dominant-baseline="middle" direction="rtl" font-size="${n>7?7.5:8.6}" font-weight="700" fill="#fff" font-family="Noto Naskh Arabic,sans-serif">${esc(lab)}</text>`});g+=`<circle r="101" fill="none" stroke="#fff" stroke-width="5"/>`;$("wheel").innerHTML=g}
+const dayPts=(d,p)=>{let s=0;for(const[id]of PR){const l=S.logs.get(key(d,p,id));if(l&&l.place!=="x")s+=pts(l)}return s};
+function pendingSpins(){const out=[],c=current();
+ for(let k=1;k<=2;k++){const w=add(wkOf(c.d),-7*k),id="W"+w;if(S.spins.has(id))continue;const A=weekPts("p1",w).s,B=weekPts("p2",w).s;if(A!==B)out.push({id,kind:"week",d:w,w:A>B?"p1":"p2",l:A>B?"p2":"p1",ws:Math.max(A,B),ls:Math.min(A,B)})}
+ for(let i=1;i<=7;i++){const d=add(c.d,-i);if(S.spins.has(d))continue;const A=dayPts(d,"p1"),B=dayPts(d,"p2");if(A!==B)out.push({id:d,kind:"day",d,w:A>B?"p1":"p2",l:A>B?"p2":"p1",ws:Math.max(A,B),ls:Math.min(A,B)})}
+ return out}
+const RW={day:["رسالة مدح صادقة","دعاء لك باسمك","مقطع صوتي يمدحك","تحويل ٥ ريال","تحويل ١٠ ريال","قهوة على حسابه","يختار لك مقطع مفيد","يقرأ لك صفحة ويرسلها"],week:["تحويل ٥٠ ريال","وجبة توصيل على حسابه","بطاقة شحن ٥٠ ريال","تحويل ٣٠ ريال","هدية يختارها الفايز لين ٤٠","عشاء عليه أول ما تتقابلون"]};
+const CL={day:["#13996a","#e0a21a","#2c9ad6","#f08a6c","#7b6cf0","#16a39b","#d4508a","#5fb86e"],week:["#c78400","#e8b23a","#a86a00","#f0c45c","#b8860b","#dca13a"]};
+const KN={day:"يومية",week:"ذهبية"};
+function drawWheel(kind){kind=kind||S.wkind||"day";S.wkind=kind;const r=RW[kind],n=r.length,a=360/n,cl=CL[kind];let g="";r.forEach((t,i)=>{const s=(i*a-90)*rad,e=((i+1)*a-90)*rad,mid=i*a+a/2,lab=t.length>16?t.slice(0,15)+"…":t,flip=mid>180;g+=`<path d="M0 0L${(100*Math.cos(s)).toFixed(2)} ${(100*Math.sin(s)).toFixed(2)}A100 100 0 ${a>180?1:0} 1 ${(100*Math.cos(e)).toFixed(2)} ${(100*Math.sin(e)).toFixed(2)}z" fill="${cl[i%cl.length]}" stroke="#fff" stroke-width=".8"/><text transform="rotate(${(flip?mid-270:mid-90).toFixed(2)}) translate(${flip?-92:92} 0)" text-anchor="${flip?"end":"start"}" dominant-baseline="middle" direction="rtl" font-size="${n>7?7.6:8.4}" font-weight="700" fill="#fff" font-family="Noto Naskh Arabic,sans-serif">${esc(lab)}</text>`});g+=`<circle r="101" fill="none" stroke="${kind==="week"?"#f5c542":"#fff"}" stroke-width="${kind==="week"?7:5}"/>`;$("wheel").innerHTML=g;$("wbox").classList.toggle("gold",kind==="week");$("hub").textContent=kind==="week"?"ذهبية":"دوّر"}
 function renderWheel(){
- const p=pendingSpins(),mine=p.filter(s=>s.w===S.me),theirs=p.filter(s=>s.w!==S.me);
- if(!S.spinning){
-  if(mine.length)$("wmsg").textContent="عندك "+(mine.length>1?nf.format(mine.length)+" دورات":"دورة")+": "+DN[pd(mine[0].d).getDay()]+" صليت "+nf.format(mine[0].wn)+" و"+nm(mine[0].l)+" "+nf.format(mine[0].ln);
-  else if(theirs.length)$("wmsg").textContent=nm(theirs[0].w)+" عنده دورة، وعليك المكافأة";
-  else $("wmsg").textContent="ما فيه دورة الحين. تطلع بكرة لو صليت أكثر من "+nm(other(S.me||"p1"))+" اليوم";
- }
- $("hub").textContent=mine.length?"دوّر":"دوّر";
- const list=[...S.spins.values()].sort((a,b)=>a.d<b.d?1:-1).slice(0,8);
- $("owe").innerHTML=list.map(s=>`<div class="ow ${s.paid?"paid":""}"><div><b>${esc(s.reward)}</b><small>${esc(nm(s.l))} يقدّمها لـ${esc(nm(s.w))} · ${esc(fmtD(s.d))}</small></div>${s.paid?`<span style="color:var(--a);font-weight:600">وصلت</span>`:s.w===S.me?`<button data-paid="${esc(s.d)}">وصلتني</button>`:`<span style="font-size:14px;color:#8a5a00">${s.l===S.me?"عليك":""}</span>`}</div>`).join("");
+ if(S.spinning)return;
+ const me=S.me||"p1",o=other(me),p=pendingSpins(),mine=p.filter(s=>s.w===me),theirs=p.filter(s=>s.w!==me),c=current();
+ const k=mine.length?mine[0].kind:"day";if(k!==S.wkind)drawWheel(k);
+ const A=dayPts(c.d,me),B=dayPts(c.d,o),lead=A>B?"متقدم عليه":A<B?"هو متقدم عليك":"متعادلين";
+ let m;
+ if(mine.length){const s=mine[0];m=(s.kind==="week"?"بطل الأسبوع! ":"فزت يوم "+DN[pd(s.d).getDay()]+"، ")+nf.format(s.ws)+" مقابل "+nf.format(s.ls)+(s.kind==="week"?"، دوّر العجلة الذهبية":"، دوّر العجلة")+(mine.length>1?" (عندك "+nf.format(mine.length)+" دورات)":"")}
+ else if(theirs.length){const s=theirs[0];m=nm(s.w)+" فاز "+(s.kind==="week"?"بالأسبوع":"يوم "+DN[pd(s.d).getDay()])+" وينتظر يدوّر، والمكافأة عليك"}
+ else m="ما فيه دورة الحين";
+ $("wmsg").textContent=m;
+ $("wlive").textContent="نقاط اليوم: أنت "+nf.format(A)+" و"+nm(o)+" "+nf.format(B)+"، "+lead+". الفايز يدوّر بعد الفجر.";
+ const all=[...S.spins.values()].sort((a,b)=>(b.t||0)-(a.t||0)),open=all.filter(s=>!s.paid),done=all.filter(s=>s.paid).slice(0,4),now=Date.now();
+ const owe=open.filter(s=>s.l===me).length;
+ $("wsum").textContent=owe?"عليك "+nf.format(owe)+(owe>1?" مكافآت":" مكافأة")+" لـ"+nm(o):open.some(s=>s.w===me)?"لك مكافآت تنتظرها من "+nm(o):"";
+ $("owe").innerHTML=[...open,...done].map(s=>{const late=!s.paid&&now-(s.t||now)>48*3600000,id=esc(s.id);let act;
+  if(s.paid)act=`<span class="st ok">وصلت</span>`;
+  else if(s.l===me)act=s.sent?`<span class="st">أرسلتها، ينتظر تأكيده</span>`:`<button data-sent="${id}">أرسلتها</button>`;
+  else if(s.w===me)act=`<button data-paid="${id}">وصلتني</button>`;
+  else act="";
+  return`<div class="ow ${s.paid?"paid":""} ${late?"late":""} ${s.kind==="week"?"wk":""}"><div><b>${esc(s.reward)}</b><small><span class="tg">${KN[s.kind]||"يومية"}</span> ${esc(nm(s.l))} عليه لـ${esc(nm(s.w))} · ${esc(s.kind==="week"?"أسبوع "+fmtD(s.d):fmtD(s.d))}${late?" · متأخرة":""}${s.sent&&!s.paid?" · انرسلت":""}</small></div>${act}</div>`}).join("");
 }
 function renderBoard(){
  const w=wkOf(today()),A=weekPts("p1",w),B=weekPts("p2",w),mx=Math.max(A.s,B.s,1);
@@ -446,17 +472,20 @@ async function spin(){
  if(!S.me){showPicker();return}
  const s=pendingSpins().find(x=>x.w===S.me);
  const wh=$("wheel");
- if(!s){wh.animate&&wh.animate([{transform:`rotate(${S.rot}deg)`},{transform:`rotate(${S.rot-8}deg)`},{transform:`rotate(${S.rot+8}deg)`},{transform:`rotate(${S.rot}deg)`}],{duration:500});renderWheel();toast("العجلة تفتح لك لما تصلي يوم كامل أكثر من "+nm(other(S.me)));return}
+ if(!s){wh.animate&&wh.animate([{transform:`rotate(${S.rot}deg)`},{transform:`rotate(${S.rot-8}deg)`},{transform:`rotate(${S.rot+8}deg)`},{transform:`rotate(${S.rot}deg)`}],{duration:500});toast("العجلة تفتح للي يجيب نقاط أكثر من أخوه في اليوم، بعد الفجر");return}
  if(!S.db){toast(wErr(new Error("nodb")));return}
- S.spinning=true;const r=rws(),n=r.length,i=Math.floor(Math.random()*n),a=i*360/n+180/n,cur=((S.rot%360)+360)%360;
- S.rot=S.rot+1800+(((360-a)-cur)%360+360)%360;$("wmsg").textContent="تدور…";wh.style.transform=`rotate(${S.rot}deg)`;
+ S.spinning=true;drawWheel(s.kind);$("wmsg").textContent="تدور…";
+ const r=RW[s.kind],n=r.length;let i=crypto.getRandomValues(new Uint32Array(1))[0]%n;
+ let doc={id:s.id,kind:s.kind,d:s.d,w:s.w,l:s.l,ws:s.ws,ls:s.ls,reward:r[i],t:Date.now(),sent:false,paid:false};
+ try{const ref=S.db.doc("spins/"+s.id),ex=await ref.get();if(ex.exists){doc={...ex.data(),id:s.id};const j=r.indexOf(doc.reward);i=j<0?0:j}else await ref.set(doc);S.spins.set(s.id,doc)}
+ catch(x){S.spinning=false;$("wmsg").textContent=wErr(x);return}
+ const a=i*360/n+180/n,cur=((S.rot%360)+360)%360;
+ S.rot=S.rot+1800+(((360-a)-cur)%360+360)%360;wh.style.transform=`rotate(${S.rot}deg)`;
  await new Promise(z=>setTimeout(z,matchMedia("(prefers-reduced-motion: reduce)").matches?60:4300));
- try{const doc={d:s.d,w:s.w,l:s.l,reward:r[i],paid:false,t:Date.now()};await S.db.doc("spins/"+s.d).set(doc);S.spins.set(s.d,doc);$("wmsg").textContent="طلعت لك: "+r[i];toast(nm(s.l)+" عليه: "+r[i])}catch(x){$("wmsg").textContent=wErr(x)}
- S.spinning=false;renderWheel();
+ S.spinning=false;renderWheel();$("wmsg").textContent="طلعت لك: "+doc.reward+(s.kind==="week"?" 🏆":"");toast(nm(s.l)+" عليه: "+doc.reward);
 }
 $("hub").onclick=spin;$("wheel").addEventListener("click",spin);
-$("owe").onclick=async e=>{const b=e.target.closest("button[data-paid]");if(!b||!S.db)return;const s=S.spins.get(b.dataset.paid);if(!s)return;b.disabled=true;try{const d={...s,paid:true};await S.db.doc("spins/"+s.d).set(d);S.spins.set(s.d,d);renderWheel()}catch(x){toast(wErr(x));b.disabled=false}};
-
+$("owe").onclick=async e=>{const b=e.target.closest("button[data-paid],button[data-sent]");if(!b||!S.db)return;const id=b.dataset.paid||b.dataset.sent,s=S.spins.get(id);if(!s)return;b.disabled=true;try{const {id:_,...base}=s;const d=b.dataset.paid?{...base,paid:true,paidAt:Date.now()}:{...base,sent:true,sentAt:Date.now()};await S.db.doc("spins/"+id).set(d);S.spins.set(id,{...d,id});renderWheel();toast(b.dataset.paid?"الله يبارك لك":"تمام، ينتظر تأكيده")}catch(x){toast(wErr(x));b.disabled=false}};
 // tab bar highlight
 const secs=["now","wheelS","board","settings"];
 if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){document.querySelectorAll("nav.tab a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}},{rootMargin:"-45% 0px -50% 0px"});secs.forEach(s=>io.observe($(s)))}
@@ -473,8 +502,7 @@ function subPhotos(){if(unPh)unPh();unPh=S.db.collection("photos").where("wk","i
  S.db=db;
  db.collection("logs").onSnapshot(s=>{const m=new Map();for(const d of s.docs){const v=d.data();if(v&&typeof v.d==="string"&&typeof v.pr==="string")m.set(d.id,v)}S.logs=m;if(!s.metadata.fromCache){clearTimeout(tm);$("conn").textContent="متصل، كل شي يتحدث على طول"}renderAll()},()=>{clearTimeout(tm);$("conn").textContent="انقطع الاتصال، افتح الصفحة من جديد"});
  db.collection("players").onSnapshot(s=>{for(const d of s.docs){const v=d.data();if(v&&typeof v.name==="string"&&(d.id==="p1"||d.id==="p2"))S.names[d.id]=v.name.slice(0,20)}renderAll()},()=>{});
- db.collection("spins").onSnapshot(s=>{const m=new Map();for(const d of s.docs){const v=d.data();if(v&&typeof v.reward==="string"&&(v.w==="p1"||v.w==="p2"))m.set(d.id,v)}S.spins=m;renderWheel()},()=>{});
- db.doc("rewards/list").onSnapshot(s=>{const v=s.exists?s.data():null;S.rewards=v&&Array.isArray(v.items)?v.items.filter(x=>typeof x==="string").map(x=>x.slice(0,40)):null;drawWheel()},()=>{});
+ db.collection("spins").onSnapshot(s=>{const m=new Map();for(const d of s.docs){const v=d.data();if(v&&typeof v.reward==="string"&&(v.w==="p1"||v.w==="p2"))m.set(d.id,{kind:"day",...v,id:d.id})}S.spins=m;renderWheel()},()=>{});
  subPhotos();
  {let u=null,own=null;try{u=await claude.use("user");own=u?await u.isOwner():null}catch(e){}
   S.idDone=true;
