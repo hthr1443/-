@@ -208,6 +208,15 @@ nav.tab .dot{position:absolute;top:8px;inset-inline-end:calc(50% - 18px);width:9
 .ovb .set{text-align:start}
 .code{text-align:center;font-size:30px;letter-spacing:14px;direction:ltr}
 .claims{display:grid;gap:8px;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
+.steps span{text-align:center;font-size:13px;font-weight:700;border-radius:999px;padding:4px;background:#f1f5f3;color:var(--mut)}
+.steps span.on{background:var(--a);color:#fff}.steps span.done{background:var(--a2);color:var(--a)}
+.btn.wa{background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.shareRow{display:flex;align-items:center;gap:10px;min-height:44px}
+.wrow{display:flex;align-items:center;gap:8px;background:#f6f9f7;border-radius:16px;padding:6px 8px;margin-top:6px}
+.wrow b{flex:1;font-size:15px}
+.wrow a{border-radius:12px;background:#25d366;color:#fff;font-weight:700;font-size:13px;padding:0 10px;min-height:38px;display:flex;align-items:center;text-decoration:none}
 .claim{width:100%;border-radius:20px;background:var(--b2);color:var(--b);font-weight:700;font-size:19px;min-height:60px}
 .or{color:var(--mut);font-size:14px;margin:4px 0 10px}
 .err{color:#b42323;font-size:14px;min-height:20px;margin-top:6px}
@@ -233,11 +242,12 @@ nav.tab .dot{position:absolute;top:8px;inset-inline-end:calc(50% - 18px);width:9
 </style>
 </head>
 <body>
-<div class="ov" id="gate"><form class="ovb" id="gateF"><h2>تحدي الصلاة</h2><p>اكتب الرمز</p><input type="tel" class="code" id="gc" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="الرمز"><div class="err" id="gerr"></div><button class="btn" style="width:100%" type="submit">ادخل</button></form></div>
-<div class="ov hide" id="join"><div class="ovb"><h2>أهلاً فيك 🤍</h2><p>تحدي صلاة مع جماعتك. تسجّل كل صلاة وقتها، وتشوفون بعض أول بأول.</p>
- <div class="claims" id="claims"></div><div class="or hide" id="orTx">أو ادخل باسم جديد</div>
- <div class="set"><label>اسمك<input type="text" id="jn" maxlength="20" autocomplete="off"></label><label>مدينتك (عشان أوقات الصلاة)<select id="jc"></select></label></div>
- <div class="err" id="jerr"></div><button class="btn" style="width:100%" id="jgo">ادخل التحدي</button></div></div>
+<div class="ov hide" id="join"><div class="ovb">
+ <div style="font-size:46px;line-height:1">🤍</div><h2>أهلاً فيك في تحدي الصلاة</h2>
+ <div id="jPick"><p id="jPickT">اضغط على اسمك وتدخل على طول</p><div class="claims" id="claims"></div>
+  <details class="more" id="jNew" style="text-align:start"><summary>اسمي مو موجود</summary><div class="body"><div class="set"><label>اسمك<input type="text" id="jn" maxlength="20" autocomplete="off"></label><label>مدينتك (عشان أوقات الصلاة)<select id="jc"></select></label><button class="btn" id="jgo">ادخل التحدي</button></div></div></details></div>
+ <div id="jPerm" class="hide"><p>باقي خطوة وحدة بس 👇</p><div class="hint" style="text-align:start">عشان تقدر تسجّل صلواتك، معاذ لازم يضيف إيميلك من زر المشاركة. أرسل له إيميلك، ولما يضيفك افتح الرابط من جديد.</div><div class="btns" style="margin-top:12px"><a class="btn wa" id="jWa" target="_blank" rel="noopener">أرسل إيميلي لمعاذ</a><button class="btn gh" id="jView">أتفرّج بس</button></div></div>
+ <div class="err" id="jerr"></div></div></div>
 
 <header class="top"><div class="wrap"><h1>تحدي الصلاة</h1><span class="me" id="meTag"></span><claude-people></claude-people><claude-share></claude-share></div></header>
 
@@ -277,13 +287,27 @@ nav.tab .dot{position:absolute;top:8px;inset-inline-end:calc(50% - 18px);width:9
   <div class="days" id="days"></div>
   <div class="list" id="list"></div>
   <h2>أضف شخص</h2>
-  <div class="card set">
-   <p class="mut" style="margin:0;font-size:14px">اكتب اسمه ومدينته. يطلع اسمه في الجماعة، ولما يفتح الصفحة يضغط على اسمه ويدخل. <b>اللي ينضاف ما ينحذف أبداً.</b></p>
-   <label>اسمه<input type="text" id="addN" maxlength="20" autocomplete="off"></label>
-   <label>مدينته<select id="addC"></select></label>
-   <button class="btn" id="addGo">أضفه للجماعة</button>
+  <div class="card set" id="addCard">
+   <div class="steps" id="steps"><span data-s="1">١ اسمه</span><span data-s="2">٢ صلاحيته</span><span data-s="3">٣ دعوته</span></div>
+   <div id="st1" class="set">
+    <label>اسمه<input type="text" id="addN" maxlength="20" autocomplete="off" placeholder="مثلاً: أبوي، خالد"></label>
+    <label>مدينته<select id="addC"></select></label>
+    <button class="btn" id="addGo">أضفه وكمّل</button>
+    <p class="mut" style="margin:0;font-size:13px">اللي ينضاف ما ينحذف أبداً.</p>
+   </div>
+   <div id="st2" class="set hide">
+    <p style="margin:0">افتح المشاركة، اكتب <b>إيميل <span class="stN"></span></b>، واختر <b>محرر</b>. هذي الخطوة لازمة عشان يقدر يسجّل.</p>
+    <div class="shareRow"><claude-share></claude-share><span class="mut" style="font-size:13px">← زر المشاركة</span></div>
+    <button class="btn" id="st2n">سويتها، التالي</button>
+    <p class="mut" style="margin:0;font-size:13px">ما تعرف إيميله؟ كمّل وأرسل له الدعوة، وهو يرسل لك إيميله.</p>
+   </div>
+   <div id="st3" class="set hide">
+    <p style="margin:0">أرسل لـ<b class="stN"></b> دعوته. فيها الرابط واسمه، وكل اللي عليه ضغطة وحدة على اسمه.</p>
+    <div class="inv" id="st3T"></div>
+    <div class="btns"><a class="btn wa" id="st3wa" target="_blank" rel="noopener">أرسلها واتساب</a><button class="btn gh" id="st3cp">انسخ</button></div>
+    <button class="btn gh" id="st3done">تم ✓ أضيف شخص ثاني</button>
+   </div>
    <div id="waiting"></div>
-   <details class="more"><summary>رسالة دعوة جاهزة</summary><div class="body"><div class="inv" id="invT"></div><div class="btns" style="margin-top:8px"><button class="btn" id="invShare">شارك</button><button class="btn gh" id="invCopy">انسخ</button></div><p style="margin:8px 0 0">عشان يقدر يسجل: معاذ يضيف إيميله من زر المشاركة فوق بصلاحية محرر.</p></div></details>
   </div>
  </section>
 
@@ -442,23 +466,29 @@ setTheme(lget("salah_theme")||"garden");
 function go(v){if(!$("v-"+v))return;S.view=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll("#tab button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v?"page":"false"));try{window.scrollTo({top:0,behavior:"auto"})}catch(e){window.scrollTo(0,0)}if(v==="team"){lset("salah_feedseen",String(Date.now()));$("dTeam").classList.add("hide")}}
 $("tab").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b){e.preventDefault();go(b.dataset.v)}});
 
-// gate + join
-const GATE="1421";
-function afterGate(){$("gate").classList.add("hide");maybeJoin()}
-function tryCode(){const v=$("gc").value.replace(/\D/g,"");if(v.length<4)return;if(v===GATE){lset("salah_ok","1");$("gc").blur();afterGate()}else{$("gerr").textContent="الرمز غلط";$("gc").value=""}}
-$("gc").addEventListener("input",tryCode);$("gateF").onsubmit=e=>{e.preventDefault();tryCode()};
-if(lget("salah_ok")==="1")$("gate").classList.add("hide");else setTimeout(()=>{try{$("gc").focus()}catch(e){}},200);
+// join
 $("jc").innerHTML=cityOpts("riyadh");$("addC").innerHTML=cityOpts("riyadh");
 const unclaimed=()=>allMembers().filter(m=>!m.uid&&!m.on&&m.id!=="p1");
-function maybeJoin(){if(!S.idDone||!S.memDone||S.me||lget("salah_ok")!=="1"||!S.db){$("join").classList.add("hide");return}
+function maybeJoin(){if(!S.idDone||!S.memDone||S.me||!S.db||S.viewOnly){$("join").classList.add("hide");return}
+ if(S.canW===false&&!S.owner){$("jPick").classList.add("hide");$("jPerm").classList.remove("hide");$("join").classList.remove("hide");return}
  const opts=S.owner?[]:[...unclaimed()];if(!S.owner&&!S.members.has("p2"))opts.unshift({id:"p2",name:"مشاري",city:"riyadh"});
- $("claims").innerHTML=opts.map(m=>`<button class="claim" data-claim="${esc(m.id)}">أنا ${esc(m.name)}</button>`).join("");$("orTx").classList.toggle("hide",!opts.length);$("join").classList.remove("hide")}
+ $("claims").innerHTML=opts.map(m=>`<button class="claim" data-claim="${esc(m.id)}">أنا ${esc(m.name)}</button>`).join("");$("jPickT").classList.toggle("hide",!opts.length);$("jNew").open=!opts.length;$("jPick").classList.remove("hide");$("jPerm").classList.add("hide");$("join").classList.remove("hide")}
+const waLink=t=>"https://wa.me/?text="+encodeURIComponent(t);
+$("jWa").href=waLink("هلا معاذ 🤍 أبي أدخل معكم تحدي الصلاة. هذا إيميلي في Claude: ");
+$("jView").onclick=()=>{S.viewOnly=true;$("join").classList.add("hide");toast("تقدر تتفرج، ولما معاذ يضيفك افتح الرابط من جديد")};
 async function writeMember(id,patch){const old=S.members.get(id)||{};const m={name:(patch.name||old.name||"").slice(0,20),uid:patch.uid??old.uid??"",city:patch.city||old.city||"riyadh",joined:old.joined||patch.joined||current("_").d,t:old.t||Date.now(),on:patch.on??old.on??false};if(old.plan||patch.plan)m.plan=patch.plan||old.plan;if(old.addedBy||patch.addedBy)m.addedBy=patch.addedBy||old.addedBy;await S.db.doc("members/"+id).set(m);S.members.set(id,m);return m}
 async function claim(id,name,city){if(S.db){const ex=await S.db.doc("members/"+id).get();const v=ex.exists?ex.data():null;if(v&&v.uid&&v.uid!==S.uid)throw new Error("taken");}
  const m=await writeMember(id,{name,uid:S.uid||"",city,on:true,joined:current("_").d});S.me=id;lset("salah_mid",id);$("join").classList.add("hide");renderAll();toast("أهلاً "+m.name+"، الله يثبتنا وإياك")}
-$("claims").onclick=async e=>{const b=e.target.closest("[data-claim]");if(!b)return;const id=b.dataset.claim,m=S.members.get(id);b.disabled=true;try{await claim(id,m?.name||"مشاري",m?.city||$("jc").value)}catch(x){$("jerr").textContent=wErr(x);b.disabled=false}};
-$("jgo").onclick=async()=>{const n=$("jn").value.trim();if(n.length<2){$("jerr").textContent="اكتب اسمك";return}const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{await claim(id,n,$("jc").value)}catch(x){$("jerr").textContent=wErr(x)}};
-$("addGo").onclick=async()=>{const n=$("addN").value.trim();if(n.length<2){toast("اكتب اسمه");return}if(!S.db||!S.me){toast(wErr(new Error("nodb")));return}if(allMembers().some(m=>m.name.trim()===n)){toast("هالاسم موجود في الجماعة");return}const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{await writeMember(id,{name:n,city:$("addC").value,on:false,addedBy:S.me,joined:current("_").d});$("addN").value="";toast("انضاف "+n+"، لما يفتح الصفحة يضغط على اسمه");renderAll()}catch(x){toast(wErr(x))}};
+$("claims").onclick=async e=>{const b=e.target.closest("[data-claim]");if(!b)return;const id=b.dataset.claim,m=S.members.get(id);b.disabled=true;try{await claim(id,m?.name||"مشاري",m?.city||$("jc").value)}catch(x){if(x&&x.code==="invalid_argument"){S.canW=false;maybeJoin()}else{$("jerr").textContent=wErr(x)}b.disabled=false}};
+$("jgo").onclick=async()=>{const n=$("jn").value.trim();if(n.length<2){$("jerr").textContent="اكتب اسمك";return}const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{await claim(id,n,$("jc").value)}catch(x){if(x&&x.code==="invalid_argument"){S.canW=false;maybeJoin()}else $("jerr").textContent=wErr(x)}};
+const SITE="https://hthr1443.github.io/-/salah/";
+const invText=n=>`هلا ${n} 🤍\nضفتك معي في تحدي الصلاة: نسجّل صلواتنا وقتها ونشجّع بعض.\n١. افتح الرابط: ${SITE}\n٢. ادخل بحسابك في Claude بنفس الإيميل اللي عطيتني\n٣. اضغط على "أنا ${n}" وخلاص`;
+function step(n,name){[1,2,3].forEach(k=>$("st"+k).classList.toggle("hide",k!==n));document.querySelectorAll("#steps span").forEach(x=>{const k=+x.dataset.s;x.className=k===n?"on":k<n?"done":""});if(name!==undefined){S.addName=name;document.querySelectorAll(".stN").forEach(x=>x.textContent=name);$("st3T").textContent=invText(name);$("st3wa").href=waLink(invText(name))}}
+step(1);
+$("addGo").onclick=async()=>{const n=$("addN").value.trim();if(n.length<2){toast("اكتب اسمه");return}if(!S.db||!S.me){toast(wErr(new Error("nodb")));return}if(allMembers().some(m=>m.name.trim()===n)){toast("هالاسم موجود في الجماعة");return}const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);$("addGo").disabled=true;try{await writeMember(id,{name:n,city:$("addC").value,on:false,addedBy:S.me,joined:current("_").d});$("addN").value="";renderAll();step(S.owner?2:3,n);toast("انضاف "+n)}catch(x){toast(wErr(x))}finally{$("addGo").disabled=false}};
+$("st2n").onclick=()=>step(3);
+$("st3done").onclick=()=>step(1);
+$("st3cp").onclick=async()=>{try{await navigator.clipboard.writeText(invText(S.addName||""));toast("انتسخت الدعوة")}catch(e){const r=document.createRange();r.selectNodeContents($("st3T"));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast("حددتها لك، انسخها")}};
 
 // ---------- HOME ----------
 const HAD={fi:["«مَن صلَّى العِشاءَ في جماعةٍ فكأنَّما قامَ نصفَ الليل، ومَن صلَّى الصبحَ في جماعةٍ فكأنَّما صلَّى الليلَ كلَّه»","رواه مسلم (٦٥٦)"],g:["«صلاةُ الجماعةِ أفضلُ من صلاةِ الفذِّ بسبعٍ وعشرينَ درجةً»","البخاري (٦٤٥) ومسلم (٦٥٠)"]};
@@ -513,7 +543,7 @@ function renderTeam(){const me=S.me||"p1",w=wkOf(current(me).d),act=mlist().filt
  $("rank").innerHTML=rows.length?rows.map((r,i)=>`<div class="rk"><span class="n">${i===0&&r.v.s>0?"🥇":nf.format(i+1)}</span>${av(r.m.id,"sm")}<div><b>${esc(r.m.name)}</b><span class="lv lv${r.lv}">${LV[r.lv]}</span><div class="bar"><i style="width:${(r.v.s/mx*100).toFixed(1)}%;background:${colOf(r.m.id)}"></i></div><small class="mut">${nf.format(r.v.n)} صلاة، ${nf.format(r.v.m)} بالمسجد · 🔥 ${nf.format(streak(r.m.id))}</small></div><b>${nf.format(r.v.s)}</b></div>`).join(""):`<div class="empty">ما فيه أحد للحين</div>`;
  const oth=mlist().filter(m=>m.id!==me);
  $("pairs").innerHTML=S.me&&oth.length?oth.map(m=>{const n=pairStreak(me,m.id);return`<div class="pair">${av(m.id,"sm")}أنت و${esc(m.name)}<b class="f">🔥 ${nf.format(n)} يوم</b></div>`}).join(""):`<div class="empty">تطلع لما يدخل أحد معك</div>`;
- const wl=unclaimed();$("waiting").innerHTML=wl.length?`<div class="mut" style="font-size:14px">بانتظار يدخلون:</div><div class="wait-list">${wl.map(m=>`<span class="gm">${av(m.id,"sm")}${esc(m.name)} · ${esc(CITIES[m.city]?.[0]||"")}</span>`).join("")}</div>`:"";
+ const wl=unclaimed();$("waiting").innerHTML=wl.length?`<div class="mut" style="font-size:14px;margin-top:6px">بانتظار يدخلون:</div>${wl.map(m=>`<div class="wrow">${av(m.id,"sm")}<b>${esc(m.name)} <small class="mut">· ${esc(CITIES[m.city]?.[0]||"")}</small></b><a href="${esc(waLink(invText(m.name)))}" target="_blank" rel="noopener">أرسل دعوته</a></div>`).join("")}`:"";
  renderDays();renderList();
  const seen=+(lget("salah_feedseen")||0);$("dTeam").classList.toggle("hide",S.view==="team"||!items.some(l=>l.p!==me&&(l.t||0)>seen));
 }
@@ -593,10 +623,6 @@ $("planPr").onclick=e=>{const b=e.target.closest("[data-pp]");if(b){S.planPr=b.d
 async function saveMe(patch){const me=S.me;if(!S.db||!S.members.get(me))throw new Error("nodb");await writeMember(me,patch)}
 $("planS").onclick=async()=>{const t=$("planT").value.trim().slice(0,160);if(t.length<8){toast("اكتب خطتك بالتفصيل: إذا… فإني…");return}try{await saveMe({plan:{pr:S.planPr,text:t}});$("planT").blur();toast("انحفظت خطتك، تطلع لك وقت "+PRN[S.planPr]);renderHome()}catch(x){toast(wErr(x))}};
 $("cityS").onclick=async()=>{const c=$("myCity").value;try{await saveMe({city:c});tc.clear();toast("صارت مدينتك "+CITIES[c][0]+" وتغيرت أوقاتك");renderAll()}catch(x){toast(wErr(x))}};
-const INV="تعال معنا في تحدي الصلاة 🤍\nكل صلاة نسجلها وقتها بصورة من المسجد، وفيه نقاط وسلاسل وعجلة مكافآت، ونشجع بعض أول بأول.\nالرابط: https://hthr1443.github.io/-/salah/\nالرمز: 1421\nارسل إيميلك لمعاذ عشان يضيفك.";
-$("invT").textContent=INV;
-$("invShare").onclick=async()=>{try{if(navigator.share){await navigator.share({text:INV});return}}catch(e){if(e&&e.name==="AbortError")return}$("invCopy").click()};
-$("invCopy").onclick=async()=>{try{await navigator.clipboard.writeText(INV);toast("انتسخت الدعوة")}catch(e){const r=document.createRange();r.selectNodeContents($("invT"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("حددتها لك، انسخها")}};
 
 function renderAll(){renderHome();renderTeam();renderWheel();renderMe()}
 
@@ -655,6 +681,7 @@ function subPhotos(){if(unPh)unPh();const w=wkOf(today());unPh=S.db.collection("
  let u=null;try{u=await claude.use("user")}catch(e){}
  try{S.uid=u?await u.id():null}catch(e){S.uid=null}
  try{S.owner=u?(await u.isOwner())===true:false}catch(e){S.owner=false}
+ try{const cw=u&&u.can?await u.can("data.write"):null;S.canW=cw===true?true:cw===false?false:null}catch(e){S.canW=null}
  S.idDone=true;
  if(S.owner){try{const r=await db.doc("meta/reset1").get();if(!r.exists){const q=await db.collection("logs").where("t","<",1797030600000).get();for(const d of q.docs){await db.doc("logs/"+d.id).delete();try{await db.doc("photos/"+d.id).delete()}catch(e){}}await db.doc("meta/reset1").set({at:Date.now()})}}catch(e){}}
  let first=true;
