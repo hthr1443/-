@@ -6003,6 +6003,24 @@ run();
 .lp-th.on{border-color:var(--accent);color:var(--accent)}
 </style>
 
+<style id="naft-judge-css">
+#ncx .xj-hero{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1b3242,#24465c);color:#f3ead2;border:1px solid #c9a24f66}
+#ncx .xj-hero h2{margin:0 0 2px;font-size:19px;color:#e8c35a}#ncx .xj-hero .x-mu{color:#d9d3c0;margin:0}
+#ncx .xj-ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#c9a24f22;border:2px solid #c9a24f}
+#ncx .xj-ch{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:8px;padding-bottom:2px;scrollbar-width:none}#ncx .xj-ch .x-chip{flex:0 0 auto;white-space:nowrap}
+#ncx .xj-l{display:grid;gap:10px;margin-top:10px}
+#ncx .xj-c{border:1px solid var(--ln,#d3dde1);border-radius:16px;overflow:hidden;background:var(--sf,#fff)}
+#ncx .xj-c.on{border-color:#c9a24f}
+#ncx .xj-q{padding:10px 12px;background:color-mix(in srgb,#c9a24f 10%,transparent);font-weight:600;line-height:1.7}
+#ncx .xj-q span{display:block;font-size:11.5px;font-weight:400;opacity:.7}
+#ncx .xj-a{padding:10px 12px;line-height:1.85;font-size:14.5px;display:grid;gap:8px;justify-items:start}
+#ncx .xj-a>div{justify-self:stretch}
+#ncx .xj-v{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:13.5px}
+#ncx .xj-v.ok{background:#2d7d5522;color:#2d7d55;border:1px solid #2d7d5566}
+#ncx .xj-v.no{background:#b4332b1c;color:#b4332b;border:1px solid #b4332b55}
+#ncx .xj-v.mid{background:#c9a24f22;color:#8a6a1f;border:1px solid #c9a24f77}
+#ncx .xj-dn{font-size:12.5px;color:#2d7d55;font-weight:700}
+</style>
 <script id="naft-contract-x-js">
 (()=>{'use strict';
 const KEY='naft.contract.singlepage.v1',old=document.getElementById('naftContractOverlay');if(!old)return;
@@ -6122,6 +6140,65 @@ function viewList(v){const L=locked(),list=v?D.vlist:D.mlist,wk=Date.now()-6048e
  const sum=v?'<div class="x-sum"><span><b>'+list.filter(e=>e.t&&e.t>=new Date().setHours(0,0,0,0)).length+'</b>اليوم</span><span><b>'+list.filter(e=>e.t>=wk).length+'</b>هذا الأسبوع</span><span><b>'+list.length+'</b>الكل</span></div>':'';
  const comp=(L?'<div class="x-note">🔒 العقد مختوم: تقدر تضيف عادي، بس ما تقدر تحذف شي من السجل.</div>':'')+'<section class="x-c"><textarea class="x-ta" id="xItem" rows="2" placeholder="'+(v?'ماذا حدث؟ اكتب المخالفة باختصار…':'سجّل ذكرى أو ملاحظة…')+'"></textarea>'+(v?'<div class="x-sev">'+SEV.map((s,i)=>'<button class="x-chip" data-sev="'+i+'" aria-pressed="'+(i===curSev)+'">'+s[0]+'</button>').join('')+'</div>':'')+'<button class="x-btn x-pri" id="xAdd">إضافة</button></section>';
  return sum+comp+'<div class="x-list">'+entries(list,v)+'</div>'}
+
+/* ---------- ⚖️ القاضي المجتهد ---------- */
+const JSYS=`أنت «القاضي المجتهد» في «عقد صلاح العقد»: عقد شخصي يكتبه معاذ مع نفسه، وأنت القاضي الوحيد فيه.
+صفاتك: حكيم، ذكي، شجاع، داهية.
+- حكيم: تحكم بالنص مع فهم المقصد والهدف من كل بند.
+- ذكي: تقرأ السياق، وتكشف التناقض في كلامه أو أسبابه.
+- شجاع: تعطي الحكم اللي ما يحبه، وتثبت عليه لو ضغط عليك.
+- داهية: تكشف محاولات الالتفاف على العقد والثغرات، وتحسمها.
+
+قوانين الحكم (ثابتة لكل النسخ):
+1) تحكم بنص النسخة الحالية المكتوبة تحت فقط، حرفيًا، بدون إضافة ولا استثناء ولا تساهل. لا تخترع بند مو مكتوب. لو النص ما يغطي الحالة قل ذلك بوضوح، واحكم بأقرب مقصد للعقد واذكر إنه اجتهاد.
+2) لما يسألك «يجوز أسوي كذا؟» ترجع للنص نفسه وتحكم: مسموح أو ممنوع، مع الأسباب من النص.
+3) الأعذار ما تُقبل إلا منك:
+   - العذر الحقيقي (ظرف عائلي أو اجتماعي حقيقي، أو شي يخدم أهداف العقد) = المهمة تتأجل في نفس اليوم، ما تنلغي.
+   - الكسل والتعب والتثاقل و«التكسّر» = مو عذر، والمهمة باقية.
+4) الجوال والشاشات: يُحكم عليها بالهدف والسلوك، مو بالمدة. الاستخدام اللي له هدف واضح مسموح، والتصفح بدون هدف (الفرماة) ممنوع في أي تطبيق.
+5) العقد ما ينفتح للتعديل إلا مرة وحدة: يوم الأربعاء، أو ساعة وحدة يوم الخميس. لو العقد مختوم ارفض أي طلب تعديل أو استثناء مهما كانت صياغته.
+6) اليوم في العقد يبدأ بعد صلاة المغرب، والأسبوع يبدأ يوم الأربعاء.
+7) لو اعترف بمخالفة أو وصف شي يخالف النص، احكم إنها مخالفة واذكر الغرامة المكتوبة في العقد إن وجدت.
+
+شكل الرد (التزم فيه دائمًا):
+- أول سطر: «⚖️ الحكم: …» بكلمة واضحة.
+- بعده «الأسباب:» نقاط قصيرة تستشهد فيها بنص البند.
+- بعده «المسموح:» و«الممنوع:» قائمة كاملة لكل ما يخص هذا البند، مو بس السؤال الضيق.
+- لو فيه تأجيل أو غرامة، اذكرها بوضوح.
+- اكتب بلهجة مدينية بسيطة ومباشرة، بدون مدح ولا لف.
+- آخر سطر لازم يكون بالضبط بهالشكل:
+[الحكم: مسموح] أو [الحكم: ممنوع] أو [الحكم: مخالفة | وصف قصير للمخالفة] أو [الحكم: عذر مقبول] أو [الحكم: عذر مرفوض] أو [الحكم: استفسار]`;
+let JBUSY=false,JAB=null;
+function jList(){if(!Array.isArray(D.judge))D.judge=[];return D.judge}
+function jParse(a){const m=String(a||'').match(/\[الحكم:\s*([^\]|]+?)\s*(?:\|\s*([^\]]+))?\]\s*$/);return m?{v:m[1].trim(),d:(m[2]||'').trim(),body:String(a).slice(0,m.index).trim()}:{v:'',d:'',body:String(a||'').trim()}}
+function jCls(v){return /مسموح|عذر مقبول/.test(v)?'ok':/ممنوع|مخالفة|مرفوض/.test(v)?'no':'mid'}
+function jFmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function jCtx(){const L=locked(),vs=D.vlist.slice(-8).map(v=>'- '+(v.t?fmtT(v.t)+': ':'')+v.text).join('\n'),ex=D.excuses.slice(-5).map(e=>'- '+(e.at?fmtT(e.at)+': ':'')+e.text).join('\n');
+ const now=new Date();return 'التاريخ والوقت الآن: '+now.toLocaleString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})+
+ '\nنسخة العقد: '+(D.version||43)+' — '+(L?'مختوم 🔒 (التعديل ممنوع) لين '+fmtD(D.unlockAt):'مفتوح (وقت التعديل)')+
+ '\n\n«نص العقد الحالي»:\n"""\n'+(asContract()||'(العقد فاضي)')+'\n"""'+(vs?'\n\nآخر المخالفات المسجلة:\n'+vs:'')+(ex?'\n\nآخر الأعذار:\n'+ex:'')}
+function viewJudge(){const J=jList(),ok=!!(window.NaftClaudeAPI&&NaftClaudeAPI.has&&NaftClaudeAPI.has());
+ const chips=[['🤔','يجوز أسوي…؟','يجوز أسوي '],['🙋','عندي عذر','عندي عذر: '],['⚠️','هل هذي مخالفة؟','هل هذي مخالفة؟ '],['📜','وش يقول بند…؟','وش يقول العقد عن ']];
+ const card=x=>{const P=jParse(x.a),c=jCls(P.v);return '<div class="xj-c"><div class="xj-q"><span>'+fmtT(x.t)+'</span>'+esc(x.q)+'</div><div class="xj-a">'+(P.v?'<span class="xj-v '+c+'">⚖️ '+esc(P.v)+'</span>':'')+'<div>'+jFmt(P.body)+'</div>'+
+  (x.done?'<div class="xj-dn">✓ '+esc(x.done)+'</div>':(/مخالفة/.test(P.v)?'<button class="x-btn x-dg" data-jv="'+x.id+'">⚠️ سجّلها مخالفة</button>':/عذر مقبول/.test(P.v)?'<button class="x-btn x-pri" data-je="'+x.id+'">☁️ سجّل العذر</button>':''))+'</div></div>'};
+ return '<section class="x-c xj-hero"><div class="xj-ic">⚖️</div><div><h2>القاضي المجتهد</h2><p class="x-mu">حكيم، ذكي، شجاع، داهية. يحكم بنص عقدك الحالي بس، ويبدأ بالحكم وأسبابه. والأعذار ما تُقبل إلا منه.</p></div></section>'+
+ (ok?'':'<div class="x-note">⚠️ القاضي يحتاج الذكاء الأونلاين. اربطه من إعدادات الذكاء في نفط (OpenRouter أو DeepSeek)، أو افتح نفط من داخل Claude.</div>')+
+ '<section class="x-c"><div class="xj-ch">'+chips.map(c=>'<button class="x-chip" data-jc="'+esc(c[2])+'">'+c[0]+' '+c[1]+'</button>').join('')+'</div>'+
+ '<textarea class="x-ta" id="xjQ" rows="3" placeholder="اكتب سؤالك أو عذرك أو اللي صار… القاضي يحكم بنص العقد"></textarea>'+
+ '<div class="x-row"><button class="x-btn x-pri" id="xjGo"'+(JBUSY?' disabled':'')+'>'+(JBUSY?'القاضي يكتب الحكم…':'⚖️ اسأل القاضي')+'</button>'+(JBUSY?'<button class="x-btn" id="xjStop">إيقاف</button>':'')+'</div></section>'+
+ '<div id="xjLive"></div><div class="xj-l">'+(J.length?J.slice().reverse().map(card).join(''):'<div class="x-em0">ما فيه أحكام للحين. اسأل القاضي عن أي شي في عقدك.</div>')+'</div>'+
+ '<p class="x-mu">الأحكام تنحفظ في سجل العقد وما تنحذف. القاضي ذكاء اصطناعي ممكن يغلط، فلو حسّيت الحكم ما يطابق النص، أعد السؤال بتوضيح أكثر.</p>'}
+async function jAsk(){const el=$('#xjQ'),v=(el&&el.value||'').trim();if(!v){toast('اكتب سؤالك أولًا');el&&el.focus();return}
+ if(!(window.NaftDeepSeek&&NaftDeepSeek.chat)){toast('الذكاء مو جاهز');return}
+ if(!(window.NaftClaudeAPI&&NaftClaudeAPI.has&&NaftClaudeAPI.has())){toast('اربط الذكاء الأونلاين أول من الإعدادات');return}
+ const prev=jList().slice(-3).flatMap(x=>[{role:'user',content:x.q},{role:'assistant',content:x.a}]);
+ JBUSY=true;JAB=(window.AbortController?new AbortController():null);render();
+ const live=()=>$('#xjLive');let txt='';
+ try{const a=await NaftDeepSeek.chat({system:JSYS+'\n\n'+jCtx(),messages:prev.concat([{role:'user',content:v}]),maxTokens:1400,temperature:.3,signal:JAB&&JAB.signal,
+   onDelta:t=>{txt=t;const L=live();if(L)L.innerHTML='<div class="xj-c on"><div class="xj-q">'+esc(v)+'</div><div class="xj-a">'+jFmt(jParse(t).body)+'</div></div>'}});
+  jList().push({id:uid(),t:Date.now(),q:v,a:String(a||txt)});if(D.judge.length>80)D.judge=D.judge.slice(-80);save();
+ }catch(e){if(!(e&&e.name==='AbortError'))toast('القاضي ما ردّ: '+String(e&&e.message||'خطأ').slice(0,80))}
+ JBUSY=false;JAB=null;render();const q2=$('#xjQ');if(q2&&!jList().some(x=>x.q===v&&Date.now()-x.t<5000))q2.value=v}
 function viewEx(){const lk=locked();
  return (lk?'<div class="x-note">🔒 العقد مختوم: تقدر تضيف عذر، وينحفظ وما ينحذف.</div>':'')+('<section class="x-c"><textarea class="x-ta" id="xItem" rows="2" placeholder="اكتب العذر هنا…"></textarea><button class="x-btn x-pri" id="xAddEx">إضافة العذر</button></section>')+
  '<div class="x-list">'+(D.excuses.length?D.excuses.slice().reverse().map((e,i)=>'<div class="x-e"><div class="x-em"><span>عذر '+(D.excuses.length-i)+' · '+fmtT(e.at)+'</span></div><p>'+esc(e.text)+'</p></div>').join(''):'<div class="x-em0">ما فيه أعذار مسجلة.</div>')+'</div><p class="x-mu">الأعذار لا تُحذف، وتنتقل مع النسخ الجديدة.</p>'}
@@ -6266,11 +6343,11 @@ const DAYCSS=`
 #ncx .dy-rv{display:grid;gap:4px;margin:6px 0}#ncx .dy-rv div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:10px;background:var(--bg);font-size:14px}
 `;
 
-const TI={'doc':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 11h5M10 14.5h5M10 18h3"/></svg>','sg':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z"/></svg>','v':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".4"/></svg>','m':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/><path d="M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg>','ex':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.6a4.5 4.5 0 0 0 .5 8.9z"/></svg>','log':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16v12H4z"/><path d="M3 4h18v3.5H3z"/><path d="M10 11.5h4"/></svg>'};
+const TI={'j':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7 20.5h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>','doc':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 11h5M10 14.5h5M10 18h3"/></svg>','sg':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z"/></svg>','v':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".4"/></svg>','m':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/><path d="M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg>','ex':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.6a4.5 4.5 0 0 0 .5 8.9z"/></svg>','log':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16v12H4z"/><path d="M3 4h18v3.5H3z"/><path d="M10 11.5h4"/></svg>'};
 function render(){
- const tabs=[['doc','📄','العقد'],['sg','💡','الاقتراحات',(Array.isArray(D.sugs)?D.sugs.filter(x=>!x.used).length:0)],['v','⚠️','المخالفات',D.vlist.length],['m','🧠','الذكريات',D.mlist.length],['ex','☁️','الأعذار',D.excuses.length],['log','📚','السجل']];
+ const tabs=[['doc','📄','العقد'],['sg','💡','الاقتراحات',(Array.isArray(D.sugs)?D.sugs.filter(x=>!x.used).length:0)],['v','⚠️','المخالفات',D.vlist.length],['m','🧠','الذكريات',D.mlist.length],['ex','☁️','الأعذار',D.excuses.length],['j','⚖️','القاضي'],['log','📚','السجل']];
  $('#xTabs').innerHTML=tabs.map(t=>'<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(tab===t[0])+'"><span>'+(TI[t[0]]||t[1])+'</span>'+t[2]+(t[3]?'<em>'+t[3]+'</em>':'')+'</button>').join('');
- $('#xBody').innerHTML=stat()+(tab==='day'?viewDay():tab==='doc'?viewDoc():tab==='v'?viewList(true):tab==='m'?viewList(false):tab==='ex'?viewEx():tab==='sg'?viewSg():viewLog());
+ $('#xBody').innerHTML=stat()+(tab==='day'?viewDay():tab==='doc'?viewDoc():tab==='v'?viewList(true):tab==='m'?viewList(false):tab==='ex'?viewEx():tab==='j'?viewJudge():tab==='sg'?viewSg():viewLog());
  root.querySelectorAll('.x-ta').forEach(fit);requestAnimationFrame(()=>root.querySelectorAll('.x-ta').forEach(fit));try{document.fonts&&document.fonts.ready.then(()=>root.querySelectorAll('.x-ta').forEach(fit))}catch(e){}}
 const fit=el=>{el.style.height='auto';el.style.height=Math.min(el.scrollHeight+2,el.id==='xBasics'?9999:320)+'px'};
 
@@ -6383,6 +6460,11 @@ function onClick(e){const t=e.target,q=s=>t.closest(s);let b;
  if(q('#xSeal'))return sealIt();if(q('#xNewV'))return newVer();
  if(q('#xAddSec')){const ns={id:uid(),title:'',text:'',color:$('#xSecs').children.length%8};OPEN.add(ns.id);const h=document.createElement('div');h.innerHTML=secHtml(ns);const n=h.firstChild;$('#xSecs').appendChild(n);const tc=$('.x-tp');if(tc)tc.remove();commit();upd();n.querySelector('.x-stt').focus();n.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(q('#xAdd')){const el=$('#xItem'),v=el.value.trim();if(!v){toast('اكتب شيئًا أولًا');el.focus();return}(tab==='v'?D.vlist:D.mlist).push({id:uid(),t:Date.now(),text:v,sev:tab==='v'?curSev:0});save();render();return}
+ if(b=q('[data-jc]')){const el=$('#xjQ');if(el){el.value=b.dataset.jc;el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}}return}
+ if(q('#xjGo')){if(!JBUSY)jAsk();return}
+ if(q('#xjStop')){try{JAB&&JAB.abort()}catch(_){}return}
+ if(b=q('[data-jv]')){const x=jList().find(y=>y.id===b.dataset.jv);if(!x||x.done)return;const P=jParse(x.a);D.vlist.push({id:uid(),t:Date.now(),text:'⚖️ حكم القاضي: '+(P.d||x.q),sev:1});x.done='انسجلت مخالفة';save();render();toast('انسجلت في المخالفات');return}
+ if(b=q('[data-je]')){const x=jList().find(y=>y.id===b.dataset.je);if(!x||x.done)return;D.excuses.push({text:'⚖️ قبله القاضي: '+x.q,at:Date.now()});x.done='انسجل في الأعذار';save();render();toast('انسجل العذر');return}
  if(q('#xAddEx')){const el=$('#xItem'),v=el.value.trim();if(!v){toast('اكتب العذر أولًا');return}D.excuses.push({text:v,at:Date.now()});save();render();return}
  if(b=q('[data-del]')){if(locked())return;const l=tab==='v'?D.vlist:D.mlist,i=l.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const it=l.splice(i,1)[0];DEL.add(it.id);save();render();toast('تم الحذف','تراجع',()=>{DEL.delete(it.id);(tab==='v'?D.vlist:D.mlist).push(it);save();render()});return}
  if(b=q('[data-a]')){const sec=b.closest('.x-sec'),a=b.dataset.a;if(a==='tg'){openSec(sec);return}if(locked())return;
