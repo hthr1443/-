@@ -94,12 +94,12 @@ function boot(){
  if(SETUP){try{var sb=document.querySelector('#gate .sb');if(sb)sb.textContent='أول مرة على هالجهاز — اختر اسم مستخدم وكلمة مرور (تنحفظ بصمتها في جهازك بس)';B.textContent='إنشاء الحساب والدخول';P.setAttribute('autocomplete','new-password')}catch(e){}}
  E.onclick=function(){var s=P.type==='password';P.type=s?'text':'password';E.textContent=s?'🙈':'👁';E.setAttribute('aria-label',s?'إخفاء كلمة المرور':'إظهار كلمة المرور')};
  var fails=+(sessionStorage.getItem('naft.auth.f')||0),lockUntil=+(sessionStorage.getItem('naft.auth.l')||0);
- F.onsubmit=function(ev){ev.preventDefault();X.textContent='';
+ function sub(){X.textContent='';
   if(Date.now()<lockUntil){X.textContent='محاولات كثيرة — انتظر '+Math.ceil((lockUntil-Date.now())/1000)+' ثانية';return}
   var id=U.value.trim().toLowerCase(),pw=P.value;
   if(!id||!pw){X.textContent='اكتب البريد أو اسم المستخدم وكلمة المرور';return}
   if(SETUP){if(pw.length<6){X.textContent='كلمة المرور لازم 6 حروف أو أكثر';return}var rb=new Uint8Array(16);try{crypto.getRandomValues(rb)}catch(e){for(var q=0;q<16;q++)rb[q]=Math.random()*256|0}ACC.salt=hex(rb);B.disabled=true;B.textContent='أجهّز حسابك…';
-   derive(pw,function(hx){ACC={email:id.indexOf('@')>0?id:'',user:U.value.trim(),salt:ACC.salt,n:25000,h:hx};try{localStorage.setItem('naft.acc.dev',JSON.stringify(ACC))}catch(e){}SETUP=false;var rec={u:ACC.user,h:ACC.h.slice(0,16),exp:Date.now()+(RM.checked?DAYS*864e5:12*36e5)};try{(RM.checked?localStorage:sessionStorage).setItem(KEY,JSON.stringify(rec));localStorage.setItem('naft.auth.lastu',U.value.trim())}catch(e){}P.value='';R.classList.remove('gate-on');expose(true);try{window.dispatchEvent(new Event('resize'))}catch(e){}});return}
+   derive(pw,function(hx){ACC={email:id.indexOf('@')>0?id:'',user:U.value.trim(),salt:ACC.salt,n:25000,h:hx};var stOk=false;try{localStorage.setItem('naft.acc.dev',JSON.stringify(ACC));stOk=!!localStorage.getItem('naft.acc.dev')}catch(e){}if(!stOk){B.disabled=false;B.textContent='إنشاء الحساب والدخول';X.textContent='المتصفح مانع الحفظ. طفّي التصفح الخاص، أو افتح الرابط في Safari أو Chrome.';return}SETUP=false;var rec={u:ACC.user,h:ACC.h.slice(0,16),exp:Date.now()+(RM.checked?DAYS*864e5:12*36e5)};try{(RM.checked?localStorage:sessionStorage).setItem(KEY,JSON.stringify(rec));localStorage.setItem('naft.auth.lastu',U.value.trim())}catch(e){}P.value='';R.classList.remove('gate-on');expose(true);try{window.dispatchEvent(new Event('resize'))}catch(e){}});return}
   B.disabled=true;B.textContent='أتحقق…';
   derive(pw,function(hx){
    var okU=id===ACC.email||id===ACC.user.toLowerCase(),okP=same(hx,ACC.h);
@@ -110,6 +110,17 @@ function boot(){
    try{sessionStorage.setItem('naft.auth.f',fails)}catch(e){}
    B.disabled=false;B.textContent='تسجيل الدخول';X.textContent=okU?'كلمة المرور غير صحيحة':'البريد أو اسم المستخدم غير صحيح';
    F.classList.remove('shake');void F.offsetWidth;F.classList.add('shake');P.select()})};
+
+ var BUSY=0;function run(){if(BUSY||B.disabled)return;BUSY=1;setTimeout(function(){BUSY=0},1500);
+  try{sub()}catch(e){B.disabled=false;B.textContent=SETUP?'إنشاء الحساب والدخول':'تسجيل الدخول';X.textContent='صار خطأ: '+String(e&&e.message||e).slice(0,80)}
+  setTimeout(function(){if(B.disabled&&R.classList.contains('gate-on')){B.disabled=false;B.textContent=SETUP?'إنشاء الحساب والدخول':'تسجيل الدخول';X.textContent='طوّل أكثر من اللازم — اضغط مرة ثانية'}},20000)}
+ F.onsubmit=function(ev){ev.preventDefault();run()};
+ B.addEventListener('click',function(ev){ev.preventDefault();run()});
+ B.addEventListener('touchend',function(ev){ev.preventDefault();run()},{passive:false});
+ P.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();run()}});
+ if(!SETUP){try{var sb2=document.querySelector('#gate .sb');if(sb2&&ACC.user)sb2.textContent='سجّل دخولك — الحساب المحفوظ على هالجهاز: '+ACC.user}catch(e){}}
+ var NB=document.createElement('button');NB.type='button';NB.id='gN';NB.textContent=SETUP?'':'نسيت كلمة المرور؟ أنشئ حساب جديد على هالجهاز';NB.style.cssText='display:'+(SETUP?'none':'block')+';margin:12px auto 0;border:0;background:none;color:#67e8f9;font:600 13.5px system-ui,-apple-system,sans-serif;text-decoration:underline;cursor:pointer';
+ F.appendChild(NB);NB.onclick=function(){if(!confirm('بنمسح كلمة المرور القديمة من هالجهاز وتختار جديدة. بياناتك (العقد والملاحظات) ما تنمسح. أكمل؟'))return;try{localStorage.removeItem('naft.acc.dev');localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);sessionStorage.removeItem('naft.auth.f');sessionStorage.removeItem('naft.auth.l')}catch(e){}location.reload()};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 /* لو ظهر أننا داخل Claude بعد التحميل نفتح مباشرة */
