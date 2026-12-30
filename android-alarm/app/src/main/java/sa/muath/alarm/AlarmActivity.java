@@ -24,7 +24,7 @@ public class AlarmActivity extends Activity {
   void cycle(){if(!on)return;
     if(!how.equals("voice")&&tg!=null){try{tg.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD,900);}catch(Exception e){}}
     if(how.equals("tone")){h.postDelayed(this::cycle,1800);return;}
-    String said=text+(speak.isEmpty()?"":". "+speak);said=said.replaceAll("(\\d)(?=\\d{3})","$1 ");
+    String said=text+(speak.isEmpty()?"":". "+speak);said=said.replaceAll("(\\d)(?=\\d{3})","$1 ");said=said.replaceAll("[\\u064B-\\u065F]","").replaceAll("([\\u0621-\\u0626\\u0628-\\u0648\\u064A])(?=[\\s.,،؟!:]|$)","$1\u0652");
     final String fs=said;h.postDelayed(()->{if(on&&tts!=null)tts.speak(fs,TextToSpeech.QUEUE_FLUSH,null,"a");},how.equals("voice")?0:1000);}
   protected void onDestroy(){on=false;h.removeCallbacksAndMessages(null);try{tts.stop();tts.shutdown();}catch(Exception e){}try{tg.release();}catch(Exception e){}try{vib.cancel();}catch(Exception e){}
     try{((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).cancel(7);}catch(Exception e){}super.onDestroy();}

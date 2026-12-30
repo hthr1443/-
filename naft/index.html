@@ -15803,3 +15803,29 @@ window.NaftHub={open:open,close:close,_t:T};
  ms.addEventListener('click',function(e){if(!e.target.closest('.qt-mcard'))return;e.stopImmediatePropagation();ms.classList.remove('on');open()},true)})();
 })();
 </script>
+<script>
+/* منبه معاذ داخل نفط: يحل محل التذكيرات */
+(function(){
+var URL_A='../alarm/';
+var css=document.createElement('style');css.textContent='#naftAlarm{position:fixed;inset:0;z-index:2147483000;background:#0b0d1a;display:none}#naftAlarm.on{display:block}#naftAlarm iframe{border:0;width:100%;height:100%}#naftAlarmX{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:2147483001;width:44px;height:44px;border-radius:50%;border:0;background:rgba(18,21,40,.85);color:#fff;font-size:20px;display:none;cursor:pointer}#naftAlarm.on~#naftAlarmX{display:block}#naftBub{position:fixed;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff5e3a,#ff2d78);color:#fff;display:none;align-items:center;justify-content:center;font-size:22px;z-index:2147482999;box-shadow:0 10px 24px -8px #ff2d78;touch-action:none;transition:left .25s,top .25s;cursor:grab}#naftBub.on{display:flex}#naftBub.drag{transition:none}';
+document.head.appendChild(css);
+var wrap=document.createElement('div');wrap.id='naftAlarm';var fr=null;
+var x=document.createElement('button');x.id='naftAlarmX';x.setAttribute('aria-label','رجوع لنفط');x.textContent='✕';
+var bub=document.createElement('div');bub.id='naftBub';bub.setAttribute('aria-label','افتح المنبه');bub.textContent='⏰';
+document.body.appendChild(wrap);document.body.appendChild(x);document.body.appendChild(bub);
+function open(){if(!fr){fr=document.createElement('iframe');fr.src=URL_A;fr.allow='autoplay; microphone; clipboard-write; screen-wake-lock';wrap.appendChild(fr)}wrap.classList.add('on');bub.classList.remove('on')}
+function close(){wrap.classList.remove('on');bub.classList.add('on');snap()}
+x.onclick=close;
+var bp={};try{bp=JSON.parse(localStorage.getItem('naft.alarmBub')||'{}')}catch(e){}
+function snap(){var W=innerWidth,H=innerHeight,m=12,s=52,X=bp.x==null?W-s-m:bp.x,Y=bp.y==null?H-s-120:bp.y;X=X+s/2<W/2?m:W-s-m;Y=Math.min(Math.max(Y,m),H-s-110);bp={x:X,y:Y};bub.style.left=X+'px';bub.style.top=Y+'px';try{localStorage.setItem('naft.alarmBub',JSON.stringify(bp))}catch(e){}}
+var d=null,mv=false;
+bub.addEventListener('pointerdown',function(e){d={px:e.clientX,py:e.clientY,x:bub.offsetLeft,y:bub.offsetTop};mv=false;bub.setPointerCapture(e.pointerId);bub.classList.add('drag')});
+bub.addEventListener('pointermove',function(e){if(!d)return;var dx=e.clientX-d.px,dy=e.clientY-d.py;if(Math.abs(dx)+Math.abs(dy)>6)mv=true;bub.style.left=(d.x+dx)+'px';bub.style.top=(d.y+dy)+'px'});
+bub.addEventListener('pointerup',function(){if(!d)return;bub.classList.remove('drag');bp={x:bub.offsetLeft,y:bub.offsetTop};d=null;snap();if(!mv)open()});
+addEventListener('resize',function(){if(bub.classList.contains('on'))snap()});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#dock [data-d=reminders],[data-act=nav][data-type=reminders]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();open()},true);
+function relabel(){document.querySelectorAll('#dock [data-d=reminders]').forEach(function(b){if(b.dataset.alarmL)return;b.dataset.alarmL=1;b.innerHTML='<b>⏰</b>المنبه'});
+document.querySelectorAll('[data-act=nav][data-type=reminders] .lbl span').forEach(function(s){if(s.textContent==='التذكيرات')s.textContent='المنبه'})}
+relabel();var rq=0;new MutationObserver(function(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;relabel()})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
