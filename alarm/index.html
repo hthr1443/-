@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المنبه والتذكير</title>
 <meta name="claude:search" content="أداة عربية للمنبه والمؤقت والتذكير. تكتب أو تقول بصوتك مثل: ذكرني الساعة ٥ العصر براجع الكلمات، وتفهمها الصفحة بنفسها وتضبط التذكير. لما يجي الوقت يرن بنغمة أو يقرأ التذكير بصوت أو الاثنين، مع تأجيل وتكرار يومي. تصميم فاتح برتقالي وتركوازي يشبه تطبيق الساعة.">
-<meta name="theme-color" content="#ff6a13">
+<meta name="theme-color" content="#ff5e3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -26,7 +26,8 @@ button{min-height:44px;border:0;border-radius:14px;cursor:pointer;padding:0 16px
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 input,select{min-height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:17px;background:#fff;color:var(--ink);width:100%}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body[data-mode=s] .adv{display:none!important}
 .themes{display:flex;gap:6px;flex:none}
 .themes button{width:44px;padding:0;border:3px solid transparent;border-radius:50%}
 .themes button.on{border-color:var(--ink)}
@@ -39,10 +40,58 @@ h2{font-size:24px;margin:0 0 12px}
 .lbl{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="v2">
+body{--bg:#f5f6fb;--bg2:#ffe9df;--bg3:#dff7f3;--ink:#121528;--sub:#5d6280;--main:#ff5e3a;--main2:#ff2d78;--teal:#0fb5a4;--card:rgba(255,255,255,.82);--line:rgba(18,21,40,.08);--soft:rgba(15,181,164,.12);--field:#fff;--shadow:0 18px 40px -22px rgba(30,20,60,.35)}
+body[data-t=b]{color-scheme:dark;--bg:#0b0d1a;--bg2:#2a1240;--bg3:#062b2c;--ink:#f2f3ff;--sub:#a3a8c8;--main:#ff6b4a;--main2:#ff3d8b;--teal:#2ee6cf;--card:rgba(24,27,48,.78);--line:rgba(255,255,255,.08);--soft:rgba(46,230,207,.14);--field:#15182c;--shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+body{background:radial-gradient(1100px 600px at 100% -10%,var(--bg2),transparent 60%),radial-gradient(900px 600px at -10% 30%,var(--bg3),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);transition:background-color .35s,color .35s}
+.wrap{padding-top:22px}
+h1{font-size:clamp(30px,7vw,44px);font-weight:700;background:linear-gradient(90deg,var(--main),var(--main2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:22px}
+.card,.item,.next{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.card{border-radius:28px}
+input,select{background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--soft);outline:none}
+button{border-radius:16px;transition:transform .15s,filter .2s,background .2s}
+button:active{transform:scale(.96)}
+.seg{background:var(--soft);border-radius:16px}
+.seg button{border-radius:12px;color:var(--teal);font-weight:700}
+.seg button.on{background:linear-gradient(135deg,var(--teal),color-mix(in srgb,var(--teal) 60%,var(--main)));color:#fff;box-shadow:0 6px 16px -8px var(--teal)}
+.say{background:linear-gradient(135deg,var(--teal),color-mix(in srgb,var(--teal) 55%,#3b82f6))!important;border:0!important;color:#fff}
+.say input{background:rgba(255,255,255,.95);color:#121528;border:0}
+.clock{background:linear-gradient(135deg,var(--main),var(--main2))!important;border-radius:32px;box-shadow:0 24px 50px -24px var(--main2)!important;position:relative;overflow:hidden}
+.clock::after{content:"";position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.clock .face{text-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pre button{background:rgba(255,255,255,.92);color:var(--main2);border-radius:999px}
+.pre button.on{background:#121528;color:#fff}
+.ctl button{border-radius:999px}
+.next{border-radius:999px;padding:10px 18px}
+.next span{background:linear-gradient(90deg,var(--main),var(--main2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.item{border-radius:22px}
+.dot{background:linear-gradient(135deg,var(--teal),var(--main))}
+.item button{background:rgba(255,80,80,.12);color:#e5484d}
+.item .tg{background:var(--soft);color:var(--teal)}
+.grid7 button{border-radius:14px}
+.grid7 button:hover{background:var(--soft)}
+.grid7 button.today{background:var(--soft);color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.grid7 button.sel{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;box-shadow:0 8px 18px -10px var(--main2)}
+.cal .head button,#todayBtn,.quick button,.days button,#snooze{background:var(--soft);color:var(--teal)}
+#addR,.dadd button{background:linear-gradient(135deg,var(--teal),color-mix(in srgb,var(--teal) 55%,#3b82f6));color:#fff}
+#test,#stop{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff}
+.ring{background:rgba(8,10,25,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.box{background:var(--card);border:1px solid var(--line);border-top:0;color:var(--ink);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.box::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--main),var(--main2))}
+.box p,.lbl,.sub,.empty{color:var(--sub)}
+.tabs button{border-radius:999px}
+#th-a,#th-b{background:transparent;width:auto;min-width:64px;padding:0 14px;border:0;border-radius:12px}
+#th-a.on,#th-b.on{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;box-shadow:0 6px 16px -8px var(--main2)}
+#doSay{background:#121528;color:#fff}
+.ex button{background:rgba(255,255,255,.22)}
+body[data-mode=s] .ex button:nth-child(n+5){display:none}
+</style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><h1>المنبه والتذكير</h1><div class="themes" aria-label="الثيم"><button id="th-a" aria-label="ثيم الغروب"></button><button id="th-b" aria-label="ثيم البحر"></button></div></div>
+<div class="top"><h1>المنبه والتذكير</h1><div class="seg" id="appMode" style="margin:0;flex:none"><button data-m="s">بسيط</button><button data-m="a">متقدم</button></div><div class="seg" style="margin:0;flex:none" aria-label="الثيم"><button id="th-a">فاتح</button><button id="th-b">غامق</button></div></div>
 <p class="sub">قل أو اكتب وش تبغى، والتطبيق يفهمه بنفسه. خلّه مفتوح عشان يرن في وقته.</p>
 
 <style>
@@ -75,6 +124,7 @@ h2{font-size:24px;margin:0 0 12px}
 
 
 <style>
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}.seg button{flex:1;background:transparent;color:var(--teal);min-height:40px}.seg button.on{background:var(--teal);color:#fff}
 .cal .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .cal .head button{background:var(--soft);color:var(--teal);width:44px;padding:0;font-size:20px}
 .cal .head div{text-align:center}
@@ -99,6 +149,7 @@ h2{font-size:24px;margin:0 0 12px}
 @media(max-width:520px){.dadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dadd button{grid-column:1/-1}}
 </style>
 <section class="card cal" aria-label="التقويم">
+<div class="seg" id="calMode"><button data-c="g">ميلادي</button><button data-c="h">هجري</button><button data-c="b">الاثنين</button></div>
 <div class="head"><button id="calPrev" aria-label="الشهر السابق">›</button><div><b id="calM"></b><small id="calH"></small></div><button id="calNext" aria-label="الشهر الجاي">‹</button></div>
 <div class="wd"><span>أحد</span><span>اثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span></div>
 <div class="grid7" id="calG"></div>
@@ -128,7 +179,7 @@ h2{font-size:24px;margin:0 0 12px}
 <div class="face" id="face">25:00</div>
 <div class="bar"><i id="prog"></i></div>
 <div class="row pre" id="pre"></div>
-<div class="custom">
+<div class="custom adv">
 <input id="tMin" type="number" inputmode="numeric" min="1" max="600" placeholder="دقائق">
 <input id="tName" type="text" placeholder="اسم المؤقت">
 <button id="setT">ضبط</button>
@@ -145,7 +196,7 @@ h2{font-size:24px;margin:0 0 12px}
 #addR{background:var(--teal);color:#fff;width:100%;font-size:18px}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="card">
+<section class="card adv">
 <h2>تذكير بالتفصيل</h2>
 <div class="grid">
 <div class="full"><label class="lbl" for="rText">اسم المنبه (يتكرر بصوت لين توقفه)</label><input id="rText" type="text" placeholder="مثلاً: لازم تصحى بدري"></div>
@@ -180,7 +231,7 @@ h2{font-size:24px;margin:0 0 12px}
 </style>
 <section style="margin-top:22px">
 <h2>تذكيراتي</h2>
-<div class="tabs" id="tabs"><button data-f="up" class="on">الجاية</button><button data-f="done">اللي خلصت</button><button data-f="all">الكل</button></div>
+<div class="tabs adv" id="tabs"><button data-f="up" class="on">الجاية</button><button data-f="done">اللي خلصت</button><button data-f="all">الكل</button></div>
 <div id="list"></div>
 </section>
 
@@ -190,7 +241,7 @@ h2{font-size:24px;margin:0 0 12px}
 #test{background:var(--main);color:#fff;width:100%;margin-top:12px}
 @media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="card">
+<section class="card adv">
 <h2>الإعدادات</h2>
 <div class="opts">
 <div><label class="lbl" for="oHow">التنبيه الافتراضي</label><select id="oHow"><option value="both">نغمة وكلام</option><option value="tone">نغمة بس</option><option value="voice">كلام بس</option></select></div>
@@ -241,6 +292,9 @@ optIds.forEach(i=>$(i).addEventListener('change',()=>{const o={};optIds.forEach(
 $('rHow').value=$('oHow').value;
 const setTh=t=>{document.body.dataset.t=t;$('th-a').classList.toggle('on',t==='a');$('th-b').classList.toggle('on',t==='b');try{localStorage.setItem('muath-reminders-theme',t)}catch(e){}};
 let th='a';try{th=localStorage.getItem('muath-reminders-theme')||'a'}catch(e){}setTh(th);
+const setMode=m=>{document.body.dataset.mode=m;document.querySelectorAll('#appMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));try{localStorage.setItem('muath-mode',m)}catch(e){}try{draw()}catch(e){}};
+let md='s';try{md=localStorage.getItem('muath-mode')||'s'}catch(e){}
+$('appMode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
 $('th-a').onclick=()=>setTh('a');$('th-b').onclick=()=>setTh('b');
 
 /* sound */
@@ -309,7 +363,7 @@ $('rRep').addEventListener('change',()=>{$('dayBox').hidden=$('rRep').value!=='p
 const fmt=t=>{const d=new Date(t),td=new Date(),tm=new Date(Date.now()+864e5);let h=d.getHours();const ap=h<12?'ص':'م';h=h%12||12;const day=d.toDateString()===td.toDateString()?'اليوم':d.toDateString()===tm.toDateString()?'بكرة':d.getDate()+'/'+(d.getMonth()+1);return day+' الساعة '+h+':'+pad(d.getMinutes())+' '+ap};
 let filter='up';
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};
-const draw=()=>{try{drawCal()}catch(e){}items.sort((a,b)=>a.done-b.done||a.at-b.at);const show=items.filter(x=>filter==='all'||(filter==='up'?!x.done:x.done));
+const draw=()=>{try{drawCal()}catch(e){}items.sort((a,b)=>a.done-b.done||a.at-b.at);const f2=document.body.dataset.mode==='s'?'up':filter;const show=items.filter(x=>f2==='all'||(f2==='up'?!x.done:x.done));
 $('list').innerHTML=show.length?show.map(x=>`<div class="item${x.done?' done':''}${x.on===false?' off':''}"><span class="dot"></span><div class="txt"><b>${esc(x.text)}</b>${x.note?`<small>${esc(x.note)}</small><br>`:''}${x.speak?`<small>🔊 ${esc(x.speak)}</small><br>`:''}<small>${fmt(x.at)}${x.rep?' · '+repLabel(x):''}${!x.done&&x.on!==false?' · باقي '+left2(x.at):''}</small></div><div class="btns">${x.done?'':`<button class="tg${x.on===false?' off':''}" data-tg="${x.id}">${x.on===false?'مطفي':'شغّال'}</button>`}<button class="tg" data-try="${x.id}">جرّب</button><button data-del="${x.id}" aria-label="حذف">حذف</button></div></div>`).join(''):'<div class="empty">ما فيه شي هنا.</div>'};
 $('list').onclick=e=>{unlock();const b=e.target.closest('[data-del]');if(b){items=items.filter(x=>String(x.id)!==b.dataset.del);save();draw();return}const g=e.target.closest('[data-tg]');if(g){const it=items.find(x=>String(x.id)===g.dataset.tg);if(it){it.on=it.on===false;save();draw()}return}const t=e.target.closest('[data-try]');if(t){const it=items.find(x=>String(x.id)===t.dataset.try);if(it)ring(it.text,it.note,'test',it.how,it.speak)}};
 
@@ -319,19 +373,28 @@ let calY,calMo,selD=new Date();selD.setHours(0,0,0,0);{const t=new Date();calY=t
 const hijri=(d,o)=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(d)}catch(e){return ''}};
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const occ=(from,to)=>{const out=[];for(const x of items){if(x.done||x.on===false)continue;let t=x.at,n=0;while(t&&t<to&&n<400){if(t>=from)out.push({x,t});if(!x.rep)break;t=nextAt(x,t);n++}}return out.sort((a,b)=>a.t-b.t)};
-const drawCal=()=>{const first=new Date(calY,calMo,1),start=new Date(first);start.setDate(1-first.getDay());
-$('calM').textContent=MN[calMo]+' '+calY;$('calH').textContent=hijri(new Date(calY,calMo,15),{month:'long',year:'numeric'});
-const end=new Date(start);end.setDate(end.getDate()+42);const ev=occ(start.getTime(),end.getTime());const td=new Date();td.setHours(0,0,0,0);let h='';
-for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=d.getTime(),c=ev.filter(e=>e.t>=k&&e.t<k+864e5).length;
-h+=`<button data-k="${k}" class="${d.getMonth()!==calMo?'out ':''}${k===td.getTime()?'today ':''}${k===selD.getTime()?'sel':''}">${d.getDate()}<small>${hijri(d,{day:'numeric'})}</small><i>${'<b></b>'.repeat(Math.min(c,3))}</i></button>`}
-$('calG').innerHTML=h;
+let cv='g';try{cv=localStorage.getItem('muath-cal')||'g'}catch(e){}
+const hd=d=>{try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);const g=t=>parseInt(p.find(x=>x.type===t).value);return {d:g('day'),m:g('month'),y:g('year')}}catch(e){return {d:0,m:0,y:0}}};
+let hRef=new Date();
+const monthRange=()=>{if(cv==='h'){const f=new Date(hRef);f.setHours(0,0,0,0);let n=0;while(hd(f).d!==1&&n++<31)f.setDate(f.getDate()-1);const e=new Date(f);e.setDate(e.getDate()+26);n=0;while(hd(e).d!==1&&n++<6)e.setDate(e.getDate()+1);return {first:f,next:e}}return {first:new Date(calY,calMo,1),next:new Date(calY,calMo+1,1)}};
+const drawCal=()=>{const {first,next}=monthRange(),start=new Date(first);start.setDate(1-first.getDay());
+document.querySelectorAll('#calMode button').forEach(b=>b.classList.toggle('on',b.dataset.c===cv));
+const g=MN[first.getMonth()]+' '+first.getFullYear(),h=hijri(first,{month:'long',year:'numeric'}),last=new Date(next-1);
+if(cv==='h'){$('calM').textContent=h;$('calH').textContent=MN[first.getMonth()]+(first.getMonth()!==last.getMonth()?' – '+MN[last.getMonth()]:'')+' '+last.getFullYear()}
+else{$('calM').textContent=g;$('calH').textContent=cv==='b'?hijri(new Date(calY,calMo,15),{month:'long',year:'numeric'}):''}
+const end=new Date(start);end.setDate(end.getDate()+42);const ev=occ(start.getTime(),end.getTime());const td=new Date();td.setHours(0,0,0,0);let out='';
+for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=d.getTime(),c=ev.filter(e=>e.t>=k&&e.t<k+864e5).length,inM=d>=first&&d<next;
+const big=cv==='h'?hd(d).d:d.getDate(),small=cv==='b'?hijri(d,{day:'numeric'}):'';
+out+=`<button data-k="${k}" class="${inM?'':'out '}${k===td.getTime()?'today ':''}${k===selD.getTime()?'sel':''}">${big}<small>${small}</small><i>${'<b></b>'.repeat(Math.min(c,3))}</i></button>`}
+$('calG').innerHTML=out;
 const dl=occ(selD.getTime(),selD.getTime()+864e5);
-$('dayT').textContent=DN[selD.getDay()]+' '+selD.getDate()+' '+MN[selD.getMonth()]+' · '+hijri(selD,{day:'numeric',month:'long'});
+$('dayT').textContent=DN[selD.getDay()]+' · '+(cv==='h'?hijri(selD,{day:'numeric',month:'long',year:'numeric'}):cv==='g'?selD.getDate()+' '+MN[selD.getMonth()]:selD.getDate()+' '+MN[selD.getMonth()]+' · '+hijri(selD,{day:'numeric',month:'long'}));
 $('dayL').innerHTML=dl.length?dl.map(e=>{const d=new Date(e.t);let hh=d.getHours();const ap=hh<12?'ص':'م';hh=hh%12||12;return `<div class="ev"><b>${esc(e.x.text)}</b><span>${hh}:${pad(d.getMinutes())} ${ap}</span></div>`}).join(''):'<div class="empty" style="padding:6px">ما فيه منبهات هذا اليوم.</div>'};
-$('calG').onclick=e=>{const b=e.target.closest('button');if(!b)return;selD=new Date(+b.dataset.k);if(selD.getMonth()!==calMo){calY=selD.getFullYear();calMo=selD.getMonth()}$('rDate').value=dstr(selD);drawCal()};
-$('calPrev').onclick=()=>{calMo--;if(calMo<0){calMo=11;calY--}drawCal()};
-$('calNext').onclick=()=>{calMo++;if(calMo>11){calMo=0;calY++}drawCal()};
-$('todayBtn').onclick=()=>{const t=new Date();t.setHours(0,0,0,0);selD=t;calY=t.getFullYear();calMo=t.getMonth();drawCal()};
+$('calMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;cv=b.dataset.c;hRef=new Date(selD);calY=selD.getFullYear();calMo=selD.getMonth();try{localStorage.setItem('muath-cal',cv)}catch(e){}drawCal()};
+$('calG').onclick=e=>{const b=e.target.closest('button');if(!b)return;selD=new Date(+b.dataset.k);if(b.classList.contains('out')){calY=selD.getFullYear();calMo=selD.getMonth();hRef=new Date(selD)}$('rDate').value=dstr(selD);drawCal()};
+$('calPrev').onclick=()=>{if(cv==='h'){const {first}=monthRange();hRef=new Date(first);hRef.setDate(hRef.getDate()-3)}else{calMo--;if(calMo<0){calMo=11;calY--}}drawCal()};
+$('calNext').onclick=()=>{if(cv==='h'){const {next}=monthRange();hRef=new Date(next);hRef.setDate(hRef.getDate()+3)}else{calMo++;if(calMo>11){calMo=0;calY++}}drawCal()};
+$('todayBtn').onclick=()=>{const t=new Date();t.setHours(0,0,0,0);selD=t;calY=t.getFullYear();calMo=t.getMonth();hRef=new Date(t);drawCal()};
 $('dAdd').onclick=()=>{unlock();ask();const tx=$('dText').value.trim();if(!tx){$('dText').focus();return}const [h,mi]=($('dTime').value||'09:00').split(':').map(Number);const d=new Date(selD);d.setHours(h,mi,0,0);if(d.getTime()<=Date.now()){heard('هذا الوقت فات، اختر وقت جاي.');return}add(tx,d.getTime(),'','',$('oHow').value,'');$('dText').value='';drawCal()};
 
 /* Arabic parser */
@@ -393,7 +456,7 @@ const up=items.filter(x=>!x.done&&x.on!==false).sort((a,b)=>a.at-b.at)[0];const 
 if(t%30000<500)draw()},500);
 document.addEventListener('pointerdown',unlock,{once:true});
 try{speechSynthesis.getVoices()}catch(e){}
-showT();draw();
+showT();setMode(md);
 let wl=null;const wake=async()=>{try{if($('oWake').value==='1'&&navigator.wakeLock&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}};
 document.addEventListener('visibilitychange',wake);document.addEventListener('pointerdown',wake);$('oWake').addEventListener('change',()=>{if($('oWake').value==='0'&&wl){wl.release();wl=null}else wake()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
