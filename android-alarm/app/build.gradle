@@ -2,17 +2,49 @@ plugins { id 'com.android.application' }
 android {
   namespace 'sa.muath.alarm'
   compileSdk 34
-  defaultConfig { minSdk 24; targetSdk 34; versionCode 3; versionName "1.2" }
+  defaultConfig {
+    minSdk 24
+    targetSdk 34
+    versionCode 3
+    versionName '1.2'
+  }
   buildFeatures { buildConfig true }
   def ksf = System.getenv('KS_FILE'); def ksp = System.getenv('KS_PW')
-  signingConfigs { muath { if (ksf) { storeFile file(ksf); storePassword ksp; keyAlias 'muath'; keyPassword ksp } else { storeFile file(System.getProperty('user.home') + '/.android/debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } } }
-  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.muath } debug { signingConfig signingConfigs.muath } }
+  signingConfigs {
+    muath {
+      storeFile file(ksf ?: (System.getProperty('user.home') + '/.android/debug.keystore'))
+      storePassword(ksf ? ksp : 'android')
+      keyAlias(ksf ? 'muath' : 'androiddebugkey')
+      keyPassword(ksf ? ksp : 'android')
+    }
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+      signingConfig signingConfigs.muath
+    }
+  }
   flavorDimensions 'app'
   productFlavors {
-    alarm { dimension 'app'; applicationId 'sa.muath.alarm'; resValue 'string','app_name','المنبه'; buildConfigField 'String','START','"alarm/index.html"'; buildConfigField 'String','BUB','"⏰"' }
-    naft { dimension 'app'; applicationId 'sa.muath.naft'; resValue 'string','app_name','نفط'; buildConfigField 'String','START','"naft/index.html"'; buildConfigField 'String','BUB','"💧"' }
+    alarm {
+      dimension 'app'
+      applicationId 'sa.muath.alarm'
+      resValue 'string', 'app_name', 'المنبه'
+      buildConfigField 'String', 'START', '"alarm/index.html"'
+      buildConfigField 'String', 'BUB', '"⏰"'
+    }
+    naft {
+      dimension 'app'
+      applicationId 'sa.muath.naft'
+      resValue 'string', 'app_name', 'نفط'
+      buildConfigField 'String', 'START', '"naft/index.html"'
+      buildConfigField 'String', 'BUB', '"💧"'
+    }
   }
-  lint { checkReleaseBuilds false; abortOnError false }
+  lint {
+    checkReleaseBuilds false
+    abortOnError false
+  }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
