@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var B='20261119101342';function ck(){try{fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!/^\d{14}$/.test(t)||t<=B||document.getElementById('naftUpd'))return;var d=document.createElement('button');d.id='naftUpd';d.type='button';d.textContent='🔄 فيه تحديث جديد — اضغط هنا';d.setAttribute('style','position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:2147483646;border:0;border-radius:999px;padding:10px 18px;background:#ecd59a;color:#1b1407;font:700 14px system-ui;box-shadow:0 8px 26px rgba(0,0,0,.45);direction:rtl');d.onclick=function(){location.replace(location.pathname+'?v='+t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}setTimeout(ck,4000);setInterval(ck,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script><script>/* v93: قارئ صوت موحّد لباقي نفط (قارئ الكتب، المكتبة، الملاحظات): يقسّم النص، يراقب التعليق ويكمّل، ويوقف مع أي إلغاء */(function(){try{var SS=window.speechSynthesis;if(!SS)return;var keep=[],tok=0,act=0,oc=SS.cancel.bind(SS);try{SS.cancel=function(){tok++;return oc()}}catch(e){}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var B='20261230231453';function ck(){try{fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!/^\d{14}$/.test(t)||t<=B||document.getElementById('naftUpd'))return;var d=document.createElement('button');d.id='naftUpd';d.type='button';d.textContent='🔄 فيه تحديث جديد — اضغط هنا';d.setAttribute('style','position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:2147483646;border:0;border-radius:999px;padding:10px 18px;background:#ecd59a;color:#1b1407;font:700 14px system-ui;box-shadow:0 8px 26px rgba(0,0,0,.45);direction:rtl');d.onclick=function(){location.replace(location.pathname+'?v='+t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}setTimeout(ck,4000);setInterval(ck,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script><script>/* v93: قارئ صوت موحّد لباقي نفط (قارئ الكتب، المكتبة، الملاحظات): يقسّم النص، يراقب التعليق ويكمّل، ويوقف مع أي إلغاء */(function(){try{var SS=window.speechSynthesis;if(!SS)return;var keep=[],tok=0,act=0,oc=SS.cancel.bind(SS);try{SS.cancel=function(){tok++;return oc()}}catch(e){}
 var touch=(navigator.maxTouchPoints||0)>1,ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(touch&&/Mac/.test(navigator.platform||''));
 function duck(on){try{if(touch&&window.__naftDuck)window.__naftDuck(on)}catch(e){}}
 function voice(lang){try{var p=lang.slice(0,2).toLowerCase(),best=null,bs=-9;SS.getVoices().forEach(function(v){var l=(v.lang||'').toLowerCase().replace('_','-');if(l.indexOf(p)!==0)return;var n=(v.name||'')+' '+(v.voiceURI||'');var sc=(/natural|neural|premium|enhanced|siri/i.test(n)?4:0)+(/online|google/i.test(n)?2:0)+(l===lang.toLowerCase()?1:0)-(/compact|eloquence|novelty/i.test(n)?3:0);if(sc>bs){bs=sc;best=v}});return best}catch(e){return null}}
@@ -15252,6 +15252,98 @@ html.qc-open #natBtn{display:none!important}
 #ncO table.qc-tb tr.best td{color:var(--good);font-weight:800}
 #ncO table.qc-tb tr.cur td{background:var(--sf2)}
 #ncO .qc-acts .qc-btn{padding:7px 11px;font-size:13.5px;flex:0 1 auto}
+
+/* 🔬 الحاسبة العلمية الكبيرة */
+#ncO .ps [hidden]{display:none!important}
+#ncO .ps-modes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#ncO .ps-modes .qc-chip{flex:none;padding:7px 13px}
+#ncO .ps-body{background:linear-gradient(#fffdf7,#efe4cb);border:1px solid var(--line);border-radius:26px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 10px 26px #142a3d1f,inset 0 1px 0 #fff}
+#ncO .ps-lcd{background:#e3ebdc;border:1px solid #c3cfb8;border-radius:16px;padding:7px 12px 9px;color:#14281f;box-shadow:inset 0 2px 7px #142a1f26;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#ncO .ps-st0{display:flex;gap:9px;font-size:11px;font-weight:700;color:#4d6355;min-height:16px;direction:ltr}
+#ncO .ps-ex{min-height:54px;font-size:23px;display:flex;align-items:center;white-space:nowrap;overflow-x:auto;scrollbar-width:none;padding:5px 2px}
+#ncO .ps-ex>*{flex:none}
+#ncO .ps-ex .o{padding:0 3px}
+#ncO .ps-ex .dimx{color:#4d6355;font-size:17px;white-space:pre}
+#ncO .ps-rs{min-height:58px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end}
+#ncO .ps-rs>div{font-size:32px;font-weight:700;line-height:1.2;max-width:100%;overflow-x:auto;white-space:nowrap}
+#ncO .ps-rs>div.live{font-size:20px;font-weight:500;color:#6f8476}
+#ncO .ps-rs em{font:600 18px "Noto Naskh Arabic",serif;color:#97321f;white-space:normal}
+#ncO .ps-rs small{font-size:13.5px;color:#4d6355;font-family:system-ui,"Noto Naskh Arabic",serif}
+#ncO .ps-r{display:inline-flex;align-items:center}
+#ncO .ps-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.2;margin:0 3px}
+#ncO .ps-f>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px;justify-content:center;min-width:100%;text-align:center}
+#ncO .ps-f>span:last-child{padding:1px 3px 0}
+#ncO .ps sup,#ncO .ps sub{font-size:.68em;line-height:1;display:inline-flex;align-items:center}
+#ncO .ps sup{align-self:flex-start;vertical-align:super}#ncO .ps sub{align-self:flex-end;vertical-align:sub}
+#ncO .ps-q{display:inline-flex;align-items:center}
+#ncO .ps-q>b{font-weight:400;font-size:1.15em;margin-right:-1px}
+#ncO .ps-q>.ps-r{border-top:1.5px solid currentColor;padding:1px 3px 0}
+#ncO .ps-a{border:solid currentColor;border-width:0 1.5px;padding:0 4px;margin:0 2px}
+#ncO .ps-lim{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px}
+#ncO .ps-lim>b{font-weight:400;font-size:1.15em}
+#ncO .ps-lim small{font-size:.6em;display:inline-flex;align-items:center;min-height:14px}
+#ncO .ps-box{display:inline-block;width:.62em;height:.85em;border:1.5px dashed #4d6355;border-radius:3px;margin:1px 2px}
+#ncO .ps-cur{display:inline-block;width:2px;height:1.15em;background:#a8641a;margin:0 -1px;animation:psb 1.1s steps(1) infinite}
+@keyframes psb{50%{opacity:0}}
+#ncO .ps-top{display:grid;grid-template-columns:1fr 1fr 1.7fr 1fr;gap:8px;align-items:center}
+#ncO .ps-pad{display:grid;grid-template-columns:1fr 1fr 1fr;height:62px;background:var(--sf2);border:1px solid var(--line);border-radius:31px;overflow:hidden}
+#ncO .ps-pad span{display:grid}
+#ncO .ps-pad button{border:0;background:none;font-size:15px;color:var(--ink);padding:0}
+#ncO .ps-pad button:active{background:var(--gold)}
+#ncO .ps-f6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 6px}
+#ncO .ps-n5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 7px}
+#ncO .ps-kw{display:flex;flex-direction:column;min-width:0}
+#ncO .ps-l{display:flex;justify-content:space-between;height:15px;font:700 11px/15px system-ui,sans-serif;padding:0 3px;white-space:nowrap}
+#ncO .ps-l i{font-style:normal;color:#8f6713}
+#ncO .ps-l b{color:#1f7350;margin-left:auto}
+#ncO .ps-n5 .ps-kw:nth-child(-n+5) .ps-l{height:4px}
+#ncO .ps-k{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;background:#fff;font:600 23px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);box-shadow:0 2px 0 #d9c99f;padding:0;touch-action:manipulation;transition:transform .06s}
+#ncO .ps-k:active{transform:translateY(2px);box-shadow:none}
+#ncO .ps-k.fnk{height:38px;font-size:15px;border-radius:11px;background:#2c4a63;border-color:#2c4a63;color:#fff;box-shadow:0 2px 0 #142a3d}
+#ncO .ps-top .fnk{font-size:11.5px;font-weight:500}
+#ncO .ps-k.ar{font:700 14px "Noto Naskh Arabic",serif}
+#ncO .ps-k.sm{font-size:16px}
+#ncO .ps-k .ps-f{font-size:10px;line-height:1.05}
+#ncO .ps-k.dl{background:#c4553f;border-color:#c4553f;color:#fff;font-size:17px;box-shadow:0 2px 0 #8d3526}
+#ncO .ps-k.eq{background:var(--gold);border-color:var(--gold);box-shadow:0 2px 0 var(--gold2);font-size:28px}
+#ncO .ps-k.sh,#ncO .ps-k.al{height:38px;font-size:13px;border-radius:11px}
+#ncO .ps-k.sh{background:#f3d58a;border-color:#dcb95f}
+#ncO .ps-k.al{background:#bfe3d0;border-color:#92c7ac;box-shadow:0 2px 0 #7fb398}
+#ncO .ps-k[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+#ncO .ps.s-sh .ps-l i:not(:empty){background:#f3d58a;border-radius:5px;padding:0 3px}
+#ncO .ps.s-al .ps-l b:not(:empty){background:#bfe3d0;border-radius:5px;padding:0 4px}
+#ncO .ps-pan{display:flex;flex-direction:column;gap:9px}
+#ncO .ps-pan:empty,#ncO .ps-out:empty,#ncO .ps-acts:empty,#ncO .ps-m:empty{display:none}
+#ncO input.ps-c{width:100%;min-width:0;height:42px!important;border:1px solid var(--line)!important;border-radius:11px!important;padding:0 6px!important;font-size:16px!important;text-align:center!important;direction:ltr!important;background:#fff!important;color:var(--ink)!important;margin:0!important}
+#ncO input.ps-c:focus{border-color:var(--gold2)!important;box-shadow:0 0 0 3px #c9a24f55}
+#ncO input.ps-c.bad{border-color:var(--bad)!important}
+#ncO .ps-eq{display:flex;align-items:center;gap:4px;direction:ltr}
+#ncO .ps-eq input{flex:1}
+#ncO .ps-eq i{font:600 15px system-ui;flex:none;white-space:nowrap}
+#ncO .ps-in{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);min-width:0}
+#ncO .ps-in bdi{direction:ltr;text-align:right}
+#ncO .ps-ba{display:grid;grid-template-columns:72px 38px minmax(0,1fr);align-items:center}
+#ncO .ps-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ncO .ps-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ncO .ps-st{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:5px 7px;align-items:center;text-align:center;direction:ltr}
+#ncO .ps-st i{font:12px system-ui;color:var(--mute)}
+#ncO .ps-mx{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;direction:ltr}
+#ncO .ps-mx b{grid-column:1/-1;text-align:center}
+#ncO .ps-mo{display:grid;grid-template-columns:repeat(var(--n),auto);justify-content:center;gap:9px 26px;direction:ltr;font-size:20px;font-weight:700;border:solid var(--ink);border-width:0 2px;border-radius:12px;padding:10px 18px;width:fit-content;margin:auto;text-align:center;align-items:center}
+#ncO .ps-kv{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#ncO .ps-kv>div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fffdf7;padding:7px 12px;font-size:15px}
+#ncO .ps-kv span{color:var(--mute);unicode-bidi:plaintext}
+#ncO .ps-kv b{font-size:17px}
+#ncO .ps-kv small{font-weight:500;color:var(--mute);font-size:13px}
+#ncO .ps-tw{max-height:300px;overflow:auto;border-radius:14px;border:1px solid var(--line);background:#fffdf7}
+#ncO .ps-tw th,#ncO .ps-tw td{text-align:center!important}
+#ncO .ps-menu{display:flex;flex-direction:column;gap:8px}
+#ncO .ps-menu h3{margin:6px 0 0}
+#ncO .ps-menu .qc-btn{text-align:right}
+#ncO .ps-help summary{cursor:pointer;font-weight:700}
+#ncO .ps-help ul{margin:10px 0 0;padding:0 18px 0 0;font-size:15px;line-height:1.9}
+@media(prefers-reduced-motion:reduce){#ncO .ps-cur{animation:none}#ncO .ps-k{transition:none}}
+@media(max-width:600px){#ncO .ps{gap:8px}#ncO .ps-modes .qc-chip{padding:4px 12px}#ncO .ps-body{padding:9px;gap:7px;border-radius:22px}#ncO .ps-lcd{padding:5px 11px 6px}#ncO .ps-ex{min-height:46px;padding:2px}#ncO .ps-rs{min-height:50px}#ncO .ps-rs>div{font-size:28px}#ncO .ps-pad{height:46px}#ncO .ps-f6{gap:2px 6px}#ncO .ps-n5{gap:2px 7px}#ncO .ps-l{height:14px;line-height:14px}#ncO .ps-k{height:43px}#ncO .ps-k.fnk,#ncO .ps-k.sh,#ncO .ps-k.al{height:36px}}
 </style>
 <script id="naft-calc-js">
 (()=>{'use strict';
@@ -15354,8 +15446,296 @@ function insertInto(text){if(!canInsert())return;const el=target;close();
  if(typeof el.setRangeText==='function')el.setRangeText(text,st,en,'end');else el.value=el.value.slice(0,st)+text+el.value.slice(en);
  el.dispatchEvent(new Event('input',{bubbles:true}));try{el.focus()}catch(e){}}
 
+
+/* ===== 🔬 الحاسبة العلمية الكبيرة ===== */
+const PRO=(()=>{
+const K2='naft.sci.v1',VN=['A','B','C','D','E','F','X','Y','M'];
+const BAD=m=>({m}),SYN='خطأ في الكتابة',MTH='خطأ رياضي';
+let P=null,el=null,shift=false,alpha=false,hyp=false,wait='',cellK='',hi=-1,ask=null,menu=false;
+const now=()=>{const x=J(K2,{})||{};P={mode:x.mode||'calc',R:A(x.R),path:[],i:0,ang:x.ang||'deg',f:x.f||['norm',9],V:Object.assign({A:0,B:0,C:0,D:0,E:0,F:0,X:0,Y:0,M:0},x.V||{}),ans:+x.ans||0,hist:A(x.hist).slice(0,40),c:x.c||{},o:Object.assign({eq:'l2',st:'1',ds:'norm',mx:2,n:5},x.o||{}),res:null,view:'auto',eng:0};P.i=P.R.length};
+const put=()=>{try{localStorage.setItem(K2,JSON.stringify({mode:P.mode,R:P.R,ang:P.ang,f:P.f,V:P.V,ans:P.ans,hist:P.hist,c:P.c,o:P.o}))}catch(e){}};
+
+/* --- محرر المعادلة: سطر من رموز، وبعض الرموز فيها خانات (كسر، جذر، أس…) --- */
+const rowAt=p=>p.reduce((r,[i,k])=>r[i].a[k],P.R),row=()=>rowAt(P.path);
+function spots(r,path,out){for(let i=0;i<=r.length;i++){out.push({path,i});if(i<r.length&&r[i].a)r[i].a.forEach((s,k)=>spots(s,path.concat([[i,k]]),out))}return out}
+const same=(a,b)=>a.i===b.i&&JSON.stringify(a.path)===JSON.stringify(b.path);
+function step(d){const L=spots(P.R,[],[]),n=L.findIndex(x=>same(x,P))+d,t=L[(n+L.length)%L.length];P.path=t.path;P.i=t.i}
+function vert(d){for(let q=P.path.length-1;q>=0;q--){const [i,k]=P.path[q],par=rowAt(P.path.slice(0,q)),n=par[i];const order={frac:[0,1],int:[2,1],sum:[2,1],prod:[2,1]}[n.t];
+  if(order){const at=order.indexOf(k),to=order[at+d];if(at>=0&&to!=null){P.path=P.path.slice(0,q).concat([[i,to]]);P.i=Math.min(P.i,row().length);return true}}}return false}
+const isD=n=>typeof n==='string'&&/^[0-9.]$/.test(n);
+const ARITY={frac:2,pow:1,sqrt:1,root:2,logb:2,abs:1,int:3,diff:2,sum:3,prod:3,e10:1};
+function ins(n){row().splice(P.i,0,n);P.i++}
+function struct(t,pre){const a=Array.from({length:ARITY[t]},()=>[]),r=row();
+ if(t==='frac'){let b=P.i,dep=0;
+  while(b>0){const n=r[b-1];if(dep){if(n===')')dep++;else if(typeof n==='string'&&n.endsWith('('))dep--;b--;if(!dep&&n!=='(')break;continue}
+   if(n===')'){dep=1;b--;continue}
+   if(isD(n)||n.a||['π','e','Ans','!'].includes(n)||VN.includes(n)){b--;continue}break}
+  if(dep)b=P.i;a[0]=r.splice(b,P.i-b);P.i=b}
+ if(pre)a[0]=pre;
+ r.splice(P.i,0,{t,a});if(pre){P.i++;return}
+ const k=t==='frac'&&a[0].length?1:0;P.path=P.path.concat([[P.i,k]]);P.i=0}
+function del(){const r=row();if(P.i>0){const n=r[P.i-1];if(n.a&&n.a.some(s=>s.length)){const k=n.a.length-1;P.path=P.path.concat([[P.i-1,k]]);P.i=n.a[k].length}else{r.splice(P.i-1,1);P.i--}return}
+ if(P.path.length){const [i]=P.path[P.path.length-1];P.path=P.path.slice(0,-1);const par=row(),kids=[].concat(...par[i].a);par.splice(i,1,...kids);P.i=i}}
+const has=(r,f)=>r.some(n=>f(n)||(n.a&&n.a.some(s=>has(s,f))));
+function txt(r){return r.map(n=>{if(!n.a)return n;const a=n.a.map(txt);switch(n.t){case 'frac':return '('+a[0]+')÷('+a[1]+')';case 'pow':return '^('+a[0]+')';case 'sqrt':return '√('+a[0]+')';case 'root':return 'ⁿ√('+a[0]+','+a[1]+')';case 'e10':return '×10^('+a[0]+')';case 'abs':return '|'+a[0]+'|';case 'logb':return 'log'+a[0]+'('+a[1]+')';default:return ({int:'∫',diff:'d/dx',sum:'Σ',prod:'Π'})[n.t]+'('+a.join(', ')+')'}}).join('')}
+
+/* --- الرسم على الشاشة --- */
+function draw(r,path,cur){const pk=JSON.stringify(path),here=cur&&JSON.stringify(P.path)===pk,C='<i class="ps-cur"></i>';
+ if(!r.length)return here?C+'<u class="ps-box" data-p="'+esc(pk)+'" data-i="0"></u>':'<u class="ps-box" data-p="'+esc(pk)+'" data-i="0"></u>';
+ let h='';r.forEach((n,i)=>{if(here&&P.i===i)h+=C;h+=n.a?node(n,i,path,cur):'<span data-p="'+esc(pk)+'" data-i="'+i+'"'+('+−×÷=PC÷R'.includes(n)?' class="o"':'')+'>'+({P:'P',C:'C',cX:'C'}[n]||n)+'</span>'});
+ return h+(here&&P.i===r.length?C:'')}
+function node(n,i,path,cur){const s=n.a.map((x,k)=>'<span class="ps-r">'+draw(x,path.concat([[i,k]]),cur)+'</span>');
+ switch(n.t){
+  case 'frac':return '<span class="ps-f">'+s[0]+s[1]+'</span>';
+  case 'pow':return '<sup>'+s[0]+'</sup>';
+  case 'sqrt':return '<span class="ps-q"><b>√</b>'+s[0]+'</span>';
+  case 'root':return '<span class="ps-q"><sup>'+s[0]+'</sup><b>√</b>'+s[1]+'</span>';
+  case 'abs':return '<span class="ps-a">'+s[0]+'</span>';
+  case 'logb':return 'log<sub>'+s[0]+'</sub>('+s[1]+')';
+  case 'e10':return '×10<sup>'+s[0]+'</sup>';
+  case 'int':return '<span class="ps-lim"><small>'+s[2]+'</small><b>∫</b><small>'+s[1]+'</small></span>'+s[0]+'dx';
+  case 'diff':return '<span class="ps-f"><span>d</span><span>dx</span></span>('+s[0]+')<sub>x='+s[1]+'</sub>';
+  default:return '<span class="ps-lim"><small>'+s[2]+'</small><b>'+(n.t==='sum'?'Σ':'Π')+'</b><small>x='+s[1]+'</small></span>('+s[0]+')'}}
+
+/* --- الحساب --- */
+const rad=x=>P.ang==='deg'?x*Math.PI/180:x,deg=x=>P.ang==='deg'?x*180/Math.PI:x,z=x=>Math.abs(x)<5e-16?0:x;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const whole=v=>{if(!Number.isInteger(v))throw BAD(MTH);return v};
+function fact(v){if(v<0||v>170||v%1)throw BAD(MTH);let f=1;for(let k=2;k<=v;k++)f*=k;return f}
+function npr(n,r){whole(n);whole(r);if(n<0||r<0||r>n)throw BAD(MTH);let f=1;for(let k=0;k<r;k++)f*=n-k;return f}
+function ncr(n,r){whole(n);whole(r);if(n<0||r<0||r>n)throw BAD(MTH);r=Math.min(r,n-r);let f=1;for(let k=1;k<=r;k++)f=f*(n-r+k)/k;return Math.round(f)===f||f>9e15?f:Math.round(f)}
+function pw(b,e){if(b===0&&e<=0)throw BAD(MTH);if(b<0&&e%1){const q=1/e;if(Math.abs(q-Math.round(q))<1e-9&&Math.round(q)%2)return -Math.pow(-b,e);throw BAD(MTH)}return Math.pow(b,e)}
+const rt=(n,x)=>{if(!n)throw BAD(MTH);const v=pw(x,1/n),k=Math.round(v);return Number.isInteger(n)&&Math.pow(k,n)===x?k:v};
+const FN={'sin(':x=>z(Math.sin(rad(x))),'cos(':x=>z(Math.cos(rad(x))),'tan(':x=>{const c=z(Math.cos(rad(x)));if(!c)throw BAD(MTH);return z(Math.sin(rad(x)))/c},
+ 'sin⁻¹(':x=>deg(Math.asin(x)),'cos⁻¹(':x=>deg(Math.acos(x)),'tan⁻¹(':x=>deg(Math.atan(x)),'sinh(':Math.sinh,'cosh(':Math.cosh,'tanh(':Math.tanh,'sinh⁻¹(':Math.asinh,'cosh⁻¹(':Math.acosh,'tanh⁻¹(':Math.atanh,
+ 'ln(':x=>{if(x<=0)throw BAD(MTH);return Math.log(x)},'log(':(a,b)=>{if(b==null){if(a<=0)throw BAD(MTH);return Math.log10(a)}if(a<=0||b<=0||a===1)throw BAD(MTH);return Math.log(b)/Math.log(a)},
+ 'Int(':Math.trunc,'Rnd(':x=>P.f[0]==='fix'?+x.toFixed(P.f[1]):+x.toPrecision(10),'GCD(':(a,b)=>gcd(whole(a),whole(b)),'LCM(':(a,b)=>a&&b?Math.abs(whole(a)*whole(b))/gcd(a,b):0,'RanInt(':(a,b)=>whole(a)+Math.floor(Math.random()*(whole(b)-a+1)),'(':x=>x};
+function withX(v,f){const o=P.V.X;P.V.X=v;try{return f()}finally{P.V.X=o}}
+function integ(f,a,b){let s=0;const N=8,h=1/16;for(let q=0;q<N;q++){const l=a+(b-a)*q/N,r=a+(b-a)*(q+1)/N,d=(r-l)/2;
+  for(let k=-60;k<=60;k++){const t=k*h,u=Math.PI/2*Math.sinh(t),w=Math.PI/2*Math.cosh(t)/Math.cosh(u)**2,p=u<0?l+(r-l)/(1+Math.exp(-2*u)):r-(r-l)/(1+Math.exp(2*u));if(p===l||p===r)continue;s+=f(p)*w*h*d}}return s}
+const diffr=(f,x)=>{const h=1e-3*Math.max(1,Math.abs(x));return (f(x-2*h)-8*f(x-h)+8*f(x+h)-f(x+2*h))/(12*h)};
+function ev(r){let i=0;if(!r.length)throw BAD(SYN);const pk=()=>r[i];
+ const num=v=>{if(typeof v!=='number'||!isFinite(v))throw BAD(MTH);return v};
+ const add=(a,b)=>{const v=a+b;return Math.abs(v)<4e-16*Math.max(Math.abs(a),Math.abs(b))*4?0:v};
+ function expr(){let a=term();while(pk()==='+'||pk()==='−'){const g=r[i++]==='+'?1:-1,s=i,b=term();
+   const part=r.slice(s,i),pc=part.length>1&&part[part.length-1]==='%'&&part.slice(0,-1).every(isD);a=pc?a*(1+g*b):add(a,g*b)}return a}
+ function term(){let a=perm();while(pk()==='×'||pk()==='÷'){const o=r[i++],b=perm();if(o==='÷'&&!b)throw BAD('ما ينفع القسمة على صفر');a=o==='×'?a*b:a/b}return a}
+ function perm(){let a=impl();while(pk()==='P'||pk()==='cX'){const o=r[i++],b=impl();a=o==='P'?npr(a,b):ncr(a,b)}return a}
+ const starts=n=>n!=null&&(n.a?n.t!=='pow'&&n.t!=='e10':isD(n)||FN[n]||VN.includes(n)||['π','e','Ans','Ran#'].includes(n));
+ function impl(){let a=un();while(starts(pk()))a*=pwr();return a}
+ function un(){if(pk()==='−'){i++;return -un()}if(pk()==='+'){i++;return un()}return pwr()}
+ function pwr(){let v=prim();for(;;){const n=pk();if(n==='!'){i++;v=fact(v)}else if(n==='%'){i++;v/=100}else if(n&&n.t==='pow'){i++;v=num(pw(v,ev(n.a[0])))}else if(n&&n.t==='e10'){i++;v=+(v+'e'+whole(ev(n.a[0])))||num(v*Math.pow(10,ev(n.a[0])))}
+   else if(n==='°'){i++;for(const q of [60,3600]){if(!isD(pk()))break;v+=digits()/q;if(pk()==='°')i++;else break}}else break}return v}
+ function digits(){let s='';while(isD(pk()))s+=r[i++];if(!/\d/.test(s)||(s.match(/\./g)||[]).length>1)throw BAD(SYN);return +s}
+ function prim(){const n=pk();if(n==null)throw BAD(SYN);if(isD(n))return digits();i++;
+  if(n.a){const a=n.a;switch(n.t){
+   case 'frac':{const x=ev(a[0]),y=ev(a[1]);if(!y)throw BAD('ما ينفع القسمة على صفر');return x/y}
+   case 'sqrt':{const x=ev(a[0]);if(x<0)throw BAD(MTH);return Math.sqrt(x)}
+   case 'root':return num(rt(ev(a[0]),ev(a[1])));
+   case 'abs':return Math.abs(ev(a[0]));
+   case 'logb':return num(FN['log('](ev(a[0]),ev(a[1])));
+   case 'int':{const l=ev(a[1]),h=ev(a[2]);return +num(integ(x=>withX(x,()=>ev(a[0])),l,h)).toPrecision(11)}
+   case 'diff':{const x=ev(a[1]);return +num(diffr(t=>withX(t,()=>ev(a[0])),x)).toPrecision(9)}
+   case 'sum':case 'prod':{const l=whole(ev(a[1])),h=whole(ev(a[2]));if(h<l||h-l>1e5)throw BAD(MTH);let s=n.t==='sum'?0:1;for(let k=l;k<=h;k++){const q=withX(k,()=>ev(a[0]));s=n.t==='sum'?s+q:s*q}return num(s)}
+   default:throw BAD(SYN)}}
+  if(n==='π')return Math.PI;if(n==='e')return Math.E;if(n==='Ans')return P.ans;if(n==='Ran#')return Math.floor(Math.random()*1000)/1000;
+  if(VN.includes(n))return P.V[n];
+  if(FN[n]){const a=[expr()];while(pk()===','){i++;a.push(expr())}if(pk()===')')i++;else if(i<r.length)throw BAD(SYN);
+   if(['GCD(','LCM(','RanInt('].includes(n)?a.length!==2:a.length>(n==='log('?2:1))throw BAD(SYN);return num(FN[n](...a))}
+  throw BAD(SYN)}
+ const v=expr();if(i<r.length)throw BAD(SYN);return num(v)}
+const tryEv=r=>{try{return ev(r)}catch(e){return null}};
+
+/* --- شكل الناتج: كسر، جذر، عشري، درجات --- */
+function ratio(v,mx){const s=Math.sign(v);v=Math.abs(v);let h=1,h0=0,k=0,k0=1,x=v;for(let n=0;n<24;n++){const a=Math.floor(x);[h,h0]=[a*h+h0,h];[k,k0]=[a*k+k0,k];if(k>mx)return null;if(Math.abs(v-h/k)<=2e-14*Math.max(v,1e-3))return [s*h,k];x=1/(x-a);if(!isFinite(x))return null}return null}
+const fr=(n,d,m)=>{const s=n<0?'−':'';n=Math.abs(n);const t=m?(n===1?m:n+m):String(n);return s+(d===1?t:'<span class="ps-f"><span>'+t+'</span><span>'+d+'</span></span>')};
+function exact(v,r){if(!v||Number.isInteger(v)||Math.abs(v)>1e7)return null;let q=ratio(v,9999);if(q&&q[1]>1)return fr(q[0],q[1]);
+ if(has(r,n=>n==='π'||/⁻¹\($/.test(n))){q=ratio(v/Math.PI,360);if(q)return fr(q[0],q[1],'π')}
+ if(has(r,n=>n.t==='sqrt'||n.t==='pow'||/^(sin|cos|tan)\($/.test(n))){q=ratio(v*v,2000);if(q&&q[0]*q[1]<4e6){let m=q[0]*q[1],o=1;for(let p=2;p*p<=m;p++)while(m%(p*p)===0){m/=p*p;o*=p}const g=gcd(o,q[1]);return fr(Math.sign(v)*o/g,q[1]/g,'√'+m)}}
+ return null}
+const sc=(m,e)=>m.replace('-','−')+(e?'×10<sup>'+String(e).replace('-','−')+'</sup>':'');
+function nf(v){if(v==null||!isFinite(v))return '—';if(P.f[0]==='fix'&&Math.abs(v)<1e10)return (+v.toPrecision(14)).toFixed(P.f[1]).replace(/^-/,'−').replace(/\B(?=(\d{3})+(?!\d)(?=.*\.|$))/g,m=>m);
+ if(P.f[0]==='sci'){const [m,e]=v.toExponential(Math.max(0,P.f[1]-1)).split('e');return sc(m,+e)}
+ v=+v.toPrecision(11);const a=Math.abs(v);if(a&&(a>=1e11||a<1e-9)){const [m,e]=v.toExponential().split('e');return sc(m,+e)}
+ return v.toLocaleString('en-US',{maximumFractionDigits:14}).replace('-','−')}
+function dms(v){const s=v<0?'−':'';let t=Math.round(Math.abs(v)*360000)/100;const d=Math.floor(t/3600),m=Math.floor((t-d*3600)/60);return s+d+'° '+m+'′ '+(+(t-d*3600-m*60).toFixed(2))+'″'}
+function engS(v){if(!v)return '0';const e=Math.floor(Math.log10(Math.abs(v))/3)*3+P.eng*3;return sc(String(+(v/Math.pow(10,e)).toPrecision(10)),e||0)||'0'}
+function showRes(){const x=P.res;if(!x)return {m:'',s:''};if(x.err)return {m:'<em>'+x.err+'</em>',s:'عدّل المعادلة بالأسهم ◀ ▶'};if(x.h!=null)return {m:x.h,s:x.s||''};
+ const ex=exact(x.v,x.r||[]),d=nf(x.v);
+ if(P.view==='dms')return {m:dms(x.v),s:'= '+d};if(P.view==='eng')return {m:engS(x.v),s:'= '+d};
+ if(ex&&P.view!=='dec')return {m:ex,s:'= '+d};return {m:d,s:ex?'= '+ex:''}}
+
+/* --- تنفيذ --- */
+function log(r,v){P.hist=P.hist.filter(h=>JSON.stringify(h.r)!==JSON.stringify(r));P.hist.unshift({r:JSON.parse(JSON.stringify(r)),v});P.hist=P.hist.slice(0,40)}
+function run(after){hi=-1;P.view='auto';P.eng=0;const r=P.R;if(!r.length)return;
+ try{const q=r.indexOf('÷R');
+  if(q>0){const a=whole(ev(r.slice(0,q))),b=whole(ev(r.slice(q+1)));if(b<=0||a<0)throw BAD(MTH);const n=Math.floor(a/b);P.ans=n;log(r,n);P.res={v:n,h:n+' <small>والباقي</small> '+(a%b)}}
+  else if(r[0]==='Pol('||r[0]==='Rec('){const c=r.indexOf(',');if(c<0)throw BAD(SYN);const e=r[r.length-1]===')'?r.length-1:r.length,a=ev(r.slice(1,c)),b=ev(r.slice(c+1,e));
+   const o=r[0]==='Pol('?[Math.hypot(a,b),deg(Math.atan2(b,a))]:[a*z(Math.cos(rad(b))),a*z(Math.sin(rad(b)))];P.V.X=o[0];P.V.Y=o[1];P.ans=o[0];log(r,o[0]);P.res={v:o[0],h:'<small>'+(r[0]==='Pol('?'r = ':'x = ')+'</small>'+nf(o[0]),s:(r[0]==='Pol('?'θ = ':'y = ')+nf(o[1])+' · انحفظت في X و Y'}}
+  else if(r.includes('='))throw BAD('هذي معادلة: اضغط SHIFT ثم CALC عشان تحلها');
+  else{const v=ev(r);if(after)after(v);P.ans=v;log(r,v);P.res={v,r:JSON.parse(JSON.stringify(r))}}}
+ catch(e){P.res={err:e&&e.m||MTH}}
+ if(!P.res.err){P.path=[];P.i=P.R.length}}
+function solve(){const r=P.R,q=r.indexOf('=');const f=q<0?x=>withX(x,()=>ev(r)):x=>withX(x,()=>ev(r.slice(0,q))-ev(r.slice(q+1)));
+ if(!has(r,n=>n==='X')){P.res={err:'حط X في المعادلة أول (ALPHA ثم X)'};return}
+ const g=x=>{try{const v=f(x);return isFinite(v)?v:NaN}catch(e){if(e&&e.m===SYN)throw e;return NaN}};let best=null;
+ const newton=x=>{for(let k=0;k<80;k++){const y=g(x);if(isNaN(y))return null;if(y===0)return x;const d=diffr(g,x);if(!d||isNaN(d))return null;const n=x-y/d;if(Math.abs(n-x)<=1e-14*Math.max(1,Math.abs(n)))return n;x=n}return Math.abs(g(x))<1e-9?x:null};
+ const ok=x=>x!=null&&isFinite(x)&&Math.abs(g(x))<1e-7*Math.max(1,Math.abs(x));
+ try{for(const s of [P.V.X,1,-1,0.1,10,-10,100,1000,1e5]){const x=newton(s);if(ok(x)){best=x;break}}
+  if(best==null){let a=-200,ya=g(a);for(let k=1;k<=4000&&best==null;k++){const b=-200+k*.1,yb=g(b);if(ya*yb<=0){let l=a,h=b,yl=ya;for(let t=0;t<100;t++){const m=(l+h)/2,y=g(m);if(yl*y<=0)h=m;else{l=m;yl=y}}if(ok(l))best=l}a=b;ya=yb}}
+ }catch(e){P.res={err:e.m||MTH};return}
+ if(best==null){P.res={err:'ما لقيت حل حقيقي'};return}
+ const rd=Math.round(best*1e9)/1e9;if(Math.abs(best-rd)<1e-10&&Math.abs(g(rd))<=1e-9)best=rd;
+ P.V.X=best;P.ans=best;log(r,best);P.view='auto';const e=exact(best,[]);P.res={v:best,h:'<small>X = </small>'+(e||nf(best)),s:(e?'= '+nf(best)+' · ':'')+'ممكن فيه حلول ثانية غيره'}}
+function primes(n){if(!Number.isInteger(n)||n<2||n>1e12)return null;const o=[];for(let p=2;p*p<=n;p++){let k=0;while(n%p===0){n/=p;k++}if(k)o.push(p+(k>1?'<sup>'+k+'</sup>':''))}if(n>1)o.push(n);return o.join(' × ')}
+
+/* --- الأزرار: [الاسم، الأمر، اسم SHIFT، أمره، اسم ALPHA، أمره، نوع] --- */
+const F6=[['CALC','calc','SOLVE','solve','=','='],['∫','@int','d/dx','@diff'],['Σ','@sum','Π','@prod'],['x⁻¹','inv','x!','!'],['logₐ','@logb','|x|','@abs'],['المزيد','menu','','','','','ar'],
+ ['<span class="ps-f"><span>▫</span><span>▫</span></span>','@frac','÷R','÷R'],['√','@sqrt','∛','cbrt'],['x²','sq','x³','cu'],['xʸ','@pow','ʸ√','@root'],['log','log(','10ˣ','ten'],['ln','ln(','eˣ','exp'],
+ ['(−)','−','Ran#','Ran#','A','A'],['° ′ ″','dms','FACT','fact','B','B'],['hyp','hyp','','','C','C'],['sin','sin(','sin⁻¹','sin⁻¹(','D','D'],['cos','cos(','cos⁻¹','cos⁻¹(','E','E'],['tan','tan(','tan⁻¹','tan⁻¹(','F','F'],
+ ['RCL','rcl','STO','sto'],['ENG','eng','←','gne'],['(','(','%','%'],[')',')',',',',','X','X'],['S⇔D','sd','','','Y','Y'],['M+','m+','M−','m-','M','M']];
+const N5=[['7','7'],['8','8'],['9','9'],['DEL','del','','','','','dl'],['AC','ac','','','','','dl'],['4','4'],['5','5'],['6','6'],['×','×','nPr','P'],['÷','÷','nCr','cX'],['1','1'],['2','2'],['3','3'],['+','+','Pol','Pol('],['−','−','Rec','Rec('],['0','0'],['.','.'],['×10ˣ','@e10','π','π','e','e','sm'],['Ans','Ans','','','','','sm'],['=','eq','','','','','eq']];
+const kb=(a,c,ix)=>'<div class="ps-kw"><span class="ps-l"><i>'+(a[2]||'')+'</i><b>'+(a[4]||'')+'</b></span><button class="ps-k '+c+' '+(a[6]||'')+'" data-pk="'+ix+'">'+a[0]+'</button></div>';
+const FNK=/^[a-zA-Z#]+(⁻¹)?\($/;
+function key(j){const a=j<100?F6[j]:N5[j-100];let c=a[1];if(wait&&a[5]&&VN.includes(a[5]))return vari(a[5]);if(shift&&a[3])c=a[3];else if(alpha&&a[5])c=a[5];shift=alpha=false;act(c)}
+function vari(n){if(wait==='sto'){wait='';if(P.res&&P.res.v!=null&&!P.res.err){P.V[n]=P.res.v}else{run();if(P.res&&P.res.v!=null)P.V[n]=P.res.v;else return paint()}P.res={v:P.V[n],h:nf(P.V[n]),s:'انحفظ في '+n+' ✓'}}
+ else{wait='';type(n)}alpha=shift=false;put();paint()}
+function type(c){if(P.res){const keep=P.res.err;P.res=null;P.view='auto';if(!keep){const cont=/^(\+|−|×|÷|÷R|P|cX|!|%)$/.test(c)||['@pow','sq','cu','inv','@e10'].includes(c)||(c==='@frac');P.R=cont?['Ans']:[];P.path=[];P.i=P.R.length}}
+ hi=-1;if(c[0]==='@'&&c.length>1)struct(c.slice(1));
+ else if(c==='sq')struct('pow',['2']);else if(c==='cu')struct('pow',['3']);else if(c==='inv')struct('pow',['−','1']);
+ else if(c==='cbrt'){struct('root');rowAt(P.path).push('3');P.path[P.path.length-1]=[P.path[P.path.length-1][0],1];P.i=0}
+ else if(c==='ten'){ins('1');ins('0');struct('pow')}else if(c==='exp'){ins('e');struct('pow')}
+ else ins(c)}
+function act(c){const cell=cellEl();if(cell&&cellKey(c,cell))return paint();
+ if(!['calc','table'].includes(P.mode)&&!['menu'].includes(c))return paint();
+ if(hyp&&/^(sin|cos|tan)/.test(c))c=c.replace(/^(sin|cos|tan)/,'$1h');if(c!=='hyp')hyp=false;if(!['sto','rcl'].includes(c))wait='';ask=c==='calc'?ask:null;
+ switch(c){
+  case 'ac':P.R=[];P.path=[];P.i=0;P.res=null;hi=-1;break;
+  case 'del':if(P.res){P.res=null}else del();break;
+  case 'eq':if(P.mode==='table'){P.o.tab=1;P.res=null}else run();break;
+  case 'left':case 'right':if(P.res){P.res=null;P.path=[];P.i=c==='left'?P.R.length:0}else step(c==='left'?-1:1);break;
+  case 'up':case 'down':{const d=c==='up'?1:-1;if(!P.res&&hi<0&&vert(-d))break;const n=hi+d+(hi<0&&d>0&&P.res&&!P.res.err?1:0);if(n>=0&&n<P.hist.length){hi=n;recall(n)}break}
+  case 'sd':if(P.res&&P.res.v!=null)P.view=P.view==='dec'||(P.view==='auto'&&!exact(P.res.v,P.res.r||[]))?'auto':'dec';break;
+  case 'dms':if(P.res&&P.res.v!=null&&!P.res.err)P.view=P.view==='dms'?'auto':'dms';else type('°');break;
+  case 'eng':case 'gne':if(P.res&&P.res.v!=null){if(P.view!=='eng'){P.view='eng';P.eng=0}else P.eng+=c==='eng'?-1:1}break;
+  case 'fact':{if(!P.res)run();const s=P.res&&primes(P.res.v);if(s)P.res={v:P.res.v,h:s,s:'تحليل '+nf(P.res.v)+' لعوامل أولية'};else if(P.res&&!P.res.err)toast('التحليل للأعداد الصحيحة من ٢ وفوق');break}
+  case 'hyp':hyp=!hyp;break;case 'sto':case 'rcl':wait=wait===c?'':c;break;
+  case 'm+':case 'm-':run(v=>{P.V.M+=c==='m+'?v:-v});if(P.res&&!P.res.err)P.res={v:P.res.v,h:nf(P.res.v),s:'M = '+nf(P.V.M)};break;
+  case 'calc':{const vs=VN.filter(v=>has(P.R,n=>n===v));if(!vs.length){run();break}ask=ask?null:vs;break}
+  case 'solve':solve();break;case 'menu':menu=!menu;break;
+  default:type(c)}
+ put();paint();if(c==='menu'&&menu)el.querySelector('.ps-m').scrollIntoView({block:'start'});try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}
+function recall(n){const h=P.hist[n];if(!h)return;P.R=JSON.parse(JSON.stringify(h.r));P.path=[];P.i=P.R.length;P.view='auto';P.res=h.r.includes('=')||h.r[0]==='Pol('||h.r[0]==='Rec('||h.r.includes('÷R')?null:{v:h.v,r:P.R}}
+
+/* --- خانات الأوضاع: أزرار الحاسبة تكتب داخلها --- */
+const cellEl=()=>{const a=document.activeElement;return a&&a.dataset&&a.dataset.pc&&el.contains(a)?a:null};
+const cellsOf=()=>Array.from(el.querySelectorAll('[data-pc]'));
+function cellKey(c,x){const m={'@frac':'÷','@sqrt':'√','@pow':'^','sq':'²','@e10':'×10^','cu':'^3','inv':'^(−1)','cbrt':null}[c]||c;
+ if(['left','up','right','down','eq'].includes(c)){const L=cellsOf(),i=L.indexOf(x),n=L[i+(c==='left'||c==='up'?-1:1)];if(n){n.focus();n.select()}else if(c==='eq')x.blur();return true}
+ const s=x.selectionStart,e=x.selectionEnd;
+ if(c==='ac')x.value='';else if(c==='del')x.setRangeText('',s===e?Math.max(0,s-1):s,e,'end');
+ else if(/^([0-9.+−×÷()%!²^√π]|×10\^|\^3|\^\(−1\))$/.test(m))x.setRangeText(m,s,e,'end');else return c!=='menu';
+ cellIn(x);return true}
+function cellIn(x){P.c[x.dataset.pc]=x.value;put();if(x.dataset.pc[0]==='b'&&x.dataset.pc[1]===':')baseSync(x);out()}
+const cv=k=>{const s=P.c[k];if(s==null||!String(s).trim())return null;const v=/[a-zA-Z]/.test(s)?NaN:calc(s);return isNaN(v)?NaN:v},c0=k=>{const v=cv(k);return v==null?0:v};
+const cell=(k,ph,lab)=>'<input class="ps-c qc-num" data-pc="'+k+'" id="ps-'+k.replace(/\W/g,'_')+'" inputmode="none" autocomplete="off" spellcheck="false" value="'+esc(P.c[k]||'')+'" placeholder="'+(ph==null?'0':ph)+'" aria-label="'+(lab||k)+'">';
+const seg=(k,L)=>'<div class="qc-chips">'+L.map(([v,t])=>'<button class="qc-chip'+(String(P.o[k])===v?' on':'')+'" data-po="'+k+'" data-v="'+v+'">'+t+'</button>').join('')+'</div>';
+const kv=L=>'<div class="ps-kv">'+L.map(([a,b])=>'<div><span dir="ltr">'+a+'</span><b class="qc-num" dir="ltr">'+b+'</b></div>').join('')+'</div>';
+const nx=v=>{if(v==null||!isFinite(v))return '—';const w=Math.abs(v)<1e-13?0:v,e=exact(w,[]);return e?e+' <small>= '+nf(w)+'</small>':nf(w)};
+const no=t=>'<p class="qc-hint">'+t+'</p>';
+function lin(M){const n=M.length,m=M.map(r=>r.slice());const big=Math.max(1e-300,...m.flat().map(Math.abs));for(let c=0;c<n;c++){let p=c;for(let r=c;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;if(Math.abs(m[p][c])<1e-12*big)return null;[m[c],m[p]]=[m[p],m[c]];for(let r=0;r<n;r++)if(r!==c){const f=m[r][c]/m[c][c];for(let k=c;k<m[r].length;k++)m[r][k]-=f*m[c][k]}}return m.map((r,i)=>r.slice(n).map(v=>{v/=r[i];const q=ratio(v,9999);return q?q[0]/q[1]:v}))}
+function det(m){const n=m.length;if(n===1)return m[0][0];return m[0].reduce((s,v,j)=>s+(j%2?-1:1)*v*det(m.slice(1).map(r=>r.filter((_,k)=>k!==j))),0)}
+function quad(a,b,c){const D=b*b-4*a*c;if(D>=0){const s=Math.sqrt(D),q=-(b+(b<0?-s:s))/2;return q?[[q/a,0],[c/q,0]]:[[0,0],[0,0]]}return [[-b/2/a,Math.sqrt(-D)/2/a],[-b/2/a,-Math.sqrt(-D)/2/a]]}
+function cubic(a,b,c,d){const f=x=>((a*x+b)*x+c)*x+d;let R=1+Math.max(Math.abs(b),Math.abs(c),Math.abs(d))/Math.abs(a),l=-R,h=R,s=Math.sign(a);for(let k=0;k<200;k++){const m=(l+h)/2;if(s*f(m)<0)l=m;else h=m}let x=(l+h)/2;const q=Math.round(x*1e6)/1e6;if(Math.abs(q-x)<1e-5&&f(q)===0)x=q;return [[x,0]].concat(quad(a,b+a*x,c+(b+a*x)*x))}
+const erf=x=>{const n=Math.abs(x);let r;if(n<2.5){let s=n,t=n;for(let k=1;k<80;k++){t*=-n*n/k;s+=t/(2*k+1)}r=s*2/Math.sqrt(Math.PI)}else{let f=0;for(let k=60;k>0;k--)f=k/2/(n+f);r=1-Math.exp(-n*n)/Math.sqrt(Math.PI)/(n+f)}return x<0?-r:r};
+const Ph=t=>.5*(1+erf(t/Math.SQRT2));
+const PAN={
+ eq:{h:()=>{const o=P.o.eq,n=o==='l3'?3:2;return seg('eq',[['l2','مجهولين'],['l3','٣ مجاهيل'],['q','تربيعية'],['c','تكعيبية']])+(o[0]==='l'?Array.from({length:n},(_,r)=>'<div class="ps-eq">'+['x','y','z'].slice(0,n).map((v,k)=>cell('e'+n+':'+r+k,'0','معامل '+v+' في المعادلة '+(r+1))+'<i>'+v+(k<n-1?' +':' =')+'</i>').join('')+cell('e'+n+':'+r+n,'0','ناتج المعادلة '+(r+1))+'</div>').join(''):'<div class="ps-eq">'+(o==='q'?['x²','x','']:['x³','x²','x','']).map((v,k,L)=>cell(o+':'+k,'0','معامل '+(v||'الثابت'))+'<i>'+v+(k<L.length-1?' +':' = 0')+'</i>').join('')+'</div>')},
+  o:()=>{const o=P.o.eq;if(o[0]==='l'){const n=o==='l3'?3:2,M=Array.from({length:n},(_,r)=>Array.from({length:n+1},(_,k)=>c0('e'+n+':'+r+k)));if(M.flat().some(isNaN))return no('فيه خانة مكتوبة غلط');if(M.every(r=>r.every(v=>!v)))return no('اكتب الأرقام في الخانات ويطلع لك الحل. للسالب استخدم زر (−).');const s=lin(M);return s?kv(s.map((v,i)=>[['x','y','z'][i]+' =',nx(v[0])])):no('ما لها حل واحد محدد: يا إما ما لها حل، أو حلولها كثيرة بلا نهاية.')}
+   const c=(o==='q'?[0,1,2]:[0,1,2,3]).map(k=>c0(o+':'+k));if(c.some(isNaN))return no('فيه خانة مكتوبة غلط');if(!c[0])return no('أول خانة لازم ما تكون صفر.');
+   const S0=o==='q'?quad(...c):cubic(...c),D=c[1]*c[1]-4*c[0]*c[2];const g=(v,r)=>{const e=exact(v,['0',{t:'sqrt',a:[]}]);return Math.abs(v)<1e-13?'0':(e?e+' <small>= '+nf(v)+'</small>':nf(v))};
+   return kv(S0.map(([a,b],i)=>['x<sub>'+(i+1)+'</sub> =',b?nf(a)+(b<0?' − ':' + ')+nf(Math.abs(b))+' i':g(a)]).concat(o==='q'?[['Δ =',nf(D)],['الرأس',"("+nf(-c[1]/2/c[0])+' , '+nf(c[2]-c[1]*c[1]/4/c[0])+')']]:[]))}},
+ st:{h:()=>{let n=Math.max(4,P.o.n);while(n<60&&(P.c['s:x'+(n-1)]||P.c['s:y'+(n-1)]))n++;return seg('st',[['1','متغير واحد'],['2','انحدار y = a + bx']])+'<div class="ps-st"><b></b><b>x</b><b>'+(P.o.st==='1'?'التكرار':'y')+'</b>'+Array.from({length:n},(_,i)=>'<i>'+(i+1)+'</i>'+cell('s:x'+i,'','x '+(i+1))+cell('s:'+(P.o.st==='1'?'f':'y')+i,P.o.st==='1'?'1':'',(P.o.st==='1'?'تكرار ':'y ')+(i+1))).join('')+'</div><div class="qc-acts"><button class="qc-btn" data-px="strow">＋ صفوف</button><button class="qc-btn" data-px="stclr">مسح البيانات</button></div>'+(P.o.st==='2'?'<label class="ps-in">توقّع y لما x = '+cell('s:p','','قيمة x للتوقع')+'</label>':'')},
+  o:()=>{const X=[],Y=[],one=P.o.st==='1';for(let i=0;i<60;i++){const x=cv('s:x'+i);if(x==null)continue;const y=cv('s:'+(one?'f':'y')+i);if(isNaN(x)||(y!=null&&isNaN(y)))return no('فيه خانة مكتوبة غلط');if(one){const f=y==null?1:y;if(f<0||f%1||f>1e4)return no('التكرار لازم عدد صحيح');for(let k=0;k<f;k++)X.push(x)}else if(y!=null){X.push(x);Y.push(y)}}
+   const n=X.length;if(n<(one?1:2))return no(one?'اكتب القيم في عمود x.':'اكتب صفين على الأقل من x و y.');const sm=L=>L.reduce((a,b)=>a+b,0),mx=sm(X)/n,sxx=sm(X.map(v=>(v-mx)**2));
+   if(one){const s=X.slice().sort((a,b)=>a-b),md=L=>L.length?(L[(L.length-1)>>1]+L[L.length>>1])/2:null,h=n>>1;return kv([['المتوسط x̄',nf(mx)],['العدد n',n],['Σx',nf(sm(X))],['Σx²',nf(sm(X.map(v=>v*v)))],['الانحراف σx (المجتمع)',nf(Math.sqrt(sxx/n))],['الانحراف sx (العينة)',n>1?nf(Math.sqrt(sxx/(n-1))):'—'],['التباين s²',n>1?nf(sxx/(n-1)):'—'],['أصغر قيمة',nf(s[0])],['Q₁',n>1?nf(md(s.slice(0,h))):'—'],['الوسيط',nf(md(s))],['Q₃',n>1?nf(md(s.slice(n-h))):'—'],['أكبر قيمة',nf(s[n-1])]])}
+   const my=sm(Y)/n,syy=sm(Y.map(v=>(v-my)**2)),sxy=sm(X.map((v,i)=>(v-mx)*(Y[i]-my)));if(!sxx)return no('قيم x كلها متساوية، ما يطلع خط.');const b=sxy/sxx,a=my-b*mx,r=syy?sxy/Math.sqrt(sxx*syy):null,p=cv('s:p');
+   return kv((p!=null&&!isNaN(p)?[['ŷ عند x = '+nf(p),nf(a+b*p)]]:[]).concat([['a (الثابت)',nf(a)],['b (الميل)',nf(b)],['r (الارتباط)',nf(r)],['r²',r==null?'—':nf(r*r)],['x̄',nf(mx)],['ȳ',nf(my)],['n',n],['Σxy',nf(sm(X.map((v,i)=>v*Y[i])))]]))}},
+ ds:{h:()=>{const d=P.o.ds,F={norm:[['m','المتوسط μ','0'],['s','الانحراف σ','1'],['a','من','−∞'],['b','إلى','∞']],bin:[['n','عدد المحاولات n','10'],['p','احتمال النجاح p','0.5'],['x','عدد النجاحات x','3']],poi:[['l','المعدل λ','2'],['x','عدد الحوادث x','3']]}[d];return seg('ds',[['norm','طبيعي'],['bin','ذو الحدين'],['poi','بواسون']])+'<div class="ps-g2">'+F.map(f=>'<label class="ps-in">'+f[1]+cell('d:'+d+f[0],f[2],f[1])+'</label>').join('')+'</div>'},
+  o:()=>{const d=P.o.ds,g=(k,q)=>{const v=cv('d:'+d+k);return v==null?q:v};
+   if(d==='norm'){const m=g('m',0),s=g('s',1),a=g('a',-Infinity),b=g('b',Infinity);if([m,s,a,b].some(isNaN)||s<=0||b<a)return no('تأكد من الأرقام: σ أكبر من صفر، و«من» أصغر من «إلى».');const L=[['P(من ≤ X ≤ إلى)',nf(+(Ph((b-m)/s)-Ph((a-m)/s)).toFixed(10))]];if(isFinite(a))L.push(['z من',nf((a-m)/s)]);if(isFinite(b))L.push(['z إلى',nf((b-m)/s)]);return kv(L)}
+   const x=g('x',3);if(isNaN(x)||x<0||x%1||x>1e4)return no('x لازم عدد صحيح موجب.');let f;
+   if(d==='bin'){const n=g('n',10),p=g('p',.5);if(isNaN(n)||isNaN(p)||n%1||n<1||n>1e4||p<0||p>1||x>n)return no('تأكد: n عدد صحيح، و p بين ٠ و ١، و x ما تزيد عن n.');const lg=[0];for(let k=1;k<=n;k++)lg[k]=lg[k-1]+Math.log(k);f=k=>p===0?+(k===0):p===1?+(k===n):Math.exp(lg[n]-lg[k]-lg[n-k]+k*Math.log(p)+(n-k)*Math.log(1-p));var ex=[['المتوسط np',nf(n*p)],['الانحراف',nf(Math.sqrt(n*p*(1-p)))]]}
+   else{const l=g('l',2);if(isNaN(l)||l<=0)return no('λ لازم أكبر من صفر.');let lf=0;const pr=[Math.exp(-l)];for(let k=1;k<=x;k++){lf+=Math.log(k);pr[k]=Math.exp(-l+k*Math.log(l)-lf)}f=k=>pr[k];ex=[['المتوسط',nf(l)],['الانحراف',nf(Math.sqrt(l))]]}
+   let c=0;for(let k=0;k<=x;k++)c+=f(k);const t=v=>nf(+Math.min(1,Math.max(0,v)).toFixed(10));return kv([['P(X = '+x+')',t(f(x))],['P(X ≤ '+x+')',t(c)],['P(X ≥ '+x+')',t(1-c+f(x))],['P(X > '+x+')',t(1-c)]].concat(ex))}},
+ mx:{h:()=>{const n=+P.o.mx,g=L=>'<div class="ps-mx" style="--n:'+n+'"><b>'+L+'</b>'+Array.from({length:n*n},(_,k)=>cell('m'+n+L+k,'0',L+' صف '+(Math.floor(k/n)+1)+' عمود '+(k%n+1))).join('')+'</div>';return seg('mx',[['2','2×2'],['3','3×3']])+'<div class="ps-g2">'+g('A')+g('B')+'</div>'+seg('mo',[['mul','A×B'],['add','A+B'],['sub','A−B'],['det','المحدد'],['inv','A⁻¹'],['tr','Aᵀ']])},
+  o:()=>{const n=+P.o.mx,q=P.o.mo||'mul',G=L=>Array.from({length:n},(_,r)=>Array.from({length:n},(_,k)=>c0('m'+n+L+(r*n+k)))),a=G('A'),b=G('B');if(a.concat(b).flat().some(isNaN))return no('فيه خانة مكتوبة غلط');if(q==='det')return kv([['det A',nx(det(a))],['det B',nx(det(b))]]);
+   let r;if(q==='mul')r=a.map(w=>b[0].map((_,k)=>w.reduce((s,v,i)=>s+v*b[i][k],0)));else if(q==='add')r=a.map((w,i)=>w.map((v,k)=>v+b[i][k]));else if(q==='sub')r=a.map((w,i)=>w.map((v,k)=>v-b[i][k]));else if(q==='tr')r=a[0].map((_,k)=>a.map(w=>w[k]));else{r=lin(a.map((w,i)=>w.concat(w.map((_,k)=>+(i===k)))));if(!r)return no('المصفوفة A ما لها معكوس، لأن محددها صفر.')}
+   return '<div class="ps-mo qc-num" style="--n:'+n+'">'+r.flat().map(v=>'<span>'+(exact(v,[])||nf(z(v)))+'</span>').join('')+'</div>'}},
+ ba:{h:()=>[['10','عشري'],['2','ثنائي'],['8','ثماني'],['16','ست عشري']].map(([b,t])=>'<label class="ps-in ps-ba">'+t+'<small>'+['','','BIN','','','','','','OCT','','DEC','','','','','','HEX'][b]+'</small>'+cell('b:'+b,'0',t)+'</label>').join('')+'<div class="qc-chips" dir="ltr">'+'ABCDEF'.split('').map(x=>'<button class="qc-chip" data-hex="'+x+'">'+x+'</button>').join('')+'</div>',o:()=>no('اكتب في أي خانة والباقي يتحول لحاله. الحروف A–F للست عشري.')}
+};
+function baseSync(x){const b=+x.dataset.pc.slice(2),s=x.value.trim().replace(/−/g,'-').toUpperCase(),okc='0123456789ABCDEF'.slice(0,b),good=/^-?[0-9A-F]+$/.test(s)&&[...s.replace('-','')].every(c=>okc.includes(c)),v=good?parseInt(s,b):null;
+ x.classList.toggle('bad',!!s&&!good);cellsOf().forEach(y=>{if(y===x)return;const q=v==null||!Number.isSafeInteger(v)?'':v.toString(+y.dataset.pc.slice(2)).toUpperCase();y.value=q;y.classList.remove('bad');P.c[y.dataset.pc]=q});put()}
+const MODES=[['calc','حساب'],['eq','معادلات'],['table','جدول f(x)'],['st','إحصاء'],['ds','توزيعات'],['mx','مصفوفات'],['ba','أنظمة العد']];
+function tableOut(){if(!P.R.length)return no('اكتب الدالة فوق (X = ALPHA ثم زر القوس)، وحدد البداية والنهاية والخطوة.');const a=cv('t:a')==null?1:cv('t:a'),b=cv('t:b')==null?5:cv('t:b'),s=cv('t:s')==null?1:cv('t:s');if([a,b,s].some(isNaN)||s<=0||b<a)return no('تأكد: النهاية أكبر من البداية، والخطوة أكبر من صفر.');const n=Math.floor((b-a)/s+1e-9)+1;if(n>200)return no('كثير! كبّر الخطوة، الحد ٢٠٠ سطر.');
+ return '<div class="ps-tw"><table class="qc-tb qc-num" dir="ltr"><tr><th>x</th><th>f(x)</th></tr>'+Array.from({length:n},(_,k)=>{const x=+(a+k*s).toPrecision(12);const y=withX(x,()=>tryEv(P.R));return '<tr><td>'+nf(x)+'</td><td>'+(y==null?'خطأ':nf(y))+'</td></tr>'}).join('')+'</table></div>'}
+const CONST=[['c','سرعة الضوء','299792458',0],['h','ثابت بلانك','6.62607015',-34],['Nₐ','عدد أفوجادرو','6.02214076',23],['k','ثابت بولتزمان','1.380649',-23],['qₑ','شحنة الإلكترون','1.602176634',-19],['R','ثابت الغازات','8.314462618',0],['g','الجاذبية الأرضية','9.80665',0],['G','ثابت الجذب العام','6.6743',-11]];
+const FNS=[['GCD(','القاسم المشترك الأكبر'],['LCM(','المضاعف المشترك الأصغر'],['RanInt(','عدد عشوائي بين رقمين'],['Int(','الجزء الصحيح'],['Rnd(','تقريب حسب الإعداد'],[',','فاصلة بين رقمين']];
+function menuH(){return '<div class="qc-card ps-menu"><h3>عرض الناتج</h3><div class="qc-chips">'+[['norm','عادي'],['fix','منازل ثابتة'],['sci','علمي']].map(([v,t])=>'<button class="qc-chip'+(P.f[0]===v?' on':'')+'" data-pf="'+v+'">'+t+'</button>').join('')+(P.f[0]!=='norm'?'<button class="qc-chip" data-pn="-1" aria-label="أقل">−</button><b class="qc-num">'+P.f[1]+'</b><button class="qc-chip" data-pn="1" aria-label="أكثر">+</button>':'')+'</div><h3>دوال</h3><div class="ps-g2">'+FNS.map(f=>'<button class="qc-btn" data-pi="'+f[0]+'"><b>'+f[0].replace('(','')+'</b> '+f[1]+'</button>').join('')+'</div><h3>ثوابت</h3><div class="ps-g2">'+CONST.map((c,i)=>'<button class="qc-btn" data-pq="'+i+'"><b dir="ltr">'+c[0]+'</b> '+c[1]+'</button>').join('')+'</div><h3>الذاكرة</h3>'+kv(VN.map(v=>[v,nf(P.V[v])]))+'<div class="qc-acts"><button class="qc-btn" data-px="vclr">تصفير الذاكرة</button><button class="qc-btn" data-px="hclr">مسح سجل العمليات</button><button class="qc-btn pri" data-px="menu">إغلاق</button></div></div>'}
+
+/* --- البناء والرسم --- */
+const HTML='<section class="qc-p ps" data-p="pro"><div class="ps-modes qc-chips"></div><div class="ps-body">'+
+ '<div class="ps-lcd" dir="ltr"><div class="ps-st0"></div><div class="ps-ex" role="textbox" aria-label="المعادلة"></div><div class="ps-rs" aria-live="polite"></div></div><div class="ps-pan"></div><div class="ps-out" aria-live="polite"></div>'+
+ '<div class="ps-top" dir="ltr"><button class="ps-k sh" data-pm="shift">SHIFT</button><button class="ps-k al" data-pm="alpha">ALPHA</button><div class="ps-pad"><button data-pd="left" aria-label="يسار">◀</button><span><button data-pd="up" aria-label="فوق">▲</button><button data-pd="down" aria-label="تحت">▼</button></span><button data-pd="right" aria-label="يمين">▶</button></div><button class="ps-k fnk" data-pm="ang"></button></div>'+
+ '<div class="ps-f6" dir="ltr">'+F6.map((a,i)=>kb(a,'fnk',i)).join('')+'</div><div class="ps-n5" dir="ltr">'+N5.map((a,i)=>kb(a,'',100+i)).join('')+'</div><div class="ps-acts qc-acts"></div></div><div class="ps-m"></div>'+
+ '<details class="qc-card ps-help"><summary>كيف أستخدمها؟</summary><ul><li>الكتابة الذهبية فوق الزر: اضغط <b>SHIFT</b> ثم الزر. الخضراء: <b>ALPHA</b> ثم الزر.</li><li><b>حل معادلة:</b> اكتب مثلًا <bdi dir="ltr">2X + 3 = 11</bdi> (علامة = من ALPHA ثم CALC)، وبعدها SHIFT ثم CALC.</li><li><b>كسر وعشري:</b> زر S⇔D يبدّل بينهم.</li><li><b>حفظ رقم:</b> SHIFT ثم RCL ثم الحرف، مثل A.</li><li><b>العمليات السابقة:</b> السهم ▲ يرجعها لك وتقدر تعدل عليها.</li><li>الضرب بدون علامة يتقدم على القسمة: <bdi dir="ltr">6÷2(1+2) = 1</bdi>. ولو تبغى 9 اكتب <bdi dir="ltr">6÷2×(1+2)</bdi>.</li></ul></details></section>';
+function out(){const o=el.querySelector('.ps-out');o.innerHTML=P.mode==='calc'?'':P.mode==='table'?tableOut():PAN[P.mode].o()}
+let panK='';
+function paint(){if(!el||!P)return;const q=s=>el.querySelector(s);
+ q('.ps-modes').innerHTML=MODES.map(m=>'<button class="qc-chip'+(P.mode===m[0]?' on':'')+'" data-pmode="'+m[0]+'">'+m[1]+'</button>').join('');
+ const main=P.mode==='calc'||P.mode==='table';q('.ps-lcd').hidden=!main;el.classList.toggle('s-sh',shift);el.classList.toggle('s-al',alpha||!!wait);
+ q('[data-pm=shift]').setAttribute('aria-pressed',shift);q('[data-pm=alpha]').setAttribute('aria-pressed',alpha);q('[data-pm=ang]').innerHTML=P.ang==='deg'?'<b>DEG</b> · RAD':'DEG · <b>RAD</b>';
+ if(main){const s=showRes();q('.ps-st0').innerHTML=[shift&&'SHIFT',alpha&&'ALPHA',hyp&&'HYP',wait&&wait.toUpperCase()+' ← اختر حرف',P.V.M&&'M',P.ang.toUpperCase(),P.f[0]!=='norm'&&P.f[0].toUpperCase()+' '+P.f[1]].filter(Boolean).map(t=>'<span>'+t+'</span>').join('');
+  const live=!P.res&&P.mode==='calc'&&P.R.length>1&&!has(P.R,n=>['int','sum','prod','diff'].includes(n.t)||n==='Ran#'||n==='RanInt(')?tryEv(P.R):null;
+  q('.ps-ex').innerHTML=(P.mode==='table'?'<span class="dimx">f(x) = </span>':'')+(P.R.length?draw(P.R,[],!P.res):P.res?'':'<i class="ps-cur"></i>');
+  q('.ps-rs').innerHTML=P.mode==='table'?'':P.res?'<div>'+s.m+'</div><small dir="auto">'+(s.s||'')+'</small>':live!=null?'<div class="live">'+nf(live)+'</div>':'';
+  const c=q('.ps-cur'),x=q('.ps-ex');if(c){const a=c.getBoundingClientRect(),b=x.getBoundingClientRect();if(a.right>b.right-8)x.scrollLeft+=a.right-b.right+24;else if(a.left<b.left)x.scrollLeft-=b.left-a.left+24}}
+ q('.ps-acts').innerHTML=P.mode==='calc'&&P.res&&P.res.v!=null&&!P.res.err?'<button class="qc-btn" data-px="copy">نسخ</button><button class="qc-btn" data-px="sheet">📝 للدفتر</button>'+(canInsert()?'<button class="qc-btn pri" data-px="insn">⤵︎ للملاحظة</button>':''):'';
+ const pk=P.mode+JSON.stringify(P.o)+(ask||'');if(pk!==panK){panK=pk;const p=q('.ps-pan');
+  p.innerHTML=P.mode==='calc'?(ask?'<div class="qc-card"><h3>حط قيم الحروف</h3><div class="ps-g2">'+ask.map(v=>{P.c['v:'+v]=String(+P.V[v].toPrecision(12));return '<label class="ps-in"><bdi>'+v+' =</bdi>'+cell('v:'+v,'0',v)+'</label>'}).join('')+'</div><button class="qc-btn pri" data-px="askok">احسب</button></div>':''):P.mode==='table'?'<div class="ps-g3"><label class="ps-in">من'+cell('t:a','1','البداية')+'</label><label class="ps-in">إلى'+cell('t:b','5','النهاية')+'</label><label class="ps-in">الخطوة'+cell('t:s','1','الخطوة')+'</label></div>':PAN[P.mode].h();}
+ q('.ps-m').innerHTML=menu?menuH():'';out()}
+const plain=()=>String(+P.res.v.toPrecision(12));
+function click(e){const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-pk]'))return key(+b.dataset.pk);if(b=q('[data-pd]'))return act(b.dataset.pd);
+ if(b=q('[data-pm]')){const m=b.dataset.pm;if(m==='shift'){shift=!shift;alpha=false}else if(m==='alpha'){alpha=!alpha;shift=false}else{P.ang=P.ang==='deg'?'rad':'deg';put()}return paint()}
+ if(b=q('[data-pmode]')){P.mode=b.dataset.pmode;P.res=null;ask=null;menu=false;put();return paint()}
+ if(b=q('[data-po]')){P.o[b.dataset.po]=b.dataset.v;put();return paint()}
+ if(b=q('[data-hex]')){const x=el.querySelector('[data-pc="b:16"]');x.focus();x.setRangeText(b.dataset.hex,x.selectionStart,x.selectionEnd,'end');return cellIn(x)}
+ if(b=q('[data-pf]')){P.f=[b.dataset.pf,P.f[1]===9?2:P.f[1]];put();return paint()}
+ if(b=q('[data-pn]')){P.f[1]=Math.min(9,Math.max(P.f[0]==='sci'?1:0,P.f[1]+ +b.dataset.pn));put();return paint()}
+ if(b=q('[data-pi]')||q('[data-pq]')){menu=false;if(!['calc','table'].includes(P.mode))P.mode='calc';if(b.dataset.pi)type(b.dataset.pi);else{const c=CONST[b.dataset.pq];type(c[2][0]);[...c[2].slice(1)].forEach(ins);if(c[3])struct('e10',[...String(c[3]).replace('-','−')])}put();paint();el.scrollIntoView({block:'start'});return}
+ if(b=q('[data-px]')){switch(b.dataset.px){
+   case 'copy':copy(plain());return;case 'sheet':toSheet(plain());return;case 'insn':insertInto(plain());return;
+   case 'askok':{const vs=ask;for(const v of vs){const n=cv('v:'+v);if(n==null||isNaN(n)){toast('قيمة '+v+' مو صحيحة');return}P.V[v]=n}ask=null;run();break}
+   case 'strow':P.o.n=Math.min(60,Math.max(4,+P.o.n)+5);break;case 'stclr':Object.keys(P.c).forEach(k=>{if(k.startsWith('s:'))delete P.c[k]});P.o.n=5;panK='';break;
+   case 'vclr':VN.forEach(v=>P.V[v]=0);break;case 'hclr':P.hist=[];hi=-1;break;case 'menu':menu=false}
+  put();return paint()}
+ if((b=q('.ps-ex [data-i]'))&&!q('.nope')){if(P.res)P.res=null;const r=b.getBoundingClientRect();P.path=JSON.parse(b.dataset.p);P.i=+b.dataset.i+(b.tagName!=='U'&&e.clientX>r.left+r.width/2?1:0);return paint()}}
+function kbd(e){const x=cellEl();let k=e.key;if(x){if(k==='Enter'){e.preventDefault();e.stopPropagation();cellKey('eq',x)}return}
+ const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;if(a&&a.tagName==='SUMMARY'&&k==='Enter')return;
+ if(/^[٠-٩]$/.test(k))k=String('٠١٢٣٤٥٦٧٨٩'.indexOf(k));
+ const m={'*':'×','/':'÷','-':'−','^':'@pow','Enter':'eq','Backspace':'del','Delete':'ac','ArrowLeft':'left','ArrowRight':'right','ArrowUp':'up','ArrowDown':'down','x':'X','X':'X','=':'eq','٫':'.','!':'!','%':'%','p':'π','s':'sin(','c':'cos(','t':'tan(','l':'log(','n':'ln(','r':'@sqrt'};
+ const c=/^[0-9.+(),]$/.test(k)?k:m[k];if(!c)return;e.preventDefault();e.stopPropagation();act(c)}
+function init(r){el=r.querySelector('.ps');now();
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button')&&cellEl())e.preventDefault()});
+ el.addEventListener('mousedown',e=>{if(e.target.closest('button')&&cellEl())e.preventDefault()});
+ el.addEventListener('click',e=>{e.stopPropagation();click(e)});
+ el.addEventListener('input',e=>{if(e.target.dataset.pc){e.stopPropagation();cellIn(e.target)}});
+ el.addEventListener('focusin',e=>{if(e.target.dataset.pc)setTimeout(()=>{try{e.target.select()}catch(_){}} ,0)})}
+return {HTML,init,kbd,render:()=>{if(el){panK='';paint()}},act,_p:()=>P}})();
+
 /* ===== البناء ===== */
-const TABS=[['calc','🧮','الحاسبة'],['bud','💰','حسبتي'],['goal','🎯','الادخار'],['tape','🧾','الشريط'],['fx','💱','العملات'],['notes','📝','الدفتر']];
+const TABS=[['calc','🧮','الحاسبة'],['pro','🔬','العلمية'],['bud','💰','حسبتي'],['goal','🎯','الادخار'],['tape','🧾','الشريط'],['fx','💱','العملات'],['notes','📝','الدفتر']];
 const NB=k=>'<div class="qc-nb"><div class="qc-nbh"><b>📝 ملاحظات</b><small class="qc-nbt qc-num"></small></div><div class="qc-sheet"><textarea class="qc-ta sm" data-nbk="'+k+'" wrap="off" spellcheck="false" placeholder="اكتب ملاحظاتك هنا… وأي رقم تكتبه ينحسب لحاله" aria-label="ملاحظات"></textarea><div class="qc-gut qc-num" aria-hidden="true"></div></div></div>';
 function build(){
  root=document.createElement('div');root.id='ncO';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','الحاسبة');
@@ -15372,7 +15752,7 @@ function build(){
   '<div class="qc-row" style="justify-content:space-between"><button class="qc-btn gh" data-a="sci"></button><button class="qc-btn gh" data-a="hclr">مسح السجل</button></div>'+
   NB('calc')+
   '<div class="qc-card"><h3>السجل</h3><div class="qc-hist"></div></div>'+
- '</section>'+
+ '</section>'+PRO.HTML+
  /* حسبتي */
  '<section class="qc-p" data-p="bud">'+
   '<p class="qc-tip">💡 اكتب دخلك ومصاريفك، ويطلع لك كم يبقى لك وكم شهر توصل هدفك. وتقدر تسوي أكثر من خطة وتقارن بينها.</p>'+
@@ -15445,7 +15825,7 @@ function build(){
 
 const BASIC=[['AC','ac'],['⌫','fn'],['%','op'],['÷','op'],['7'],['8'],['9'],['×','op'],['4'],['5'],['6'],['−','op'],['1'],['2'],['3'],['+','op'],['00'],['0'],['.'],['=','eq']];
 const SCI=[['(','fn'],[')','fn'],['√','fn'],['x²','fn'],['xʸ','fn'],['π','fn'],['1/x','fn'],['n!','fn']];
-function keys(){const k=(a)=>'<button class="qc-k '+(a[1]||'')+'" data-k="'+esc(a[0])+'">'+esc(a[0])+'</button>';
+function keys(){PRO.init(root);const k=(a)=>'<button class="qc-k '+(a[1]||'')+'" data-k="'+esc(a[0])+'">'+esc(a[0])+'</button>';
  root.querySelector('.qc-basic').innerHTML=BASIC.map(k).join('');root.querySelector('.qc-sci').innerHTML=SCI.map(k).join('')}
 
 /* ===== التبديل بين الأقسام ===== */
@@ -15457,7 +15837,7 @@ function show(){let t=S.tab;if(root.classList.contains('wide')&&t==='notes')t='c
  renderAll()}
 function go(t){S.tab=t;save();show();const tb=root.querySelector('.qc-tab[data-t="'+t+'"]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});
  if(t==='notes'&&root.classList.contains('wide')){root.querySelector('#ncSheetB').focus()}}
-function renderAll(){renderCalc();renderBud();renderTape();renderGoal();renderFx();renderNotes();renderNB(root)}
+function renderAll(){renderCalc();if(S.tab==='pro')PRO.render();renderBud();renderTape();renderGoal();renderFx();renderNotes();renderNB(root)}
 
 /* ===== ملاحظات كل قسم: الأرقام تنحسب لحالها ===== */
 function renderNB(box){box.querySelectorAll('textarea[data-nbk]').forEach(ta=>{const v=S.tn[ta.dataset.nbk]||'';if(document.activeElement!==ta&&ta.value!==v)ta.value=v;nbGut(ta)})}
@@ -15668,6 +16048,7 @@ function onKey(e){
  const ae=document.activeElement,typing=ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&ae.id!=='ncExpr';
  const tab=root.classList.contains('wide')&&S.tab==='notes'?'calc':S.tab;
  if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(tab==='pro'&&root.contains(e.target)||tab==='pro'&&!typing){PRO.kbd(e);if(!root.contains(e.target))e.stopPropagation();return}
  if(typing||tab!=='calc'){if(!root.contains(e.target))e.stopPropagation();return}
  if(ae&&ae.id==='ncExpr'&&ae.getAttribute('inputmode')!=='none')return;
  if(!root.contains(e.target))e.stopPropagation();
@@ -15684,14 +16065,14 @@ function open(opt){opt=opt||{};if(!root)build();load();target=opt.target||null;
  const ex=root.querySelector('#ncExpr');ex.setAttribute('inputmode','none');root.querySelector('[data-a=type]').textContent='⌨︎ كتابة';
  root.querySelector('.qc-bd').scrollTop=0;try{root.focus({preventScroll:true})}catch(e){}}
 function close(){if(!root)return;root.classList.remove('on');document.documentElement.style.overflow='';document.documentElement.classList.remove('qc-open');save()}
-window.NaftCalc={open,close,calc:s=>calc(s),line:lineVal,_s:()=>S};
+window.NaftCalc={open,close,pro:PRO,calc:s=>calc(s),line:lineVal,_s:()=>S};
 setTimeout(()=>{if(!root)build()},0);
 if(!document.getElementById('ncO'))document.addEventListener('keydown',onKey,true);
 
 /* ===== كرت في «المزيد» — أول كرت عشان يكون قريب ===== */
 const CSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="7" fill="#142a3d"/><rect x="13.5" y="10" width="21" height="9" rx="2.5" fill="#f6dd92"/><g fill="#fff3d1"><rect x="13.5" y="23" width="5.5" height="5" rx="1.5"/><rect x="21.3" y="23" width="5.5" height="5" rx="1.5"/><rect x="13.5" y="30.5" width="5.5" height="5" rx="1.5"/><rect x="21.3" y="30.5" width="5.5" height="5" rx="1.5"/></g><rect x="29" y="23" width="5.5" height="12.5" rx="1.5" fill="#c9a24f"/></svg>';
 function paintCard(){const c=document.querySelector('.qc-mcard');if(!c)return;const x=J(KEY,{})||{},h=A(x.hist);
- c.innerHTML=CSVG+'<div><b>الحاسبة</b><small>حاسبة، حسبتي، الادخار، الشريط، العملات، والدفتر</small></div>'+(h.length?'<em>'+esc(fmt(h[0].v))+'</em>':'')}
+ c.innerHTML=CSVG+'<div><b>الحاسبة</b><small>حاسبة، علمية، حسبتي، الادخار، الشريط، العملات، والدفتر</small></div>'+(h.length?'<em>'+esc(fmt(h[0].v))+'</em>':'')}
 (function(){const ms=document.getElementById('msheet');if(!ms)return;
  new MutationObserver(()=>{if(!ms.classList.contains('on'))return;setTimeout(()=>{let c=ms.querySelector('.qc-mcard');const w=ms.querySelector('.w-mcard'),g=ms.querySelector('.v22 .grid');const anchor=w||g;if(!anchor)return;
   if(!c){c=document.createElement('button');c.type='button';c.className='qc-mcard';c.setAttribute('aria-label','الحاسبة')}
