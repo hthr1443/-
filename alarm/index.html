@@ -73,6 +73,40 @@ h2{font-size:24px;margin:0 0 12px}
 <div class="ex" id="ex"></div>
 </section>
 
+
+<style>
+.cal .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cal .head button{background:var(--soft);color:var(--teal);width:44px;padding:0;font-size:20px}
+.cal .head div{text-align:center}
+.cal .head b{display:block;font-size:22px}
+.cal .head small{color:var(--sub);font-size:14px}
+.wd,.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd span{text-align:center;font-size:13px;color:var(--sub);padding:4px 0}
+.grid7 button{min-height:52px;padding:4px 0;border-radius:12px;background:transparent;color:var(--ink);font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.grid7 button small{font-size:11px;color:var(--sub);font-weight:400}
+.grid7 button.out{opacity:.3}
+.grid7 button.today{background:var(--soft);color:var(--teal)}
+.grid7 button.sel{background:var(--main);color:#fff}.grid7 button.sel small{color:#fff}
+.grid7 i{display:flex;gap:2px;height:6px}.grid7 i b{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.grid7 button.sel i b{background:#fff}
+#todayBtn{background:var(--soft);color:var(--teal);margin-top:10px}
+.dayp{margin-top:14px;border-top:2px solid var(--line);padding-top:12px}
+.dayp h3{margin:0 0 8px;font-size:19px}
+.dayp .ev{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.dayp .ev span{color:var(--main);font-weight:700;flex:none}
+.dadd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.dadd button{background:var(--teal);color:#fff}
+@media(max-width:520px){.dadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dadd button{grid-column:1/-1}}
+</style>
+<section class="card cal" aria-label="التقويم">
+<div class="head"><button id="calPrev" aria-label="الشهر السابق">›</button><div><b id="calM"></b><small id="calH"></small></div><button id="calNext" aria-label="الشهر الجاي">‹</button></div>
+<div class="wd"><span>أحد</span><span>اثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span></div>
+<div class="grid7" id="calG"></div>
+<button id="todayBtn">اليوم</button>
+<div class="dayp"><h3 id="dayT"></h3><div id="dayL"></div>
+<div class="dadd"><input id="dText" type="text" placeholder="اسم المنبه لهذا اليوم"><input id="dTime" type="time" value="09:00"><button id="dAdd">أضف</button></div></div>
+</section>
+
 <style>
 .clock{background:linear-gradient(140deg,var(--main),var(--main2));box-shadow:0 14px 30px -14px var(--main);color:#fff;border-radius:28px;padding:22px 18px;text-align:center;margin-top:20px}
 .face{font-size:clamp(64px,20vw,120px);font-weight:700;line-height:1;direction:ltr;font-variant-numeric:tabular-nums}
@@ -275,9 +309,30 @@ $('rRep').addEventListener('change',()=>{$('dayBox').hidden=$('rRep').value!=='p
 const fmt=t=>{const d=new Date(t),td=new Date(),tm=new Date(Date.now()+864e5);let h=d.getHours();const ap=h<12?'ص':'م';h=h%12||12;const day=d.toDateString()===td.toDateString()?'اليوم':d.toDateString()===tm.toDateString()?'بكرة':d.getDate()+'/'+(d.getMonth()+1);return day+' الساعة '+h+':'+pad(d.getMinutes())+' '+ap};
 let filter='up';
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};
-const draw=()=>{items.sort((a,b)=>a.done-b.done||a.at-b.at);const show=items.filter(x=>filter==='all'||(filter==='up'?!x.done:x.done));
+const draw=()=>{try{drawCal()}catch(e){}items.sort((a,b)=>a.done-b.done||a.at-b.at);const show=items.filter(x=>filter==='all'||(filter==='up'?!x.done:x.done));
 $('list').innerHTML=show.length?show.map(x=>`<div class="item${x.done?' done':''}${x.on===false?' off':''}"><span class="dot"></span><div class="txt"><b>${esc(x.text)}</b>${x.note?`<small>${esc(x.note)}</small><br>`:''}${x.speak?`<small>🔊 ${esc(x.speak)}</small><br>`:''}<small>${fmt(x.at)}${x.rep?' · '+repLabel(x):''}${!x.done&&x.on!==false?' · باقي '+left2(x.at):''}</small></div><div class="btns">${x.done?'':`<button class="tg${x.on===false?' off':''}" data-tg="${x.id}">${x.on===false?'مطفي':'شغّال'}</button>`}<button class="tg" data-try="${x.id}">جرّب</button><button data-del="${x.id}" aria-label="حذف">حذف</button></div></div>`).join(''):'<div class="empty">ما فيه شي هنا.</div>'};
 $('list').onclick=e=>{unlock();const b=e.target.closest('[data-del]');if(b){items=items.filter(x=>String(x.id)!==b.dataset.del);save();draw();return}const g=e.target.closest('[data-tg]');if(g){const it=items.find(x=>String(x.id)===g.dataset.tg);if(it){it.on=it.on===false;save();draw()}return}const t=e.target.closest('[data-try]');if(t){const it=items.find(x=>String(x.id)===t.dataset.try);if(it)ring(it.text,it.note,'test',it.how,it.speak)}};
+
+
+/* calendar */
+let calY,calMo,selD=new Date();selD.setHours(0,0,0,0);{const t=new Date();calY=t.getFullYear();calMo=t.getMonth()}
+const hijri=(d,o)=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(d)}catch(e){return ''}};
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const occ=(from,to)=>{const out=[];for(const x of items){if(x.done||x.on===false)continue;let t=x.at,n=0;while(t&&t<to&&n<400){if(t>=from)out.push({x,t});if(!x.rep)break;t=nextAt(x,t);n++}}return out.sort((a,b)=>a.t-b.t)};
+const drawCal=()=>{const first=new Date(calY,calMo,1),start=new Date(first);start.setDate(1-first.getDay());
+$('calM').textContent=MN[calMo]+' '+calY;$('calH').textContent=hijri(new Date(calY,calMo,15),{month:'long',year:'numeric'});
+const end=new Date(start);end.setDate(end.getDate()+42);const ev=occ(start.getTime(),end.getTime());const td=new Date();td.setHours(0,0,0,0);let h='';
+for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=d.getTime(),c=ev.filter(e=>e.t>=k&&e.t<k+864e5).length;
+h+=`<button data-k="${k}" class="${d.getMonth()!==calMo?'out ':''}${k===td.getTime()?'today ':''}${k===selD.getTime()?'sel':''}">${d.getDate()}<small>${hijri(d,{day:'numeric'})}</small><i>${'<b></b>'.repeat(Math.min(c,3))}</i></button>`}
+$('calG').innerHTML=h;
+const dl=occ(selD.getTime(),selD.getTime()+864e5);
+$('dayT').textContent=DN[selD.getDay()]+' '+selD.getDate()+' '+MN[selD.getMonth()]+' · '+hijri(selD,{day:'numeric',month:'long'});
+$('dayL').innerHTML=dl.length?dl.map(e=>{const d=new Date(e.t);let hh=d.getHours();const ap=hh<12?'ص':'م';hh=hh%12||12;return `<div class="ev"><b>${esc(e.x.text)}</b><span>${hh}:${pad(d.getMinutes())} ${ap}</span></div>`}).join(''):'<div class="empty" style="padding:6px">ما فيه منبهات هذا اليوم.</div>'};
+$('calG').onclick=e=>{const b=e.target.closest('button');if(!b)return;selD=new Date(+b.dataset.k);if(selD.getMonth()!==calMo){calY=selD.getFullYear();calMo=selD.getMonth()}$('rDate').value=dstr(selD);drawCal()};
+$('calPrev').onclick=()=>{calMo--;if(calMo<0){calMo=11;calY--}drawCal()};
+$('calNext').onclick=()=>{calMo++;if(calMo>11){calMo=0;calY++}drawCal()};
+$('todayBtn').onclick=()=>{const t=new Date();t.setHours(0,0,0,0);selD=t;calY=t.getFullYear();calMo=t.getMonth();drawCal()};
+$('dAdd').onclick=()=>{unlock();ask();const tx=$('dText').value.trim();if(!tx){$('dText').focus();return}const [h,mi]=($('dTime').value||'09:00').split(':').map(Number);const d=new Date(selD);d.setHours(h,mi,0,0);if(d.getTime()<=Date.now()){heard('هذا الوقت فات، اختر وقت جاي.');return}add(tx,d.getTime(),'','',$('oHow').value,'');$('dText').value='';drawCal()};
 
 /* Arabic parser */
 const AN='٠١٢٣٤٥٦٧٨٩';
