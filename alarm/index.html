@@ -59,6 +59,8 @@ h2{font-size:24px;margin:0 0 12px}
 .ex button{background:rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:14px;min-height:36px;padding:0 12px}
 #heard{margin-top:10px;font-size:15px;min-height:24px}
 </style>
+<style>.next{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin-top:10px;font-weight:700}.next span{color:var(--main)}</style>
+<div class="next" id="next" aria-live="polite">ما فيه منبه جاي</div>
 <section class="card say" aria-label="قل وش تبغى">
 <h2>قل وش تبغى</h2>
 <p class="sub">اضغط المايك وتكلم، أو اضغط مايك الكيبورد في الخانة، أو اكتب.</p>
@@ -105,6 +107,7 @@ h2{font-size:24px;margin:0 0 12px}
 .grid .full{grid-column:1/-1}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .quick button{background:var(--soft);color:var(--teal)}
+.days{display:flex;flex-wrap:wrap;gap:6px}.days button{background:var(--soft);color:var(--teal);min-width:56px}.days button.on{background:var(--teal);color:#fff}
 #addR{background:var(--teal);color:#fff;width:100%;font-size:18px}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -116,7 +119,8 @@ h2{font-size:24px;margin:0 0 12px}
 <div><label class="lbl" for="rTime">الساعة</label><input id="rTime" type="time"></div>
 <div class="full"><label class="lbl" for="rSpeak">كلام إضافي يقوله بعد الاسم (اختياري)</label><input id="rSpeak" type="text" placeholder="مثلاً: قوم يا مومو، وقت الإنجليزي. قل: I won't be late"></div>
 <div class="full"><label class="lbl" for="rNote">تفاصيل (اختياري)</label><input id="rNote" type="text" placeholder="مثلاً: lesson, I won't be late"></div>
-<div><label class="lbl" for="rRep">التكرار</label><select id="rRep"><option value="">مرة وحدة</option><option value="d">كل يوم</option><option value="w">كل أسبوع</option><option value="h">كل ساعة</option></select></div>
+<div><label class="lbl" for="rRep">التكرار</label><select id="rRep"><option value="">مرة وحدة</option><option value="d">كل يوم</option><option value="w">كل أسبوع</option><option value="h">كل ساعة</option><option value="work">أيام الدوام (الأحد للخميس)</option><option value="wk">الويكند (الجمعة والسبت)</option><option value="pick">أيام أختارها</option></select></div>
+<div class="full" id="dayBox" hidden><span class="lbl">الأيام</span><div class="days" id="days"></div></div>
 <div><label class="lbl" for="rHow">طريقة التنبيه</label><select id="rHow"><option value="both">نغمة وكلام</option><option value="tone">نغمة بس</option><option value="voice">كلام بس</option></select></div>
 </div>
 <span class="lbl">أو بعد:</span>
@@ -133,6 +137,8 @@ h2{font-size:24px;margin:0 0 12px}
 .txt b{display:block;font-size:18px}
 .txt small{color:var(--sub);font-size:14px}
 .item button{background:#fde9e7;color:#c4382a;padding:0 12px}
+.item .tg{background:var(--soft);color:var(--teal)}.item.off{opacity:.5}.item .tg.off{background:#eee;color:#777}
+.btns{display:flex;flex-direction:column;gap:6px;flex:none}
 .empty{color:var(--sub);text-align:center;padding:18px}
 .tabs{display:flex;gap:8px;margin-bottom:10px}
 .tabs button{background:var(--soft);color:var(--teal)}
@@ -182,6 +188,7 @@ h2{font-size:24px;margin:0 0 12px}
 <div style="font-size:42px">⏰</div>
 <h3 id="rTitle">حان الوقت</h3>
 <p id="rBody"></p>
+<div id="rNum" class="row" style="margin-bottom:14px" hidden><b id="rNumT" style="direction:ltr;font-size:24px;width:100%"></b><button id="cpy" style="background:var(--soft);color:var(--teal)">نسخ الرقم</button><a id="call" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;background:var(--soft);color:var(--teal);font-weight:700;text-decoration:none">اتصال</a></div>
 <div class="row"><button id="stop">تمام</button><button id="snooze">أجّل</button></div>
 </div>
 </div>
@@ -218,7 +225,9 @@ let current=null;
 const notify=(title,body)=>{try{if(!window.Notification||Notification.permission!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body:body||'',icon:'icon-192.png',badge:'icon-192.png',tag:'muath-alarm',renotify:true,requireInteraction:true,vibrate:[400,200,400]})).catch(()=>{try{new Notification(title,{body})}catch(e){}});else new Notification(title,{body})}catch(e){}};
 let ringing=false;
 const ring=(title,body,id,how,speakT)=>{current=id;how=how||$('oHow').value;$('rTitle').textContent=title;$('rBody').textContent=speakT||body||'';$('ring').classList.add('on');riseV=.15;ringing=true;
-const said=title+(speakT?'. '+speakT:'');
+const said=(title+(speakT?'. '+speakT:'')).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\d{4,}/g,m=>m.split('').join(' ، '));
+const nm=(title+' '+(speakT||'')+' '+(body||'')).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).match(/\+?\d[\d\s-]{5,}\d/);
+$('rNum').hidden=!nm;if(nm){const v=nm[0].replace(/[\s-]/g,'');$('rNumT').textContent=v;$('call').href='tel:'+v;$('cpy').onclick=()=>{try{navigator.clipboard.writeText(v);$('cpy').textContent='تم النسخ ✓'}catch(e){}}}
 const cycle=()=>{if(!ringing)return;if(how!=='voice')tone();
 if(how==='tone'){loopT=setTimeout(cycle,1800);return}
 try{if(!window.speechSynthesis){loopT=setTimeout(cycle,2000);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(said);u.lang=$('oLang').value;u.rate=+$('oRate').value;u.volume=+$('oVol').value;const vs=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.replace('_','-').startsWith(u.lang.slice(0,2)));if(vs[0])u.voice=vs[0];
@@ -247,19 +256,28 @@ const quick=[[5,'٥ د'],[10,'١٠ د'],[15,'ربع ساعة'],[30,'نص ساع�
 $('quick').innerHTML=quick.map(([m,l])=>`<button data-q="${m}">${l}</button>`).join('');
 $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=new Date(Date.now()+ +b.dataset.q*60000);$('rDate').value=dstr(d);$('rTime').value=pad(d.getHours())+':'+pad(d.getMinutes())};
 const ask=()=>{try{window.Notification&&Notification.permission==='default'&&Notification.requestPermission()}catch(e){}};
-const add=(text,at,note,rep,how,speakT)=>{items.push({id:Date.now()+Math.random(),text,note:note||'',at,done:false,rep:rep||'',how:how||'',speak:speakT||''});save();draw()};
+const add=(text,at,note,rep,how,speakT,days)=>{const it={id:Date.now()+Math.random(),text,note:note||'',at,done:false,rep:rep||'',how:how||'',speak:speakT||'',days:days||[],on:true};const ds=daysOf(it);if(ds&&ds.length&&!ds.includes(new Date(at).getDay())){const n=nextAt(it,at);if(n)it.at=n}items.push(it);save();draw();return it};
 $('addR').onclick=()=>{unlock();ask();const text=$('rText').value.trim();if(!text){$('rText').focus();return}if(!$('rTime').value){$('rTime').focus();return}
 const [y,mo,d]=$('rDate').value.split('-').map(Number),[h,mi]=$('rTime').value.split(':').map(Number);
-add(text,new Date(y,mo-1,d,h,mi).getTime(),$('rNote').value.trim(),$('rRep').value,$('rHow').value,$('rSpeak').value.trim());$('rText').value='';$('rNote').value='';$('rSpeak').value=''};
+add(text,new Date(y,mo-1,d,h,mi).getTime(),$('rNote').value.trim(),$('rRep').value,$('rHow').value,$('rSpeak').value.trim(),pickDays.slice());$('rText').value='';$('rNote').value='';$('rSpeak').value=''};
 
 /* list */
-const repName={d:'كل يوم',w:'كل أسبوع',h:'كل ساعة'};
+const repName={d:'كل يوم',w:'كل أسبوع',h:'كل ساعة',work:'أيام الدوام',wk:'الويكند'};
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const repLabel=x=>x.rep==='pick'?(x.days||[]).map(d=>DN[d]).join('، '):repName[x.rep];
+const daysOf=x=>x.rep==='work'?[0,1,2,3,4]:x.rep==='wk'?[5,6]:x.rep==='pick'?(x.days||[]):null;
+const nextAt=(x,from)=>{const st={d:864e5,w:6048e5,h:36e5}[x.rep];if(st){let n=x.at;while(n<=from)n+=st;return n}const ds=daysOf(x);if(!ds||!ds.length)return null;const d=new Date(x.at);for(let i=0;i<400;i++){if(d.getTime()>from&&ds.includes(d.getDay()))return d.getTime();d.setDate(d.getDate()+1)}return null};
+const left2=t=>{let m=Math.max(0,Math.round((t-Date.now())/60000));const dd=Math.floor(m/1440);m%=1440;const h=Math.floor(m/60);m%=60;return [dd?dd+' يوم':'',h?h+' ساعة':'',(m||(!dd&&!h))?m+' دقيقة':''].filter(Boolean).join(' و')};
+let pickDays=[];
+$('days').innerHTML=DN.map((n,i)=>`<button data-d="${i}">${n}</button>`).join('');
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;pickDays=pickDays.includes(d)?pickDays.filter(x=>x!==d):[...pickDays,d];b.classList.toggle('on')};
+$('rRep').addEventListener('change',()=>{$('dayBox').hidden=$('rRep').value!=='pick'});
 const fmt=t=>{const d=new Date(t),td=new Date(),tm=new Date(Date.now()+864e5);let h=d.getHours();const ap=h<12?'ص':'م';h=h%12||12;const day=d.toDateString()===td.toDateString()?'اليوم':d.toDateString()===tm.toDateString()?'بكرة':d.getDate()+'/'+(d.getMonth()+1);return day+' الساعة '+h+':'+pad(d.getMinutes())+' '+ap};
 let filter='up';
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};
 const draw=()=>{items.sort((a,b)=>a.done-b.done||a.at-b.at);const show=items.filter(x=>filter==='all'||(filter==='up'?!x.done:x.done));
-$('list').innerHTML=show.length?show.map(x=>`<div class="item${x.done?' done':''}"><span class="dot"></span><div class="txt"><b>${esc(x.text)}</b>${x.note?`<small>${esc(x.note)}</small><br>`:''}${x.speak?`<small>🔊 ${esc(x.speak)}</small><br>`:''}<small>${fmt(x.at)}${x.rep?' · '+repName[x.rep]:''}</small></div><button data-del="${x.id}" aria-label="حذف">حذف</button></div>`).join(''):'<div class="empty">ما فيه شي هنا.</div>'};
-$('list').onclick=e=>{const b=e.target.closest('[data-del]');if(b){items=items.filter(x=>String(x.id)!==b.dataset.del);save();draw()}};
+$('list').innerHTML=show.length?show.map(x=>`<div class="item${x.done?' done':''}${x.on===false?' off':''}"><span class="dot"></span><div class="txt"><b>${esc(x.text)}</b>${x.note?`<small>${esc(x.note)}</small><br>`:''}${x.speak?`<small>🔊 ${esc(x.speak)}</small><br>`:''}<small>${fmt(x.at)}${x.rep?' · '+repLabel(x):''}${!x.done&&x.on!==false?' · باقي '+left2(x.at):''}</small></div><div class="btns">${x.done?'':`<button class="tg${x.on===false?' off':''}" data-tg="${x.id}">${x.on===false?'مطفي':'شغّال'}</button>`}<button class="tg" data-try="${x.id}">جرّب</button><button data-del="${x.id}" aria-label="حذف">حذف</button></div></div>`).join(''):'<div class="empty">ما فيه شي هنا.</div>'};
+$('list').onclick=e=>{unlock();const b=e.target.closest('[data-del]');if(b){items=items.filter(x=>String(x.id)!==b.dataset.del);save();draw();return}const g=e.target.closest('[data-tg]');if(g){const it=items.find(x=>String(x.id)===g.dataset.tg);if(it){it.on=it.on===false;save();draw()}return}const t=e.target.closest('[data-try]');if(t){const it=items.find(x=>String(x.id)===t.dataset.try);if(it)ring(it.text,it.note,'test',it.how,it.speak)}};
 
 /* Arabic parser */
 const AN='٠١٢٣٤٥٦٧٨٩';
@@ -268,7 +286,11 @@ const norm=s=>s.replace(/[٠-٩]/g,c=>AN.indexOf(c)).trim();
 const num=w=>{if(w==null)return null;if(/^\d+$/.test(w))return +w;const k=Object.keys(words).find(x=>x===w||x.replace(/ة$/,'ه')===w);return k?words[k]:null};
 const parse=raw0=>{let speakT='';const sm=raw0.match(/\s*(?:و\s*)?(?:خل(?:ي|ه)?\s+)?(?:التنبيه|المنبه)?\s*(?:يقول|يقولي|يقول لي|قل لي|قول لي|يردد)\s*[:：]?\s*(.+)$/);const raw=sm?raw0.slice(0,sm.index):raw0;if(sm)speakT=sm[1].trim();let s=' '+norm(raw)+' ';const now=new Date();let at=null,rep='',how='';
 const cut=re=>{const m=s.match(re);if(m)s=s.replace(m[0],' ');return m};
-if(cut(/ (كل يوم|يوميا|يومياً) /))rep='d';else if(cut(/ (كل [اأ]سبوع|[اأ]سبوعيا) /))rep='w';else if(cut(/ (كل ساع[هة]) /))rep='h';
+let days=[],name='';const DW={'احد':0,'الاحد':0,'أحد':0,'الأحد':0,'اثنين':1,'الاثنين':1,'ثلاثاء':2,'الثلاثاء':2,'اربعاء':3,'الاربعاء':3,'الأربعاء':3,'خميس':4,'الخميس':4,'جمعه':5,'جمعة':5,'الجمعه':5,'الجمعة':5,'سبت':6,'السبت':6};
+const nmM=s.match(/ (?:باسم|اسمه|سمه|سميه|سمّه) (.+?)(?= و(?:خل|ذكرني)| ذكرني| الساعه| الساعة| بعد |$)/);if(nmM){name=nmM[1].trim();s=s.replace(nmM[0],' ')}
+if(cut(/ (ايام الدوام|أيام الدوام|ايام الشغل|أيام الشغل) /))rep='work';else if(cut(/ (الويكند|ويكند|نهايه الاسبوع|نهاية الأسبوع) /))rep='wk';
+else{const dm=s.match(/ كل ((?:(?:يوم )?(?:ال)?(?:احد|أحد|اثنين|ثلاثاء|اربعاء|أربعاء|خميس|جمع[هة]|سبت)(?: و ?)?)+) /);if(dm){dm[1].split(/\s*و\s*|\s+/).forEach(w=>{if(w in DW)days.push(DW[w])});if(days.length){rep='pick';s=s.replace(dm[0],' ')}}}
+if(rep);else if(cut(/ (كل يوم|يوميا|يومياً) /))rep='d';else if(cut(/ (كل [اأ]سبوع|[اأ]سبوعيا) /))rep='w';else if(cut(/ (كل ساع[هة]) /))rep='h';
 if(cut(/ (بالكلام|بصوت|كلام) /))how='voice';else if(cut(/ (بنغم[هة]|نغم[هة] بس|بالنغم[هة]) /))how='tone';
 let m;
 if(m=cut(/ (بعد|خلال|مؤقت|موقت) (نص|ربع|\S+)? ?(ساع[هة]|ساعتين|ساعات|دقيق[هة]|دقيقتين|دقايق|دقائق|ثاني[هة]|ثواني)( و ?(نص|ربع))? /)){
@@ -283,9 +305,10 @@ const p=m[8]||'';if(/الظهر|العصر|المغرب|العشا|الليل|م
 const d=new Date(now);d.setDate(d.getDate()+day);d.setHours(h,mi,0,0);
 if(!p&&h<=12&&!day){if(d<=now){const d2=new Date(d);d2.setHours(h+12);if(h<12&&d2>now)d.setHours(h+12);else d.setDate(d.getDate()+1)}}
 else if(d<=now&&!day)d.setDate(d.getDate()+1);at=d.getTime()}}}
-s=s.replace(/ (منبه|نبهني|ذكرني|فكرني|حط تذكير|حط منبه|تذكير|اضبط|[اأ]بغى|[اأ]بغي) /g,' ').replace(/^\s*(ب|عشان|ان|لـ?)\s*/,'').replace(/\s+/g,' ').trim();
-s=s.replace(/^(ب|عشان |ان )/,'').trim();
-return {at,rep,how,text:s,speak:speakT};};
+s=s.replace(/ (منبه|نبهني|ذكرني|فكرني|حط تذكير|حط منبه|تذكير|اضبط|[اأ]بغى|[اأ]بغي) /g,' ').replace(/^\s*(عشان|ان)\s+/,'').replace(/^\s*لـ\s*/,'').replace(/^\s*ب(?=ال)/,'').replace(/\s+/g,' ').trim();
+s=s.replace(/^ب(?=ال)/,'').trim();
+if(name){speakT=(s?s+(speakT?'. ':''):'')+speakT;s=name}
+return {at,rep,how,text:s,speak:speakT,days};};
 
 const heard=t=>$('heard').textContent=t;
 const doSay=()=>{unlock();ask();const raw=$('sayIn').value.trim();if(!raw)return;
@@ -293,9 +316,9 @@ const r=parse(raw);
 if(!r.at){heard('ما فهمت الوقت. قل مثلاً: الساعة ٥ العصر، أو بعد ١٠ دقائق.');return}
 const text=r.text||'تذكير';
 if(/^(مؤقت|موقت)/.test(raw)&&r.at-Date.now()<864e5&&!r.rep){setTimer(Math.max(1,Math.round((r.at-Date.now())/60000)),text.replace(/^(مؤقت|موقت)\s*/,'')||'مؤقت',true);heard('شغّلت المؤقت ✓');$('sayIn').value='';return}
-add(text,r.at,'',r.rep,r.speak&&!r.how?'both':r.how,r.speak);heard('✓ ضبطت: «'+text+'» '+fmt(r.at)+(r.rep?' · '+repName[r.rep]:'')+(r.speak?' · بيقول: «'+r.speak+'»':''));$('sayIn').value='';filter='up';draw()};
+add(text,r.at,'',r.rep,r.speak&&!r.how?'both':r.how,r.speak,r.days);heard('✓ ضبطت: «'+text+'» '+fmt(r.at)+(r.rep?' · '+repLabel({rep:r.rep,days:r.days}):'')+(r.speak?' · بيقول: «'+r.speak+'»':''));$('sayIn').value='';filter='up';draw()};
 $('doSay').onclick=doSay;$('sayIn').addEventListener('keydown',e=>{if(e.key==='Enter')doSay()});
-const ex=['الساعة ٥ الصبح لازم تصحى بدري','ذكرني الساعة ٥ العصر براجع الكلمات','بعد ١٠ دقائق ذكرني بالموية','بكرة الساعة ٨ الصبح الدوام','كل يوم الساعة ٩ الليل درس الإنجليزي','مؤقت ٢٥ دقيقة إنجليزي','الساعة ١١ الليل نوم وخل المنبه يقول قوم نام يا بطل بكرة دوام'];
+const ex=['أيام الدوام الساعة ٦ الصبح لازم تصحى بدري','بعد ساعة ذكرني بالرقم ٠٥٥١٢٣٤٥٦٧ اتصل على المستشفى','كل جمعة الساعة ١١ الصبح باسم الجمعة وخل المنبه يقول اقرأ الكهف','الساعة ٥ الصبح لازم تصحى بدري','ذكرني الساعة ٥ العصر براجع الكلمات','بعد ١٠ دقائق ذكرني بالموية','بكرة الساعة ٨ الصبح الدوام','كل يوم الساعة ٩ الليل درس الإنجليزي','مؤقت ٢٥ دقيقة إنجليزي','الساعة ١١ الليل نوم وخل المنبه يقول قوم نام يا بطل بكرة دوام'];
 $('ex').innerHTML=ex.map(t=>`<button>${t}</button>`).join('');
 $('ex').onclick=e=>{const b=e.target.closest('button');if(b){$('sayIn').value=b.textContent;$('sayIn').focus()}};
 
@@ -310,7 +333,9 @@ rec.start();$('mic').classList.add('on');heard('أسمعك…')}catch(e){$('mic'
 
 /* loop */
 setInterval(()=>{if(run){left=(end-Date.now())/1000;if(left<=0){run=false;left=0;$('go').textContent='ابدأ';ring('خلص المؤقت',$('tLabel').textContent,'timer')}}showT();
-const t=Date.now();for(const x of items){if(!x.done&&x.at<=t){x.done=true;if(x.rep){const step={d:864e5,w:6048e5,h:36e5}[x.rep];let n=x.at;while(n<=t)n+=step;items.push({...x,id:Date.now()+Math.random(),at:n,done:false})}save();draw();ring(x.text,x.note,x.id,x.how,x.speak);break}}},500);
+const t=Date.now();for(const x of items){if(!x.done&&x.at<=t){x.done=true;if(x.rep){const n=nextAt(x,t);if(n)items.push({...x,id:Date.now()+Math.random(),at:n,done:false})}save();draw();if(x.on!==false)ring(x.text,x.note,x.id,x.how,x.speak);break}}
+const up=items.filter(x=>!x.done&&x.on!==false).sort((a,b)=>a.at-b.at)[0];const nt=up?'المنبه الجاي: '+up.text+' · بعد '+left2(up.at):'ما فيه منبه جاي';if($('next').dataset.t!==nt){$('next').dataset.t=nt;$('next').innerHTML=up?'⏰ <span></span>':'ما فيه منبه جاي';if(up)$('next').querySelector('span').textContent=nt}
+if(t%30000<500)draw()},500);
 document.addEventListener('pointerdown',unlock,{once:true});
 try{speechSynthesis.getVoices()}catch(e){}
 showT();draw();
