@@ -53,7 +53,7 @@ html.gate-on #gate{display:flex}
   <div class="in"><input type="text" id="gU" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" required></div>
   <label for="gP">كلمة المرور</label>
   <div class="in"><input type="password" id="gP" name="password" autocomplete="current-password" required><button type="button" class="eye" id="gE" aria-label="إظهار كلمة المرور">👁</button></div>
-  <label class="rm"><input type="checkbox" id="gR" checked> تذكّرني على هذا الجهاز (30 يوم)</label>
+  <label class="rm"><input type="checkbox" id="gR" checked> احفظ حسابي على هذا الجهاز (دايمًا)</label>
   <button class="go" id="gB" type="submit">تسجيل الدخول</button>
   <div class="er" id="gX" role="alert"></div>
   <div class="ft">بياناتك محفوظة في جهازك فقط</div>
@@ -63,7 +63,7 @@ html.gate-on #gate{display:flex}
 (function(){'use strict';
 /* حساب واحد فقط. كلمة المرور ما تنحفظ هنا — بس بصمتها (تجزئة SHA-256 مكررة 25 ألف مرة مع ملح) */
 var ACC0=null;try{ACC0=JSON.parse(localStorage.getItem('naft.acc.dev')||'null')}catch(e){}var SETUP=!(ACC0&&ACC0.h);var ACC=SETUP?{email:'',user:'',salt:'',n:25000,h:''}:ACC0;
-var KEY='naft.auth.v1',DAYS=30;
+var KEY='naft.auth.v1',DAYS=36500;
 var R=document.documentElement;
 /* داخل Claude الدخول محمي بحسابك في Claude أصلًا — ما نحتاج شاشة دخول */
 function inClaude(){try{return !!(window.claude&&window.claude.use)||/claudeusercontent|claude\.ai|claude\.site/i.test(location.hostname)}catch(e){return false}}
@@ -15806,7 +15806,8 @@ window.NaftHub={open:open,close:close,_t:T};
 <script>
 /* منبه معاذ داخل نفط: يحل محل التذكيرات */
 (function(){
-var URL_A='../alarm/';
+try{var au=JSON.parse(localStorage.getItem('naft.auth.v1')||'null');if(au&&au.exp>Date.now()&&au.exp<Date.now()+3650*864e5){au.exp=Date.now()+36500*864e5;localStorage.setItem('naft.auth.v1',JSON.stringify(au))}}catch(e){}
+var URL_A='../alarm/index.html';
 var css=document.createElement('style');css.textContent='#naftAlarm{position:fixed;inset:0;z-index:2147483000;background:#0b0d1a;display:none}#naftAlarm.on{display:block}#naftAlarm iframe{border:0;width:100%;height:100%}#naftAlarmX{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:2147483001;width:44px;height:44px;border-radius:50%;border:0;background:rgba(18,21,40,.85);color:#fff;font-size:20px;display:none;cursor:pointer}#naftAlarm.on~#naftAlarmX{display:block}#naftBub{position:fixed;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff5e3a,#ff2d78);color:#fff;display:none;align-items:center;justify-content:center;font-size:22px;z-index:2147482999;box-shadow:0 10px 24px -8px #ff2d78;touch-action:none;transition:left .25s,top .25s;cursor:grab}#naftBub.on{display:flex}#naftBub.drag{transition:none}';
 document.head.appendChild(css);
 var wrap=document.createElement('div');wrap.id='naftAlarm';var fr=null;
