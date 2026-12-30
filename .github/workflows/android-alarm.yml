@@ -1,8 +1,8 @@
-name: Build Android alarm APK
+name: Build Android apps (Alarm + Naft)
 on:
   push:
     branches: [main]
-    paths: ['alarm/**','android-alarm/**','.github/workflows/android-alarm.yml']
+    paths: ['alarm/**','naft/**','android-alarm/**','.github/workflows/android-alarm.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,19 +15,42 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - name: Copy web app
+      - name: Signing key (kept in private Actions cache)
+        id: kscache
+        uses: actions/cache@v4
+        with:
+          path: ~/muath-ks
+          key: muath-signing-key-v1
+      - name: Create signing key if missing
+        if: steps.kscache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/muath-ks
+          openssl rand -base64 24 | tr -d '/+=' > ~/muath-ks/pw
+          keytool -genkeypair -keystore ~/muath-ks/k.p12 -storetype PKCS12 -storepass "$(cat ~/muath-ks/pw)" -keypass "$(cat ~/muath-ks/pw)" -alias muath -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Muath, O=Muath, C=SA"
+      - name: Export signing env
+        run: |
+          echo "KS_FILE=$HOME/muath-ks/k.p12" >> $GITHUB_ENV
+          echo "::add-mask::$(cat ~/muath-ks/pw)"
+          echo "KS_PW=$(cat ~/muath-ks/pw)" >> $GITHUB_ENV
+      - name: Copy web apps
         run: |
           mkdir -p android-alarm/app/src/main/assets/www
-          cp alarm/index.html alarm/*.png android-alarm/app/src/main/assets/www/
+          cp -r alarm naft android-alarm/app/src/main/assets/www/
       - name: Build
         working-directory: android-alarm
-        run: gradle assembleDebug --no-daemon
-      - name: Rename
-        run: cp android-alarm/app/build/outputs/apk/debug/app-debug.apk Muath-Alarm.apk
+        run: gradle assembleRelease --no-daemon
+      - name: Collect
+        run: |
+          cp android-alarm/app/build/outputs/apk/alarm/release/app-alarm-release.apk Muath-Alarm.apk
+          cp android-alarm/app/build/outputs/apk/naft/release/app-naft-release.apk Naft.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: alarm-latest
-          name: المنبه والتذكير - تطبيق أندرويد
-          body: حمّل ملف Muath-Alarm.apk وثبّته على جوالك
-          files: Muath-Alarm.apk
+          name: تطبيقات معاذ - المنبه ونفط
+          body: |
+            Naft.apk = تطبيق نفط كامل وداخله المنبه
+            Muath-Alarm.apk = المنبه لحاله
+          files: |
+            Muath-Alarm.apk
+            Naft.apk
           make_latest: true
