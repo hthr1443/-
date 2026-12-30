@@ -92,7 +92,7 @@ body[data-mode=s] .ex button:nth-child(n+5){display:none}
 <body>
 <div class="wrap">
 <div class="top"><h1>المنبه والتذكير</h1><div class="seg" id="appMode" style="margin:0;flex:none"><button data-m="s">بسيط</button><button data-m="a">متقدم</button></div><div class="seg" style="margin:0;flex:none" aria-label="الثيم"><button id="th-a">فاتح</button><button id="th-b">غامق</button></div></div>
-<p class="sub">قل أو اكتب وش تبغى، والتطبيق يفهمه بنفسه. خلّه مفتوح عشان يرن في وقته.</p>
+<p class="sub" id="subLine">قل أو اكتب وش تبغى، والتطبيق يفهمه بنفسه. خلّه مفتوح عشان يرن في وقته.</p>
 
 <style>
 .say{background:linear-gradient(140deg,var(--teal),color-mix(in srgb,var(--teal) 70%,#fff));box-shadow:0 14px 30px -14px var(--teal);color:#fff;border:0}
@@ -285,7 +285,9 @@ const pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='muath-reminders-v1',OKEY='muath-reminders-opts';
 let items=[];try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}};
+const NATIVE=!!window.AndroidAlarm;
+const syncNative=()=>{if(!NATIVE)return;try{AndroidAlarm.sync(JSON.stringify(items.filter(x=>!x.done).map(x=>({id:String(x.id),at:x.at,text:x.text,speak:x.speak||'',how:x.how||$('oHow').value,rep:(x.rep==='d'||x.rep==='w'||x.rep==='h')?x.rep:'',days:(typeof daysOf==='function'&&daysOf(x))||[],on:x.on!==false}))))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}syncNative()};
 const optIds=['oHow','oTone','oVol','oSnz','oLang','oRate','oWake','oGap'];
 try{const o=JSON.parse(localStorage.getItem(OKEY)||'{}');optIds.forEach(i=>{if(o[i]!=null)$(i).value=o[i]})}catch(e){}
 optIds.forEach(i=>$(i).addEventListener('change',()=>{const o={};optIds.forEach(k=>o[k]=$(k).value);try{localStorage.setItem(OKEY,JSON.stringify(o))}catch(e){}}));
@@ -451,12 +453,12 @@ rec.start();$('mic').classList.add('on');heard('أسمعك…')}catch(e){$('mic'
 
 /* loop */
 setInterval(()=>{if(run){left=(end-Date.now())/1000;if(left<=0){run=false;left=0;$('go').textContent='ابدأ';ring('خلص المؤقت',$('tLabel').textContent,'timer')}}showT();
-const t=Date.now();for(const x of items){if(!x.done&&x.at<=t){x.done=true;if(x.rep){const n=nextAt(x,t);if(n)items.push({...x,id:Date.now()+Math.random(),at:n,done:false})}save();draw();if(x.on!==false)ring(x.text,x.note,x.id,x.how,x.speak);break}}
+const t=Date.now();for(const x of items){if(!x.done&&x.at<=t){x.done=true;if(x.rep){const n=nextAt(x,t);if(n)items.push({...x,id:Date.now()+Math.random(),at:n,done:false})}save();draw();if(x.on!==false&&!NATIVE)ring(x.text,x.note,x.id,x.how,x.speak);break}}
 const up=items.filter(x=>!x.done&&x.on!==false).sort((a,b)=>a.at-b.at)[0];const nt=up?'المنبه الجاي: '+up.text+' · بعد '+left2(up.at):'ما فيه منبه جاي';if($('next').dataset.t!==nt){$('next').dataset.t=nt;$('next').innerHTML=up?'⏰ <span></span>':'ما فيه منبه جاي';if(up)$('next').querySelector('span').textContent=nt}
 if(t%30000<500)draw()},500);
 document.addEventListener('pointerdown',unlock,{once:true});
 try{speechSynthesis.getVoices()}catch(e){}
-showT();setMode(md);
+showT();setMode(md);syncNative();if(NATIVE)$('subLine').textContent='قل أو اكتب وش تبغى. المنبه يرن حتى لو التطبيق مقفل والجوال مقفول.';
 let wl=null;const wake=async()=>{try{if($('oWake').value==='1'&&navigator.wakeLock&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}};
 document.addEventListener('visibilitychange',wake);document.addEventListener('pointerdown',wake);$('oWake').addEventListener('change',()=>{if($('oWake').value==='0'&&wl){wl.release();wl=null}else wake()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
